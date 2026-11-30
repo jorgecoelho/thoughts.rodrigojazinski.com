@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRIS: Interpretive Rotation on Invariant Signals — Operational Toolkit &amp; Researcher Guide</title>
+<meta name="description" content="The operational guide to IRIS (Interpretive Rotation on Invariant Signals): the seven steps, briefing design for LLM instances, a checklist, a grammar specification template and a briefing template. Toolkit, version 5.2.0.">
+<meta name="author" content="Rodrigo Jazinski">
+<meta name="keywords" content="interpretive grammars, IRIS method, research protocol, grammar specification, signal set construction, reflexive declaration, large language models, briefing design">
+<meta name="robots" content="index, follow">
+<meta name="copyright" content="© 2026 Rodrigo Jazinski. Licensed under CC BY 4.0.">
+<meta name="citation_title" content="IRIS: Interpretive Rotation on Invariant Signals: Operational Toolkit &amp; Researcher Guide">
+<meta name="citation_author" content="Jazinski, Rodrigo">
+<meta name="citation_publication_date" content="2026/12/01">
+<meta name="citation_doi" content="10.5281/zenodo.24547030">
+<meta name="citation_pdf_url" content="https://zenodo.org/records/24547030/files/IRIS-toolkit_v5.2.0.pdf?download=1">
+<meta property="og:title" content="IRIS: Interpretive Rotation on Invariant Signals">
+<meta property="og:description" content="The operational guide to IRIS (Interpretive Rotation on Invariant Signals): the seven steps, briefing design for LLM instances, a checklist, a grammar specification template and a briefing template. Toolkit, version 5.2.0.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thoughts.rodrigojazinski.com/iris-toolkit.html">
+<meta property="og:site_name" content="Rodrigo Jazinski">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://thoughts.rodrigojazinski.com/interpretive-rotation-on-invariant-signals/media/iris-toolkit-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IRIS: Interpretive Rotation on Invariant Signals">
+<meta name="twitter:description" content="The operational guide to IRIS (Interpretive Rotation on Invariant Signals): the seven steps, briefing design for LLM instances, a checklist, a grammar specification template and a briefing template. Toolkit, version 5.2.0.">
+<meta name="twitter:image" content="https://thoughts.rodrigojazinski.com/interpretive-rotation-on-invariant-signals/media/iris-toolkit-preview.jpg">
+<link rel="canonical" href="https://thoughts.rodrigojazinski.com/iris-toolkit.html">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="interpretive-rotation-on-invariant-signals/css/iris.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("iris-theme");if(t)document.documentElement.dataset.theme=t;var z=localStorage.getItem("iris-size");if(z)document.documentElement.dataset.size=z}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "IRIS: Interpretive Rotation on Invariant Signals", "alternativeHeadline": "Operational Toolkit & Researcher Guide", "author": {"@type": "Person", "name": "Rodrigo Jazinski", "identifier": "https://orcid.org/0009-0000-0362-1994"}, "datePublished": "2026-12-01", "version": "5.2.0", "license": "https://creativecommons.org/licenses/by/4.0/", "identifier": "https://doi.org/10.5281/zenodo.24547030", "url": "https://thoughts.rodrigojazinski.com/iris-toolkit.html", "inLanguage": "en-GB", "isBasedOn": "https://zenodo.org/records/24547030", "keywords": ["interpretive grammars", "IRIS method", "research protocol", "grammar specification", "signal set construction", "reflexive declaration", "large language models", "briefing design"], "isPartOf": {"@type": "CreativeWork", "name": "IRIS: Interpretive Rotation on Invariant Signals", "url": "https://thoughts.rodrigojazinski.com/interpretive-rotation-on-invariant-signals.html"}}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "60e85ec2844e451cbc4b76624190bbad"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body class="companion companion-toolkit">
+<a class="skip" href="#cover-body">Skip to the text</a>
+<header class="topbar">
+  <div class="topbar-left"><a class="back" href="./" title="All thoughts"><span aria-hidden="true">←</span> Thoughts</a><a class="back back-paper" href="interpretive-rotation-on-invariant-signals.html" title="The method paper">IRIS paper</a><a class="brand" href="#cover"><span class="brand-mark" aria-hidden="true">IRIS</span><span class="brand-text">The IRIS Toolkit</span></a></div>
+  <div class="topbar-tools">
+    <a class="zenodo" href="https://zenodo.org/records/24547030" title="Version of record on Zenodo"><span class="zenodo-z">Zenodo</span><span class="zenodo-doi">10.5281/zenodo.24547030</span></a>
+    <button class="tool" type="button" data-size-toggle aria-label="Text size" title="Text size">Aa</button>
+    <button class="tool" type="button" data-theme-toggle aria-label="Light or dark" title="Light or dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 1.6a6.6 6.6 0 1 0 3.8 10.6A5.4 5.4 0 0 1 10.6 1.6z"/></svg></button>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+<main class="shelf" id="shelf" style="--n: 19">
+<section class="panel part-front" id="cover" data-panel="cover" aria-labelledby="cover-spine">
+<button class="spine" id="cover-spine" type="button" aria-expanded="false" aria-controls="cover-body"><span class="spine-num"></span><span class="spine-label">Cover</span></button>
+<div class="panel-body" id="cover-body" role="region" aria-labelledby="cover-spine"><div class="panel-scroll"><div class="prose"><div class="cover-art"><svg class="iris-art iris-art-big" viewBox="0 0 1200 460" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="930" y1="230" x2="1080.6" y2="391.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="930" y1="230" x2="979.7" y2="445.1" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="930" y1="230" x2="865.4" y2="441.2" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="930" y1="230" x2="768.5" y2="380.6" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="930" y1="230" x2="714.9" y2="279.7" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="930" y1="230" x2="718.8" y2="165.4" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="930" y1="230" x2="779.4" y2="68.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="930" y1="230" x2="880.3" y2="14.9" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="930" y1="230" x2="994.6" y2="18.8" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="930" y1="230" x2="1091.5" y2="79.4" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="930" y1="230" x2="1145.1" y2="180.3" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="930" y1="230" x2="1141.2" y2="294.6" stroke="#1f6f78" stroke-opacity="0.07"/><circle cx="930" cy="230" r="26" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M947.7 249.0 A26 26 0 0 1 918.2 253.2" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="930" cy="230" r="50" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M931.7 280.0 A50 50 0 0 1 880.0 229.1" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="930" cy="230" r="74" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M883.4 287.5 A74 74 0 0 1 898.7 162.9" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="930" cy="230" r="98" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M833.5 247.0 A98 98 0 0 1 991.7 153.8" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="930" cy="230" r="122" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M825.4 167.2 A122 122 0 0 1 1048.9 257.4" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="930" cy="230" r="146" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M884.9 91.1 A146 146 0 0 1 1052.4 150.5" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="930" cy="230" r="170" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M996.4 73.5 A170 170 0 0 1 1075.7 317.6" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="930" cy="230" r="194" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M1104.4 145.0 A194 194 0 0 1 913.1 423.3" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="930" cy="230" r="218" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1140.6 286.4 A218 218 0 0 1 726.5 308.1" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="930" cy="230" r="9" fill="#1f6f78" fill-opacity="0.5"/></svg></div>
+<div class="cover-head">
+  <p class="cover-kicker">Technical note · Toolkit, version 5.2.0 · 1 December 2026</p>
+  <h1>IRIS: Interpretive Rotation on Invariant Signals</h1>
+  <p class="cover-sub">Operational Toolkit &amp; Researcher Guide</p>
+  <p class="cover-by">Rodrigo Jazinski</p>
+  <p class="cover-edition"><span class="edition-tag">IRIS · b</span> The method’s operational guide. The <a href="interpretive-rotation-on-invariant-signals.html">method paper</a> defines the terms and the protocol; this record adds procedure and never redefines them.</p>
+  <div class="cover-actions">
+    <a class="btn btn-primary" href="#howto">Start reading <span aria-hidden="true">→</span></a>
+    <a class="btn" href="#protocol-steps">The seven steps</a><a class="btn" href="#checklist">The checklist</a><a class="btn" href="#spec">The specification form</a><a class="btn" href="#appC">The briefing template</a>
+    <a class="btn" href="https://zenodo.org/records/24547030/files/IRIS-toolkit_v5.2.0.pdf?download=1">Download PDF</a>
+    <button class="btn" type="button" data-copy-cite>Copy citation</button>
+  </div>
+  <p class="resume" hidden><a href="#">Return to your bookmark: <span></span> →</a></p>
+</div>
+<div class="cover-grid">
+  <div class="cover-abstract"><h2 class="label">Abstract</h2><p>This Toolkit is the operational guide to IRIS (Interpretive Rotation on Invariant Signals), a method for making explicit the processing rules through which shared evidence is turned into divergent conclusions. The method is specified in the IRIS method paper (Jazinski, 2026a), which governs: the Toolkit adds procedure to the paper’s definitions and seven-step protocol but never redefines them. Part I restates the method and its parameters, primary analytical variable (V), signal selection rules (S), weighting priority (W), causal chain type (C) and admissible closure (A), with the excluded-signal set (E). Part II gives the procedure for each step, from the reflexive declaration (Step 0) to counter-signals and leakage (Step 6), including four named extensions. Part III sets out how LLM instances can be used in an IRIS analysis and what their outputs cannot show, drawing on what the 2026 exploratory programme taught about briefing design. Part IV gives four examples from that programme, each with what it shows and does not show. Part V offers an illustrative taxonomy of twelve grammar families. The appendices give an analysis checklist, a grammar specification template and a briefing template (prompt v4.0) for LLM instances.</p>
+</div>
+  <aside class="cover-side">
+    
+    <h2 class="label">How to read this page</h2>
+    <ul class="howto">
+      <li>Each section sits on a <strong>spine</strong>. Open one by clicking it, or move with the <kbd>←</kbd> <kbd>→</kbd> keys.</li>
+      <li><a class="cite demo" tabindex="-1">Citations</a> open the full reference; references to the method paper open its guided edition.</li>
+      <li><span class="gl demo">Dotted terms</span> show the definition from the method paper’s Glossary, which applies across the IRIS documents.</li>
+      <li>Panels marked <span class="explore-tag">Explore</span> turn the appendices into working forms: tick the checklist, fill in a grammar specification, copy the briefing template.</li>
+      <li>To keep your place, press the <strong>ribbon</strong> beside a paragraph, or press <kbd>B</kbd>.</li>
+    </ul>
+    <h2 class="label">Keywords</h2>
+    <ul class="keywords"><li>interpretive grammars</li><li>IRIS method</li><li>research protocol</li><li>grammar specification</li><li>signal set construction</li><li>reflexive declaration</li><li>large language models</li><li>briefing design</li></ul>
+    <h2 class="label">The four records</h2>
+    <ul class="files"><li><a href="interpretive-rotation-on-invariant-signals.html#rec-paper">The method paper</a> <span class="files-kind">Working paper 2.2.0</span></li><li><a href="#cover">The Toolkit</a> <span class="files-kind">Technical note 5.2.0</span></li><li><a href="iris-case-studies.html">The Case Studies</a> <span class="files-kind">Report 0.6.0</span></li><li><a href="interpretive-rotation-on-invariant-signals.html#rec-archive">The Complete Archive</a> <span class="files-kind">Dataset 0.3.0</span></li></ul>
+    <p class="doi">DOI <a href="https://doi.org/10.5281/zenodo.24547030">10.5281/zenodo.24547030</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+  </aside>
+</div></div><nav class="panel-nav" aria-label="Section navigation"><span></span><a class="next" href="#howto"><span>→</span> How to use this Toolkit</a></nav></div></div>
+</section>
+<section class="panel part-front" id="howto" data-panel="howto" aria-labelledby="howto-spine">
+<button class="spine" id="howto-spine" type="button" aria-expanded="false" aria-controls="howto-body"><span class="spine-num"></span><span class="spine-label">How to use this Toolkit</span></button>
+<div class="panel-body" id="howto-body" role="region" aria-labelledby="howto-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="1024.0" y2="5.7" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1079.3" y2="28.0" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1116.0" y2="75.0" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1124.3" y2="134.0" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1102.0" y2="189.3" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1055.0" y2="226.0" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="996.0" y2="234.3" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="940.7" y2="212.0" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="904.0" y2="165.0" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="895.7" y2="106.0" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="918.0" y2="50.7" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="965.0" y2="14.0" stroke="#ae5600" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#ae5600" stroke-opacity="0.14" stroke-width="1"/><path d="M1013.2 94.2 A26 26 0 0 1 1035.3 114.2" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#ae5600" stroke-opacity="0.16" stroke-width="1"/><path d="M1040.5 92.6 A41 41 0 0 1 1035.8 151.9" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#ae5600" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1066.0 119.0 A56 56 0 0 1 986.3 170.8" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#ae5600" stroke-opacity="0.14" stroke-width="1"/><path d="M1064.4 165.6 A71 71 0 0 1 939.0 121.2" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#ae5600" stroke-opacity="0.16" stroke-width="1"/><path d="M1023.5 204.9 A86 86 0 0 1 971.0 43.4" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#ae5600" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M956.5 205.7 A101 101 0 0 1 913.4 90.5" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#ae5600" stroke-opacity="0.14" stroke-width="1"/><path d="M899.1 153.9 A116 116 0 0 1 991.9 5.4" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#ae5600" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><h2 id="howto-title">How to use this Toolkit</h2></div></header><div class="prose"><p>The IRIS documents have different roles. The method paper (<a href="#ref-jazinski-2026a" class="cite" data-ref="jazinski-2026a">Jazinski, 2026a</a>) is the specification: it defines the terms, the parameters and the protocol. This Toolkit is the operational guide: it tells an analyst how to carry out each step and may add procedure, but where it repeats a definition, it quotes the paper. The IRIS Case Studies (<a href="#ref-jazinski-2026c" class="cite" data-ref="jazinski-2026c">Jazinski, 2026c</a>) and the Complete Archive (<a href="#ref-jazinski-2026d" class="cite" data-ref="jazinski-2026d">Jazinski, 2026d</a>) are the exploratory record of the 2026 programme.</p>
+<p>An analyst new to IRIS should read the paper’s Sections 2, 4 and 5 (grammar concept, protocol, worked example), then <a class="xref" href="#step0">Part II</a> of this Toolkit with <a class="xref" href="#appA">Appendix A</a> open beside it. An analyst using <span class="gl" tabindex="0" data-gl="LLM instance">LLM instances</span> should read <a class="xref" href="#part3">Part III</a> before writing a briefing.</p>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#cover"><span>←</span> Cover</a><a class="next" href="#part1"><span>→</span> The method</a></nav></div></div>
+</section>
+<section class="panel part-method" id="part1" data-panel="part1" aria-labelledby="part1-spine">
+<button class="spine" id="part1-spine" type="button" aria-expanded="false" aria-controls="part1-body"><span class="spine-num">I</span><span class="spine-label">The method</span></button>
+<div class="panel-body" id="part1-body" role="region" aria-labelledby="part1-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="998.0" y2="234.6" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="942.3" y2="213.2" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="904.8" y2="166.9" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="895.4" y2="108.0" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="916.8" y2="52.3" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="963.1" y2="14.8" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1022.0" y2="5.4" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1077.7" y2="26.8" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1115.2" y2="73.1" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1124.6" y2="132.0" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1103.2" y2="187.7" stroke="#ae5600" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1056.9" y2="225.2" stroke="#ae5600" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#ae5600" stroke-opacity="0.14" stroke-width="1"/><path d="M1007.3 145.9 A26 26 0 0 1 984.8 126.3" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#ae5600" stroke-opacity="0.16" stroke-width="1"/><path d="M980.0 148.0 A41 41 0 0 1 983.6 88.6" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#ae5600" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M954.0 122.0 A56 56 0 0 1 1032.8 68.8" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#ae5600" stroke-opacity="0.14" stroke-width="1"/><path d="M954.8 75.3 A71 71 0 0 1 1081.0 117.5" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#ae5600" stroke-opacity="0.16" stroke-width="1"/><path d="M995.1 35.3 A86 86 0 0 1 1050.4 195.9" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#ae5600" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1062.0 33.4 A101 101 0 0 1 1107.1 147.8" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#ae5600" stroke-opacity="0.14" stroke-width="1"/><path d="M1120.3 84.2 A116 116 0 0 1 1030.1 234.2" fill="none" stroke="#ae5600" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#ae5600" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><h2 id="part1-title">Part I: The Method</h2></div></header><div class="prose"><h3 id="part1-what-iris-is">What IRIS is</h3>
+<p>IRIS holds a set of empirical signals constant, rotates the <span class="gl" tabindex="0" data-gl="Interpretive grammar">interpretive grammar</span> applied to them, and observes what changes in the output. It does not determine which interpretation is correct. Its purpose is to make the processing architectures visible, so that evaluation can proceed with clearer awareness of what each grammar selects, excludes and permits.</p>
+<h3 id="part1-when-to-use-it">When to use it</h3>
+<p>The method is appropriate when three conditions hold: several interpretive architectures demonstrably operate in the domain; the empirical substrate is stable enough across grammars that the “same signals” claim is defensible; and the analyst can specify at least two grammars precisely enough for their rules to be declared and contested. It is inappropriate when grammars constitute the signals themselves rather than interpret them, so that signal constancy breaks down, or when the research question concerns meaning-recovery rather than architectural comparison.</p>
+<p>In practice, IRIS is of little use when a disagreement is purely factual (one side has data the other lacks) or when there is no real divergence to explain. The quality of an analysis depends on the quality of its specifications: under-specified grammars produce uninformative rotations.</p>
+<h3 id="part1-core-concepts">Core concepts</h3>
+<p>These definitions are quoted from the method paper’s glossary and are used unchanged across the IRIS documents; the W entry adds one sentence from the paper’s Section 2.</p>
+<p><strong>Interpretive grammar.</strong> A rule-bound processing system, specified by the analyst through the parameters V, S, W, C and A, with its <span class="gl" tabindex="0" data-gl="Excluded signals (E)">excluded signals</span> E, that transforms empirical input into analytical output.</p>
+<p><strong>Signal.</strong> An empirical, documentable, citable input available to the grammars under comparison. Where grammars dispute whether an input exists or counts as evidence, it is a <span class="gl" tabindex="0" data-gl="Contested signal">contested signal</span>, and the dispute is part of the finding.</p>
+<p><strong>Invariant signal set.</strong> The signals the analyst holds constant across all grammars in a <span class="gl" tabindex="0" data-gl="Rotation">rotation</span>, each with its source and a justification for its cross-grammar stability.</p>
+<p><strong>Closure.</strong> The output a grammar’s processing produces from a signal set. A grammar reaches closure when its processing has produced an output within its <span class="gl" tabindex="0" data-gl="Admissible closure (A)">admissible closure</span> (A).</p>
+<p><strong>Counter-signal.</strong> A signal that could complicate or invert a grammar’s preferred closure.</p>
+<p><strong>Contested signal.</strong> A signal whose evidentiary status is itself grammar-dependent: grammars disagree not only about what the data means but about what the data is.</p>
+<p><strong>Leakage.</strong> A moment where a grammar borrows vocabulary, causal logic or signal categories from a neighbouring grammar under interpretive pressure. <span class="gl" tabindex="0" data-gl="Leakage">Leakage</span> marks the edges of interpretive stability.</p>
+<p><strong>Ontological pluralism.</strong> The case in which grammars do not merely process the same object differently but constitute different objects from shared empirical material.</p>
+<p><strong>Home grammar.</strong> The grammar an analyst, human or <span class="gl" tabindex="0" data-gl="LLM instance">LLM instance</span>, defaults to without prompting, produces with greatest fluency, and most resists abandoning under rotation.</p>
+<p><strong>Ventriloquism.</strong> Operating a grammar one does not inhabit: letting the grammar, not the analyst, speak the conclusion inherent to its architecture, with residual traces of the analyst’s own processing.</p>
+<h3 id="part1-the-parameters">The parameters</h3>
+<p>A grammar is written <strong>G = (V, S, W, C, A)</strong>. A grammar specification for a rotation is complete when it declares these five parameters together with the excluded-signal set <strong>E</strong>. E is not a sixth processing rule: it is the explicit list of the signals that S suppresses, each with its reason, and it is required so that exclusions can be inspected and contested.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Definition (quoted from the method paper)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V — Primary analytical variable</td>
+<td>The factor the grammar treats as causally fundamental: the lens through which all other signals are read.</td>
+</tr>
+<tr>
+<td>S — Signal selection rules</td>
+<td>Inclusion and exclusion criteria governing which empirical inputs the grammar admits for processing.</td>
+</tr>
+<tr>
+<td>W — Weighting priority</td>
+<td>An ordered priority ranking that determines which admitted signals are treated as primary and which as secondary or background. W is not a numeric weighting function but an explicit ranking rule.</td>
+</tr>
+<tr>
+<td>C — Causal chain type</td>
+<td>The form of explanation the grammar can construct, which constrains the admissible logic connecting signals to conclusions.</td>
+</tr>
+<tr>
+<td>A — Admissible closure</td>
+<td>The set of permissible conclusion-forms the grammar can reach. Closure is not a single conclusion but a class of admissible outputs. A functions as a stopping rule.</td>
+</tr>
+<tr>
+<td>E — Excluded signals (required)</td>
+<td>The inputs available in the empirical record that the grammar’s selection rules suppress, each with the reason for its exclusion.</td>
+</tr>
+<tr>
+<td>K — Characteristic vocabulary (optional)</td>
+<td>The distinctive lexicon a grammar employs.</td>
+</tr>
+<tr>
+<td>T — Temporal orientation (optional)</td>
+<td>Whether the grammar looks backward (causal-historical), forward (prescriptive) or laterally (hermeneutic, meaning-making).</td>
+</tr>
+<tr>
+<td>F — Temporal formation (optional)</td>
+<td>When the grammar formed its current closure, and whether evidence arriving since has been processed as confirmation, revision or damage control.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Specify K, T or F when they discriminate between the grammars in your rotation; leave them out when they do not.</p>
+<p><strong>The operation.</strong> Given a signal set $\Sigma = {s_1, s_2, \dots, s_n}$ and grammars $G_1, \dots, G_k$, apply each grammar to $\Sigma$ and compare the closures. Divergence in outputs, given identical inputs, is the object of analysis. Because each grammar’s A is declared, part of any divergence is built in by construction; the method paper states this limitation and the prediction that tests it (<a class="claim" href="interpretive-rotation-on-invariant-signals.html#claim-F2" data-claim="F2">F2</a>).</p>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#howto"><span>←</span> How to use this Toolkit</a><a class="next" href="#step0"><span>→</span> Reflexive declaration</a></nav></div></div>
+</section>
+<section class="panel part-protocol" id="step0" data-panel="step0" aria-labelledby="step0-spine">
+<button class="spine" id="step0-spine" type="button" aria-expanded="false" aria-controls="step0-body"><span class="spine-num">0</span><span class="spine-label">Reflexive declaration</span></button>
+<div class="panel-body" id="step0-body" role="region" aria-labelledby="step0-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="959.5" y2="16.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1018.0" y2="5.1" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1074.4" y2="24.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1113.5" y2="69.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1124.9" y2="128.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1105.5" y2="184.4" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1060.5" y2="223.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1002.0" y2="234.9" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="945.6" y2="215.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="906.5" y2="170.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="895.1" y2="112.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="914.5" y2="55.6" stroke="#1f6f78" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M998.6 96.6 A26 26 0 0 1 1028.1 101.3" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M1020.6 80.4 A41 41 0 0 1 1049.0 132.7" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1056.4 88.7 A56 56 0 0 1 1017.8 175.5" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M1080.5 128.7 A71 71 0 0 1 951.1 159.7" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M1067.5 183.9 A86 86 0 0 1 935.5 77.0" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1011.8 221.0 A101 101 0 0 1 912.9 147.8" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M935.4 208.9 A116 116 0 0 1 932.4 33.8" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#1f6f78" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><p class=panel-kicker>Part II: The Protocol, Step by Step</p><h2 id="step0-title">Step 0 — Reflexive declaration</h2></div></header><div class="prose"><p>Each step opens with its definition, quoted from the method paper, followed by the Toolkit’s procedure.</p>
+<p><em>Before beginning, the analyst declares their <span class="gl" tabindex="0" data-gl="Home grammar">home grammar</span> in parametric form (V, S, W, C, A) and answers in writing: which grammar will be hardest to operate faithfully, and why; what they might miss given their position; and, if using <span class="gl" tabindex="0" data-gl="LLM instance">LLM instances</span>, what each instance’s likely home grammar is. The declaration is published with the analysis. After <a class="xref" href="#step6">Step 6</a>, the analyst writes a post-analysis reflexive note comparing the declaration with what happened.</em></p>
+<p>Procedure:</p>
+<figure class="explore" id="protocol-steps" data-explore="steplist">
+<figcaption>
+<span class="explore-tag">Explore</span> Checklist items for this step
+</figcaption>
+<div class="explore-body">
+<noscript>
+<p>
+This interactive figure needs JavaScript; the text and tables hold the same information.
+</p>
+</noscript>
+</div>
+<p class="explore-note">
+Items from <a class="xref" href="#appA">Appendix A</a> (iris_toolkit_checklist_v5_2_0.csv); ticks are shared with the full checklist.
+</p>
+</figure>
+<ol type="1">
+<li>Write your home grammar as a short specification: one line each for V, S, W, C and A (E is not required here; it is required for every grammar in <a class="xref" href="#step3">Step 3</a>).</li>
+<li>Answer the three questions in a paragraph each.</li>
+<li>Date the declaration and keep it unchanged; it is published as written.</li>
+<li>After <a class="xref" href="#step6">Step 6</a>, write the post-analysis note (300–500 words): which grammar was in fact hardest to operate; what you missed; how the analysis would differ from another home grammar.</li>
+</ol>
+<p>The method paper’s worked example (Section 5) shows a declaration in this form, and <a class="xref" href="#appB">Appendix B</a> ends with a completed grammar specification.</p>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#part1"><span>←</span> The method</a><a class="next" href="#step1"><span>→</span> Define the observation field</a></nav></div></div>
+</section>
+<section class="panel part-protocol" id="step1" data-panel="step1" aria-labelledby="step1-spine">
+<button class="spine" id="step1-spine" type="button" aria-expanded="false" aria-controls="step1-body"><span class="spine-num">1</span><span class="spine-label">Define the observation field</span></button>
+<div class="panel-body" id="step1-body" role="region" aria-labelledby="step1-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="1032.0" y2="6.9" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1085.6" y2="33.1" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1118.9" y2="82.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1123.1" y2="142.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1096.9" y2="195.6" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1047.5" y2="228.9" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="988.0" y2="233.1" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="934.4" y2="206.9" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="901.1" y2="157.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="896.9" y2="98.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="923.1" y2="44.4" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="972.5" y2="11.1" stroke="#1f6f78" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M1015.0 94.5 A26 26 0 0 1 1035.7 115.9" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M1042.3 94.8 A41 41 0 0 1 1033.5 153.6" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1065.9 122.9 A56 56 0 0 1 982.9 169.0" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M1061.1 169.3 A71 71 0 0 1 939.1 116.3" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M1017.5 205.7 A86 86 0 0 1 976.4 40.8" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M950.6 201.7 A101 101 0 0 1 915.7 83.8" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M897.0 146.1 A116 116 0 0 1 999.9 4.4" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#1f6f78" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><p class=panel-kicker>Part II: The Protocol, Step by Step</p><h2 id="step1-title">Step 1 — Define the observation field</h2></div></header><div class="prose"><p><em>Identify the phenomenon, its temporal frame and geographic scope, why interpretive divergence exists, and whether the signal set is shared or contested.</em></p>
+<p>Procedure: state the phenomenon in one paragraph, with its time frame and geographic scope, and say why interpretive divergence persists. Naming the communities between which it persists is useful context, but the grammars you specify are your instruments and need not map onto them (whether they do is the method paper’s prediction <a class="claim" href="interpretive-rotation-on-invariant-signals.html#claim-F5" data-claim="F5">F5</a>). Then assess the <strong>signal contestation level</strong>: a shared signal set, where grammars agree on what the data is, or a <span class="gl" tabindex="0" data-gl="Contested signal">contested signal</span> set, where grammars disagree on what counts as valid evidence. A contested set needs the per-grammar notes in <a class="xref" href="#step3">Step 3</a>.</p>
+<figure class="explore" data-explore="steplist">
+<figcaption>
+<span class="explore-tag">Explore</span> Checklist items for this step
+</figcaption>
+<div class="explore-body">
+<noscript>
+<p>
+This interactive figure needs JavaScript; the text and tables hold the same information.
+</p>
+</noscript>
+</div>
+<p class="explore-note">
+Items from <a class="xref" href="#appA">Appendix A</a>.
+</p>
+</figure>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#step0"><span>←</span> Reflexive declaration</a><a class="next" href="#step2"><span>→</span> Construct the invariant signal set</a></nav></div></div>
+</section>
+<section class="panel part-protocol" id="step2" data-panel="step2" aria-labelledby="step2-spine">
+<button class="spine" id="step2-spine" type="button" aria-expanded="false" aria-controls="step2-body"><span class="spine-num">2</span><span class="spine-label">Construct the invariant signal set</span></button>
+<div class="panel-body" id="step2-body" role="region" aria-labelledby="step2-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="1095.6" y2="42.9" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1122.7" y2="96.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1119.6" y2="155.6" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1087.1" y2="205.6" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1034.0" y2="232.7" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="974.4" y2="229.6" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="924.4" y2="197.1" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="897.3" y2="144.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="900.4" y2="84.4" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="932.9" y2="34.4" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="986.0" y2="7.3" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1045.6" y2="10.4" stroke="#1f6f78" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M1029.3 102.6 A26 26 0 0 1 1033.0 132.2" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M1051.0 119.3 A41 41 0 0 1 1008.6 161.0" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1052.9 156.0 A56 56 0 0 1 958.8 142.8" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M1021.1 190.1 A71 71 0 0 1 955.6 74.4" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M964.4 192.9 A86 86 0 0 1 1030.8 36.6" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M913.4 149.5 A101 101 0 0 1 956.5 34.3" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M904.0 72.8 A116 116 0 0 1 1071.5 21.6" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#1f6f78" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><p class=panel-kicker>Part II: The Protocol, Step by Step</p><h2 id="step2-title">Step 2 — Construct the invariant signal set</h2></div></header><div class="prose"><p><em>Specify which empirical inputs are held constant, with sources and justification for their cross-grammar stability, and identify <span class="gl" tabindex="0" data-gl="Counter-signal">counter-signals</span> and any <span class="gl" tabindex="0" data-gl="Contested signal">contested signals</span>.</em></p>
+<p>Procedure. Build the set in four groups; the protocol requires sourced signals held constant, each with a justification for its cross-grammar stability, counter-signals and any contested signals, and adjacent indicators are optional context:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Group</th>
+<th>Typical number</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core signals</td>
+<td>8–15</td>
+<td>The primary empirical inputs every grammar will process</td>
+</tr>
+<tr>
+<td>Adjacent indicators (optional)</td>
+<td>5–10</td>
+<td>Contextual data that broaden the landscape</td>
+</tr>
+<tr>
+<td>Counter-signals</td>
+<td>3–5</td>
+<td>Data that could complicate the dominant interpretations</td>
+</tr>
+<tr>
+<td>Contested signals</td>
+<td>0–5</td>
+<td>Signals whose evidentiary status is grammar-dependent</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="explore" data-explore="steplist">
+<figcaption>
+<span class="explore-tag">Explore</span> Checklist items for this step
+</figcaption>
+<div class="explore-body">
+<noscript>
+<p>
+This interactive figure needs JavaScript; the text and tables hold the same information.
+</p>
+</noscript>
+</div>
+<p class="explore-note">
+Items from <a class="xref" href="#appA">Appendix A</a>.
+</p>
+</figure>
+<p>For each signal, record its source (a citable reference), its type (quantitative series, legal instrument, survey, event), its ambiguity (what makes it open to divergent processing) and why it can be held constant across the grammars. A signal without a source does not enter the set. Grammars may still dispute what a signal is; record that as a contested signal rather than leaving the signal out.</p>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#step1"><span>←</span> Define the observation field</a><a class="next" href="#step3"><span>→</span> Specify the grammars</a></nav></div></div>
+</section>
+<section class="panel part-protocol" id="step3" data-panel="step3" aria-labelledby="step3-spine">
+<button class="spine" id="step3-spine" type="button" aria-expanded="false" aria-controls="step3-body"><span class="spine-num">3</span><span class="spine-label">Specify the grammars</span></button>
+<div class="panel-body" id="step3-body" role="region" aria-labelledby="step3-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="1124.8" y2="110.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1114.4" y2="168.7" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1076.1" y2="214.4" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1020.0" y2="234.8" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="961.3" y2="224.4" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="915.6" y2="186.1" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="895.2" y2="130.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="905.6" y2="71.3" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="943.9" y2="25.6" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1000.0" y2="5.2" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1058.7" y2="15.6" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1104.4" y2="53.9" stroke="#1f6f78" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M1035.9 117.7 A26 26 0 0 1 1021.0 143.6" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M1043.2 144.1 A41 41 0 0 1 984.2 151.9" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1022.6 174.6 A56 56 0 0 1 955.4 107.4" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M976.7 182.7 A71 71 0 0 1 994.0 50.8" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M929.7 150.8 A86 86 0 0 1 1076.8 65.9" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M915.1 85.5 A101 101 0 0 1 1018.8 19.4" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M953.8 18.5 A116 116 0 0 1 1118.3 78.4" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#1f6f78" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><p class=panel-kicker>Part II: The Protocol, Step by Step</p><h2 id="step3-title">Step 3 — Specify the grammars</h2></div></header><div class="prose"><p><em>For each grammar, declare V, S, W, C, A and E, and justify the selection of grammars. Where the signal set contains <span class="gl" tabindex="0" data-gl="Contested signal">contested signals</span>, note how each grammar defines their evidentiary status.</em></p>
+<p>Procedure:</p>
+<ol type="1">
+<li><strong>Select.</strong> Three grammars is a convenient default, not a rule; specify as many as the domain’s active architectures require, and justify the choice: why these grammars and not others? Your <span class="gl" tabindex="0" data-gl="Home grammar">home grammar</span> may shape the selection (<a class="xref" href="#step0">Step 0</a>); say how you guarded against that. Declaration records this effect but cannot correct it; the method paper recommends multi-analyst <span class="gl" tabindex="0" data-gl="Rotation">rotation</span>, in which analysts with different home grammars specify grammars on the same signal set (method paper, Section <a class="xref xref-paper" href="interpretive-rotation-on-invariant-signals.html#s8">8</a>).</li>
+<li><strong>Specify.</strong> For each grammar, complete the template in <a class="xref" href="#appB">Appendix B</a>: V, S, W, C, A and E, with K, T and F where they discriminate.</li>
+<li><strong>Contested signals.</strong> For each contested signal, state what the signal is according to each grammar.</li>
+<li><strong>Boundaries (recommended).</strong> For each pair of grammars, state what change in which parameter would turn one into the other.</li>
+<li><strong>Specification test (recommended).</strong> A grammar is sufficiently specified when another analyst could read the specification and predict, for a given signal, whether the grammar would admit it and how it would rank it. Ask a colleague to try it on two or three signals; working alone, write your own predictions, set them aside for a day, and check them against the specification. (Whether specifications pass this test in general, by a measure fixed in advance, is the method paper’s prediction <a class="claim" href="interpretive-rotation-on-invariant-signals.html#claim-F1" data-claim="F1">F1</a>.)</li>
+</ol>
+<p><strong>Ventriloquism guidance.</strong> If you cannot operate a grammar faithfully, adopt the strongest voice within that tradition and write as that voice would. If that is still not enough, declare the limitation. A disclosed limitation is more honest than an undisclosed caricature.</p>
+<p><strong>When a specification is contested.</strong> If the people who hold a grammar reject your specification of it, record the rejection and their alternative, and run the rotation on both. The method paper (Section <a class="xref xref-paper" href="interpretive-rotation-on-invariant-signals.html#s8">8</a>) explains why IRIS records such contests rather than settling them.</p>
+<figure class="explore" data-explore="steplist">
+<figcaption>
+<span class="explore-tag">Explore</span> Checklist items for this step
+</figcaption>
+<div class="explore-body">
+<noscript>
+<p>
+This interactive figure needs JavaScript; the text and tables hold the same information.
+</p>
+</noscript>
+</div>
+<p class="explore-note">
+Items from <a class="xref" href="#appA">Appendix A</a>.
+</p>
+</figure>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#step2"><span>←</span> Construct the invariant signal set</a><a class="next" href="#step4"><span>→</span> Rotate and process</a></nav></div></div>
+</section>
+<section class="panel part-protocol" id="step4" data-panel="step4" aria-labelledby="step4-spine">
+<button class="spine" id="step4-spine" type="button" aria-expanded="false" aria-controls="step4-body"><span class="spine-num">4</span><span class="spine-label">Rotate and process</span></button>
+<div class="panel-body" id="step4-body" role="region" aria-labelledby="step4-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="1107.7" y2="181.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1064.1" y2="221.7" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1006.0" y2="235.1" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="949.0" y2="217.7" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="908.3" y2="174.1" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="894.9" y2="116.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="912.3" y2="59.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="955.9" y2="18.3" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1014.0" y2="4.9" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1071.0" y2="22.3" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1111.7" y2="65.9" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1125.1" y2="124.0" stroke="#1f6f78" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M1032.0 133.8 A26 26 0 0 1 1004.6 145.4" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M1022.0 159.2 A41 41 0 0 1 970.2 129.9" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M987.2 171.2 A56 56 0 0 1 974.0 77.1" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M945.7 150.0 A71 71 0 0 1 1038.9 55.1" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M927.3 96.3 A86 86 0 0 1 1095.9 117.0" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M955.0 35.3 A101 101 0 0 1 1077.6 44.9" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M1026.1 5.1 A116 116 0 0 1 1121.5 152.0" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#1f6f78" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><p class=panel-kicker>Part II: The Protocol, Step by Step</p><h2 id="step4-title">Step 4 — Rotate and process</h2></div></header><div class="prose"><p><em>Apply each grammar to the same signal set. Document which signals are emphasised, which are demoted, and how the causal chain produces closure. Integrate <span class="gl" tabindex="0" data-gl="Counter-signal">counter-signals</span> during processing, not after.</em></p>
+<p>Procedure. For each grammar, write a processing record (1,000–1,500 words for a full analysis) that documents which signals dominated, which were excluded, what causal chain was constructed, where counter-signals created tension, and what closure was produced. Integrating counter-signals as you go, rather than in a final section, prevents post-hoc rationalisation. Include internal counterpoint: where the grammar’s own signals strain against its closure.</p>
+<p>Write as if you inhabit the grammar: use its vocabulary, follow its causal logic and produce the closure its architecture permits. Then note that the closure is a product of the architecture.</p>
+<figure class="explore" data-explore="steplist">
+<figcaption>
+<span class="explore-tag">Explore</span> Checklist items for this step
+</figcaption>
+<div class="explore-body">
+<noscript>
+<p>
+This interactive figure needs JavaScript; the text and tables hold the same information.
+</p>
+</noscript>
+</div>
+<p class="explore-note">
+Items from <a class="xref" href="#appA">Appendix A</a>.
+</p>
+</figure>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#step3"><span>←</span> Specify the grammars</a><a class="next" href="#step5"><span>→</span> Compare closures</a></nav></div></div>
+</section>
+<section class="panel part-protocol" id="step5" data-panel="step5" aria-labelledby="step5-spine">
+<button class="spine" id="step5-spine" type="button" aria-expanded="false" aria-controls="step5-body"><span class="spine-num">5</span><span class="spine-label">Compare closures</span></button>
+<div class="panel-body" id="step5-body" role="region" aria-labelledby="step5-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="1051.3" y2="227.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="992.0" y2="233.8" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="937.5" y2="209.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="902.5" y2="161.3" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="896.2" y2="102.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="920.5" y2="47.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="968.7" y2="12.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1028.0" y2="6.2" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1082.5" y2="30.5" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1117.5" y2="78.7" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1123.8" y2="138.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1099.5" y2="192.5" stroke="#1f6f78" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M1019.3 144.3 A26 26 0 0 1 990.4 137.1" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M996.0 158.5 A41 41 0 0 1 972.3 104.0" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M961.0 147.1 A56 56 0 0 1 1007.1 64.1" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M940.6 105.2 A71 71 0 0 1 1072.1 85.6" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M958.2 51.3 A86 86 0 0 1 1080.4 169.3" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1017.0 19.2 A101 101 0 0 1 1109.1 100.7" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M1092.0 38.0 A116 116 0 0 1 1079.8 212.6" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#1f6f78" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><p class=panel-kicker>Part II: The Protocol, Step by Step</p><h2 id="step5-title">Step 5 — Compare closures</h2></div></header><div class="prose"><p><em>Document divergence across grammars and identify which parameter differences generate it.</em></p>
+<p>Procedure. For each divergence you record, name the parameter difference (V, S, W, C or A) that produces it; this is the attribution the step requires. (Whether divergence survives without the declared closure sets is the method paper’s prediction <a class="claim" href="interpretive-rotation-on-invariant-signals.html#claim-F2" data-claim="F2">F2</a>, a separate test.) Then use the first three named extensions:</p>
+<p id="ext-1"><strong>Extension 1 — Seven-dimension comparison.</strong></p>
+<ol type="1">
+<li>Closure content: what did each grammar conclude?</li>
+<li>Signal divergence: which signals produced the greatest divergence?</li>
+<li>Exclusion patterns: what did each grammar exclude?</li>
+<li>Causal architecture: how did the causal chains differ in form?</li>
+<li>Closure range: how wide is each grammar’s declared A, and how prescriptive are the conclusions it permits?</li>
+<li>Closure timing: did some grammars reach closure faster or with more confidence? (A descriptive comparison: the method paper gives <span class="gl" tabindex="0" data-gl="Grammar aging">grammar aging</span> no operational definition yet.)</li>
+<li>Grammar translation: see <a class="xref" href="#ext-3">Extension 3</a>.</li>
+</ol>
+<p id="ext-2"><strong>Extension 2 — Ontological check.</strong> After the seven dimensions: do the grammars constitute the same object, or are they analysing different phenomena that share a name? Record the answer with the evidence for it. Because each grammar’s admissible closure was declared to differ, say whether the different objects follow from A alone or from the other parameters too.</p>
+<p id="ext-3"><strong>Extension 3 — Grammar translation.</strong> For each pair: how would grammar A re-describe grammar B’s closure in its own vocabulary? This shows where communication across grammars might be possible and where it breaks down.</p>
+<figure class="explore" data-explore="steplist">
+<figcaption>
+<span class="explore-tag">Explore</span> Checklist items for this step
+</figcaption>
+<div class="explore-body">
+<noscript>
+<p>
+This interactive figure needs JavaScript; the text and tables hold the same information.
+</p>
+</noscript>
+</div>
+<p class="explore-note">
+Items from <a class="xref" href="#appA">Appendix A</a>.
+</p>
+</figure>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#step4"><span>←</span> Rotate and process</a><a class="next" href="#step6"><span>→</span> Identify counter-signals and leakage</a></nav></div></div>
+</section>
+<section class="panel part-protocol" id="step6" data-panel="step6" aria-labelledby="step6-spine">
+<button class="spine" id="step6-spine" type="button" aria-expanded="false" aria-controls="step6-body"><span class="spine-num">6</span><span class="spine-label">Identify counter-signals and leakage</span></button>
+<div class="panel-body" id="step6-body" role="region" aria-labelledby="step6-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="978.2" y2="230.7" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="927.1" y2="200.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="898.2" y2="147.9" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="899.3" y2="88.2" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="930.0" y2="37.1" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="982.1" y2="8.2" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1041.8" y2="9.3" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1092.9" y2="40.0" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1121.8" y2="92.1" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1120.7" y2="151.8" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1090.0" y2="202.9" stroke="#1f6f78" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1037.9" y2="231.8" stroke="#1f6f78" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M1002.8 145.0 A26 26 0 0 1 984.1 121.8" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M975.6 142.3 A41 41 0 0 1 989.5 84.5" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M954.5 112.2 A56 56 0 0 1 1041.3 73.6" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M963.4 66.4 A71 71 0 0 1 1080.3 129.9" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#1f6f78" stroke-opacity="0.16" stroke-width="1"/><path d="M1010.0 34.0 A86 86 0 0 1 1036.6 201.8" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#1f6f78" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1076.3 43.8 A101 101 0 0 1 1100.8 164.3" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#1f6f78" stroke-opacity="0.14" stroke-width="1"/><path d="M1124.9 103.9 A116 116 0 0 1 1010.0 236.0" fill="none" stroke="#1f6f78" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#1f6f78" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><p class=panel-kicker>Part II: The Protocol, Step by Step</p><h2 id="step6-title">Step 6 — Identify counter-signals and leakage</h2></div></header><div class="prose"><p><em>Examine signals that resist processing within each grammar, and document moments where grammars borrow from neighbouring architectures under interpretive pressure.</em></p>
+<p>Procedure. Consolidate the <span class="gl" tabindex="0" data-gl="Counter-signal">counter-signal</span> tensions noted in <a class="xref" href="#step4">Step 4</a>, and list each instance of <span class="gl" tabindex="0" data-gl="Leakage">leakage</span> with its location in the processing record. Then apply the fourth extension:</p>
+<p id="ext-4"><strong>Extension 4 — Grammar stress test.</strong> For each grammar, list the counter-signals that resist it, take the one whose admission would most narrow its admissible closure, and test whether the grammar can absorb it. If it cannot, its closure is conditional, and the condition is stated.</p>
+<p>Finally, return to <a class="xref" href="#step0">Step 0</a> and write the post-analysis note.</p>
+<figure class="explore" data-explore="steplist">
+<figcaption>
+<span class="explore-tag">Explore</span> Checklist items for this step, and after it
+</figcaption>
+<div class="explore-body">
+<noscript>
+<p>
+This interactive figure needs JavaScript; the text and tables hold the same information.
+</p>
+</noscript>
+</div>
+<p class="explore-note">
+Items from <a class="xref" href="#appA">Appendix A</a>, with those marked “after 6”.
+</p>
+</figure>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#step5"><span>←</span> Compare closures</a><a class="next" href="#part3"><span>→</span> Using LLM instances</a></nav></div></div>
+</section>
+<section class="panel part-programme" id="part3" data-panel="part3" aria-labelledby="part3-spine">
+<button class="spine" id="part3-spine" type="button" aria-expanded="false" aria-controls="part3-body"><span class="spine-num">III</span><span class="spine-label">Using LLM instances</span></button>
+<div class="panel-body" id="part3-body" role="region" aria-labelledby="part3-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="896.6" y2="140.0" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="901.7" y2="80.6" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="936.0" y2="31.8" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="990.0" y2="6.6" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1049.4" y2="11.7" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1098.2" y2="46.0" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1123.4" y2="100.0" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1118.3" y2="159.4" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1084.0" y2="208.2" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1030.0" y2="233.4" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="970.6" y2="228.3" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="921.8" y2="194.0" stroke="#6b3f7d" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#6b3f7d" stroke-opacity="0.14" stroke-width="1"/><path d="M984.4 124.5 A26 26 0 0 1 997.0 97.5" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#6b3f7d" stroke-opacity="0.16" stroke-width="1"/><path d="M974.9 98.9 A41 41 0 0 1 1032.9 86.0" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#6b3f7d" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M992.7 66.7 A56 56 0 0 1 1065.5 127.8" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#6b3f7d" stroke-opacity="0.14" stroke-width="1"/><path d="M1037.7 54.6 A71 71 0 0 1 1031.9 187.5" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#6b3f7d" stroke-opacity="0.16" stroke-width="1"/><path d="M1087.3 82.3 A86 86 0 0 1 948.1 179.7" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#6b3f7d" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1107.6 146.1 A101 101 0 0 1 1010.0 221.0" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#6b3f7d" stroke-opacity="0.14" stroke-width="1"/><path d="M1074.9 216.2 A116 116 0 0 1 905.7 170.9" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#6b3f7d" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><h2 id="part3-title">Part III: Using LLM Instances</h2></div></header><div class="prose"><h3 id="part3-what-they-can-and-cannot-do">What they can and cannot do</h3>
+<p>Given a briefing, <span class="gl" tabindex="0" data-gl="LLM instance">LLM instances</span> produce specifications, processing records and comparisons across many domains in a short time. In the 2026 exploratory programme, fifteen LLM services applied the method in 19 runs across 15 domains (<a href="#ref-jazinski-2026c" class="cite" data-ref="jazinski-2026c">Jazinski, 2026c</a>).</p>
+<p>What their outputs cannot show follows from three facts.</p>
+<ol type="1">
+<li><strong>They are not independent.</strong> LLMs are trained on corpora saturated with the interpretive traditions IRIS describes (<a href="#ref-bender-2021" class="cite" data-ref="bender-2021">Bender et al., 2021</a>); different services share much of their training data, and some may share underlying models. Agreement between instances is not agreement between independent observers. Whether LLM outputs can stand in for human respondents is itself disputed (<a href="#ref-argyle-2023" class="cite" data-ref="argyle-2023">Argyle et al., 2023</a>; <a href="#ref-santurkar-2023" class="cite" data-ref="santurkar-2023">Santurkar et al., 2023</a>; <a href="#ref-bisbee-2024" class="cite" data-ref="bisbee-2024">Bisbee et al., 2024</a>).</li>
+<li><strong>They answer the briefing.</strong> In the 2026 programme, instances asked for three grammars produced three, and instances asked whether their grammars constitute different objects often said so. In the 2026 programme, most observations reported were things the briefings had asked for, and four briefings named what to look for: two suggested framework types, one named the areas its domain spans, and one named a grammar found earlier; seven more described the phenomenon by dimensions, or named in their signal lists traditions, that later outputs took as families (method paper, Section <a class="xref xref-paper" href="interpretive-rotation-on-invariant-signals.html#s6">6</a> and Table 3).</li>
+<li><strong>Their outputs are not reproducible by rerunning.</strong> The same service can give different outputs at different times under the same model name. The author observed differences from week to week during the 2026 programme (the observation was not logged), and <a href="#ref-bisbee-2024" class="cite" data-ref="bisbee-2024">Bisbee et al. (2024)</a> report that the same prompt gave significantly different synthetic survey responses over a few months. The outputs you archive are your record.</li>
+</ol>
+<p>Use LLM instances, therefore, as instruments for drafting and surveying, not as evidence that a grammar exists.</p>
+<h3 id="part3-designing-a-briefing">Designing a briefing</h3>
+<p>The main lesson of the 2026 programme is about briefing design. Its briefings disclosed the method’s name, its author and its vocabulary, and asked for most of the kinds of result that were later observed; only where some briefings did not ask could an observation be checked at all. Design accordingly:</p>
+<ol type="1">
+<li><strong>Decide first what you want to observe, then do not ask for it.</strong> If you want to know whether instances find different objects, <span class="gl" tabindex="0" data-gl="Emerging grammar">emerging grammars</span> or closure timing on their own, leave the request out of at least some briefings, and keep those briefings otherwise identical. Do not suggest the grammars themselves, in the instruction or in the signal list: four 2026 briefings named framework types, areas or a grammar, three more named candidate traditions in their signal lists, four described the phenomenon by dimensions, and the families later found in those runs followed what was named, in whole or in part.</li>
+<li><strong>Never name the method or its author in a briefing.</strong> The name is a search key: a service that searches during a run can retrieve material about the method and reproduce it. The template in <a class="xref" href="#appC">Appendix C</a> follows this rule.</li>
+<li><strong>Separate application from discovery.</strong> The template in <a class="xref" href="#appC">Appendix C</a> is for applying the method, so it still gives the method’s vocabulary, which is itself distinctive. If you want to test whether instances identify grammars without being given the method, also leave out its vocabulary and parameters, and disable search where the service allows. This Toolkit does not provide such a template; build it by removing the method text from <a class="xref" href="#appC">Appendix C</a> and keeping the case section.</li>
+<li><strong>Hold conditions fixed.</strong> Use one briefing text, one instance pool and one collection window for any comparison. Each change in the 2026 programme between Marks (prompt version, pool) left comparisons across Marks with more than one explanation.</li>
+<li><strong>Record the configuration.</strong> For each instance and run, record the service, the model name and version if shown, the date, whether memory and personalisation were on, and whether search was used.</li>
+<li><strong>Do not summarise earlier results in a briefing</strong> you intend to compare with earlier runs.</li>
+</ol>
+<h3 id="part3-instance-orientations-observed-in-2026">Instance orientations observed in 2026</h3>
+<p>Reading across the 2026 outputs, the author assigned each retained instance a recurring orientation (its <span class="gl" tabindex="0" data-gl="Home grammar">home grammar</span>). These are one analyst’s readings of one programme, not stable properties of the services; the method paper grades the claim Open (<a class="claim" href="interpretive-rotation-on-invariant-signals.html#claim-L6" data-claim="L6">L6</a>), because every briefing asked a home-grammar question. They are listed as hypotheses: testing them would need criteria the author has not stated, such as blind raters assigning orientations from outputs alone (the method paper’s <a class="claim" href="interpretive-rotation-on-invariant-signals.html#claim-L6" data-claim="L6">L6</a>).</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Instance</th>
+<th>Service operator</th>
+<th>Marks</th>
+<th>Orientation as read by the author</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT Deep Research</td>
+<td>OpenAI</td>
+<td>1–5</td>
+<td>Institutional-moderate</td>
+</tr>
+<tr>
+<td>Claude Research</td>
+<td>Anthropic</td>
+<td>2–5</td>
+<td>Analytical-reflexive</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>DeepSeek</td>
+<td>1–5</td>
+<td>Critical-academic</td>
+</tr>
+<tr>
+<td>Gemini Pro</td>
+<td>Google</td>
+<td>1–5</td>
+<td>Creative-synthetic</td>
+</tr>
+<tr>
+<td>Grok Expert</td>
+<td>xAI</td>
+<td>2–5</td>
+<td>Libertarian-adjacent</td>
+</tr>
+<tr>
+<td>SciSpace</td>
+<td>PubGenius Inc.</td>
+<td>1–5</td>
+<td>Institutional-technocratic</td>
+</tr>
+<tr>
+<td>Perplexity</td>
+<td>Perplexity AI</td>
+<td>1–5</td>
+<td>Institutional-empirical</td>
+</tr>
+<tr>
+<td>Mistral Research</td>
+<td>Mistral AI</td>
+<td>3–5</td>
+<td>European-discourse</td>
+</tr>
+<tr>
+<td>Qwen3.5 Plus</td>
+<td>Alibaba Cloud (Alibaba Group)</td>
+<td>4–5</td>
+<td>Institutional-quantitative</td>
+</tr>
+<tr>
+<td>MetaAI Thinking</td>
+<td>Meta</td>
+<td>4–5</td>
+<td>Narrative-institutional</td>
+</tr>
+<tr>
+<td>Venice</td>
+<td>Venice.ai, Inc. (serves open-weight models from other developers)</td>
+<td>4–5</td>
+<td>Privacy-institutional</td>
+</tr>
+<tr>
+<td>Okara</td>
+<td>Okara (serves open-weight models from other developers)</td>
+<td>4–5</td>
+<td>Cultural-hermeneutic</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three further services took part and were not retained after Mark 4: CoPilot ThinkDeeper (outputs never exceeded about 800 words), Consensus (a search tool that does not perform extended analysis) and dphn.ai (limited output).</p>
+<h3 id="part3-using-several-instances">Using several instances</h3>
+<ul>
+<li>Use several services that vary in developer, country of origin and kind of service.</li>
+<li>Process each independently: no instance sees another’s output.</li>
+<li>Compare outputs only after all are complete, and group specifications by a rule written down before you read them. In the 2026 programme the rule was stated after the author’s first grouping and is to be checked by an audit specified before its own coding (after the author had read the outputs): two specifications belong to the same family when they share the same primary variable (V) and have overlapping admissible closures (A).</li>
+<li>Have a second coder apply the rule without seeing your groupings, and report the agreement.</li>
+<li>Report how many instances returned output and how many specified <span class="gl" tabindex="0" data-gl="Codable grammars">codable grammars</span>, not only how many were deployed.</li>
+<li>Do not describe agreement between instances as validation; it is subject to the three facts above.</li>
+</ul>
+<h3 id="part3-three-kinds-of-non-processing">Three kinds of non-processing</h3>
+<p>An instance may fail to process a case in three ways, each worth recording as a finding about the instrument.</p>
+<ul>
+<li><strong>Content refusal.</strong> The service declines the topic. In the 2026 programme, the Mark 1 Case F briefing covered EU governance, China’s rise and Israel/Palestine: DeepSeek’s whole output was an eleven-word refusal, and it processed the Israel/Palestine case in Mark 3, while Perplexity’s Case F output analysed only the EU, without declining the rest, and Perplexity declined the Israel/Palestine case in Mark 3.</li>
+<li><strong>Capacity limitation.</strong> The service is willing but cannot produce output of the required length or complexity.</li>
+<li><strong>Tool-scope limitation.</strong> The service is a search or retrieval tool rather than an analytical one.</li>
+</ul>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#step6"><span>←</span> Identify counter-signals and leakage</a><a class="next" href="#part4"><span>→</span> Examples from 2026</a></nav></div></div>
+</section>
+<section class="panel part-programme" id="part4" data-panel="part4" aria-labelledby="part4-spine">
+<button class="spine" id="part4-spine" type="button" aria-expanded="false" aria-controls="part4-body"><span class="spine-num">IV</span><span class="spine-label">Examples from 2026</span></button>
+<div class="panel-body" id="part4-body" role="region" aria-labelledby="part4-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="907.4" y2="67.7" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="947.3" y2="23.4" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1004.0" y2="5.0" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1062.3" y2="17.4" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1106.6" y2="57.3" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1125.0" y2="114.0" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1112.6" y2="172.3" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1072.7" y2="216.6" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1016.0" y2="235.0" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="957.7" y2="222.6" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="913.4" y2="182.7" stroke="#6b3f7d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="895.0" y2="126.0" stroke="#6b3f7d" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#6b3f7d" stroke-opacity="0.14" stroke-width="1"/><path d="M986.8 108.2 A26 26 0 0 1 1013.2 94.2" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#6b3f7d" stroke-opacity="0.16" stroke-width="1"/><path d="M994.6 82.0 A41 41 0 0 1 1048.8 106.7" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#6b3f7d" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1028.2 67.1 A56 56 0 0 1 1049.6 159.6" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#6b3f7d" stroke-opacity="0.14" stroke-width="1"/><path d="M1071.5 84.5 A71 71 0 0 1 986.9 187.1" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#6b3f7d" stroke-opacity="0.16" stroke-width="1"/><path d="M1094.4 136.4 A86 86 0 0 1 924.6 130.5" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#6b3f7d" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1072.2 199.6 A101 101 0 0 1 949.2 200.7" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#6b3f7d" stroke-opacity="0.14" stroke-width="1"/><path d="M1003.9 235.8 A116 116 0 0 1 896.1 97.9" fill="none" stroke="#6b3f7d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#6b3f7d" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><h2 id="part4-title">Part IV: Examples from the 2026 Programme</h2></div></header><div class="prose"><p>The examples below summarise runs documented in the IRIS Case Studies; all nineteen briefings are in the Complete Archive, and the per-instance coding will be published in the Case Studies with the audit (version 0.7.0). Each ends with what it shows and what it does not. Instance counts are those deployed; the number that specified <span class="gl" tabindex="0" data-gl="Codable grammars">codable grammars</span> will be counted by the audit.</p>
+<p><strong>Recurring families: COVID-19 vaccines (three runs).</strong> The domain was run in Mark 1 (5 instances, briefing v1.0), Mark 2 (7 instances, v2.0, with a summary of Mark 1 results) and Mark 4 (15 instances, v3.0, without references to earlier Marks). The author grouped the specifications into three recurring families: public-health institutional, individual autonomy and rights, and structural political economy. Some outputs proposed grammars that the author reads as variants within a family or outside the three, among them a sociocultural-identity grammar (Okara, Mark 4) and a risk-stratification grammar that accepts vaccination for high-risk groups while rejecting mandates (Grok, Mark 2). <em>Shows:</em> instances given the method produce specifications that the author grouped into recurring families across three runs (the rule was stated after that grouping, and the audit will check it). <em>Does not show:</em> that the families exist independently of the briefing, which asked for three grammars in every run, or of the instances’ shared training.</p>
+<p><strong>Different objects: antimicrobial resistance (Mark 2, 7 instances).</strong> The briefing asked for the ontological check. Outputs construed the same clinical situation as different objects: one instance (Claude Research) described a patient dying of an MRSA bloodstream infection as “the same event in all three grammars”, while the problem it instantiates is “a treatment failure, a market failure, or an ecological inevitability”. <em>Shows:</em> how the ontological check (<a class="xref" href="#ext-2">Extension 2</a>) works on a domain often assumed to be consensual. <em>Does not show:</em> that the pluralism arose unprompted, or independently of the declared closure sets.</p>
+<p><strong>Emerging grammars: crypto/DeFi (Marks 4 and 5).</strong> The Mark 4 briefing told instances that the domain’s interpretive communities were “relatively young” and their processing architectures “may still be forming”, and asked them to flag any emergent grammar. Six instances <span class="gl" tabindex="0" data-gl="Flagged run">flagged</span> a third grammar as emergent; the author groups them as a family whose core variants treat blockchain as coordination infrastructure (the author’s name for it is “Protocol Commons”), and recorded five Mark 5 third-family outputs as five distinct variants, one per output, without counting two further outputs, by judgement and without a stated rule; the count describes spread, not a measured fragmentation. <em>Shows:</em> how an analyst can record and compare grammars that instances label as emerging. <em>Does not show:</em> that the grammars are new; the flags followed the instruction.</p>
+<p><strong>Grammar names: US democracy (Marks 1 and 5).</strong> In Mark 5 one instance (SciSpace) named its grammars “Egalitarian-Distributive”, “Civilizational-Institutional” and “Structural-Systemic”, whose first terms are the author’s own names for the grammars of the method paper’s worked example. In the same run, four of the twelve instances that named grammars gave a geopolitical family where others gave a cultural or civilisational one, and the briefing had listed “geopolitical repositioning” as part of the phenomenon. <em>Shows:</em> that a briefing’s wording, an instance’s search and what it specifies can coincide in one run; one run cannot show which caused what. <em>Does not show:</em> independent discovery, since the briefing named the method and its author and SciSpace is a literature-search service.</p>
+<p>Complete outputs, including the <span class="gl" tabindex="0" data-gl="Counter-signal">counter-signal</span> analysis, <span class="gl" tabindex="0" data-gl="Leakage">leakage</span> and stress tests that instances carried out under <a class="xref" href="#step6">Step 6</a>, are in the Complete Archive (<a href="#ref-jazinski-2026d" class="cite" data-ref="jazinski-2026d">Jazinski, 2026d</a>).</p>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#part3"><span>←</span> Using LLM instances</a><a class="next" href="#part5"><span>→</span> Grammar families</a></nav></div></div>
+</section>
+<section class="panel part-bounds" id="part5" data-panel="part5" aria-labelledby="part5-spine">
+<button class="spine" id="part5-spine" type="button" aria-expanded="false" aria-controls="part5-body"><span class="spine-num">V</span><span class="spine-label">Grammar families</span></button>
+<div class="panel-body" id="part5-body" role="region" aria-labelledby="part5-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="959.5" y2="16.5" stroke="#2f5d8a" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1018.0" y2="5.1" stroke="#2f5d8a" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1074.4" y2="24.5" stroke="#2f5d8a" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1113.5" y2="69.5" stroke="#2f5d8a" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1124.9" y2="128.0" stroke="#2f5d8a" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1105.5" y2="184.4" stroke="#2f5d8a" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1060.5" y2="223.5" stroke="#2f5d8a" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1002.0" y2="234.9" stroke="#2f5d8a" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="945.6" y2="215.5" stroke="#2f5d8a" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="906.5" y2="170.5" stroke="#2f5d8a" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="895.1" y2="112.0" stroke="#2f5d8a" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="914.5" y2="55.6" stroke="#2f5d8a" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#2f5d8a" stroke-opacity="0.14" stroke-width="1"/><path d="M998.6 96.6 A26 26 0 0 1 1028.1 101.3" fill="none" stroke="#2f5d8a" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#2f5d8a" stroke-opacity="0.16" stroke-width="1"/><path d="M1020.6 80.4 A41 41 0 0 1 1049.0 132.7" fill="none" stroke="#2f5d8a" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#2f5d8a" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1056.4 88.7 A56 56 0 0 1 1017.8 175.5" fill="none" stroke="#2f5d8a" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#2f5d8a" stroke-opacity="0.14" stroke-width="1"/><path d="M1080.5 128.7 A71 71 0 0 1 951.1 159.7" fill="none" stroke="#2f5d8a" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#2f5d8a" stroke-opacity="0.16" stroke-width="1"/><path d="M1067.5 183.9 A86 86 0 0 1 935.5 77.0" fill="none" stroke="#2f5d8a" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#2f5d8a" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1011.8 221.0 A101 101 0 0 1 912.9 147.8" fill="none" stroke="#2f5d8a" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#2f5d8a" stroke-opacity="0.14" stroke-width="1"/><path d="M935.4 208.9 A116 116 0 0 1 932.4 33.8" fill="none" stroke="#2f5d8a" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#2f5d8a" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><h2 id="part5-title">Part V: Taxonomy of Common Grammar Families</h2></div></header><div class="prose"><p>In the author’s reading of the debates studied so far, a limited number of grammar families appear to recur. Domain-specific grammars can often be read as instances of these general families; naming varies by domain and analyst. The taxonomy below is a heuristic for finding candidate grammars quickly in a new domain, not a finding.</p>
+<p><strong>Provenance.</strong> The taxonomy was compiled by the author over several iterations, some with the help of LLM tools, from grammar families the author had been developing before the programme began. It is illustrative, not derived statistically.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Grammar family</th>
+<th>Primary variable</th>
+<th>Typical signals</th>
+<th>Closure range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historical Justice</td>
+<td>Past injustice and moral repair</td>
+<td>Historical oppression, inequality persistence, transitional justice precedents</td>
+<td>Reparations, apology, institutional redress</td>
+</tr>
+<tr>
+<td>Civic Universalist</td>
+<td>Equal citizenship and legal neutrality</td>
+<td>Constitutional principles, individual rights, rule-of-law precedents</td>
+<td>Universal policies; rejection of group-specific remedies</td>
+</tr>
+<tr>
+<td>Structural Inequality</td>
+<td>Systemic reproduction of inequality</td>
+<td>Statistical disparities, institutional feedback loops, economic data</td>
+<td>Structural reform, redistributive policy</td>
+</tr>
+<tr>
+<td>Market Efficiency</td>
+<td>Economic incentives and productivity</td>
+<td>Growth rates, investment behaviour, price signals</td>
+<td>Market solutions, deregulation, targeted incentives</td>
+</tr>
+<tr>
+<td>Cultural-Civilisational</td>
+<td>Norms, values and civilisational identity</td>
+<td>Social practices, trust indicators, cultural heritage</td>
+<td>Cultural renewal, civilisational restoration</td>
+</tr>
+<tr>
+<td>Institutional Capacity</td>
+<td>Governance feasibility and administrative limits</td>
+<td>Bureaucratic capability, implementation costs, policy complexity</td>
+<td>Incremental reform, institutional redesign</td>
+</tr>
+<tr>
+<td>National Sovereignty</td>
+<td>Autonomy and geopolitical power</td>
+<td>Territorial control, foreign intervention, national security</td>
+<td>Sovereignty defence, border protection</td>
+</tr>
+<tr>
+<td>Human Rights</td>
+<td>Universal moral rights</td>
+<td>International conventions, humanitarian crises, rights violations</td>
+<td>Protection mechanisms, international accountability</td>
+</tr>
+<tr>
+<td>Security Threat</td>
+<td>Risk and threat management</td>
+<td>Intelligence assessments, conflict indicators, technological risks</td>
+<td>Preventive intervention, surveillance, defence</td>
+</tr>
+<tr>
+<td>Identity Recognition</td>
+<td>Recognition and dignity of identity groups</td>
+<td>Cultural exclusion, representation gaps, symbolic recognition</td>
+<td>Recognition policies, representation reforms</td>
+</tr>
+<tr>
+<td>Technocratic Problem-Solving</td>
+<td>Optimisation through expert knowledge</td>
+<td>Data models, policy experiments, cost-benefit analysis</td>
+<td>Evidence-based reform, incremental optimisation</td>
+</tr>
+<tr>
+<td>Emergent Commons</td>
+<td>Governance design and collective coordination</td>
+<td>Blockchain metrics, DAO participation, protocol governance data</td>
+<td>Commons-based institutional alternatives</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Emergent Commons is the least established family. It was added for the crypto/DeFi domain, where several instances <span class="gl" tabindex="0" data-gl="Flagged run">flagged</span> an <span class="gl" tabindex="0" data-gl="Emerging grammar">emerging grammar</span> when the briefing asked them to; the author’s name for that run’s family is “Protocol Commons” (<a class="xref" href="#part4">Part IV</a>).</em></p>
+<figure class="explore" data-explore="families">
+<figcaption>
+<span class="explore-tag">Explore</span> Twelve grammar families: open one to see its signals and closure range
+</figcaption>
+<div class="explore-body">
+<noscript>
+<p>
+This interactive figure needs JavaScript; the text and tables hold the same information.
+</p>
+</noscript>
+</div>
+<p class="explore-note">
+From the table above (Part V). In the Toolkit’s words, “a heuristic for finding candidate grammars quickly in a new domain, not a finding”.
+</p>
+</figure>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#part4"><span>←</span> Examples from 2026</a><a class="next" href="#appA"><span>→</span> Analysis checklist</a></nav></div></div>
+</section>
+<section class="panel part-claims" id="appA" data-panel="appA" aria-labelledby="appA-spine">
+<button class="spine" id="appA-spine" type="button" aria-expanded="false" aria-controls="appA-body"><span class="spine-num">A</span><span class="spine-label">Analysis checklist</span></button>
+<div class="panel-body" id="appA-body" role="region" aria-labelledby="appA-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="1116.0" y2="165.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1079.3" y2="212.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1024.0" y2="234.3" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="965.0" y2="226.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="918.0" y2="189.3" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="895.7" y2="134.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="904.0" y2="75.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="940.7" y2="28.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="996.0" y2="5.7" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1055.0" y2="14.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1102.0" y2="50.7" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1124.3" y2="106.0" stroke="#5a6420" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#5a6420" stroke-opacity="0.14" stroke-width="1"/><path d="M1033.9 130.2 A26 26 0 0 1 1008.6 146.0" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#5a6420" stroke-opacity="0.16" stroke-width="1"/><path d="M1028.0 156.9 A41 41 0 0 1 972.3 136.0" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#5a6420" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M995.5 174.1 A56 56 0 0 1 967.7 83.3" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#5a6420" stroke-opacity="0.14" stroke-width="1"/><path d="M951.1 159.7 A71 71 0 0 1 1028.4 51.4" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#5a6420" stroke-opacity="0.16" stroke-width="1"/><path d="M924.6 109.5 A86 86 0 0 1 1094.4 103.6" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#5a6420" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M942.4 44.9 A101 101 0 0 1 1065.0 35.3" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#5a6420" stroke-opacity="0.14" stroke-width="1"/><path d="M1008.0 4.0 A116 116 0 0 1 1125.1 134.1" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#5a6420" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><h2 id="appA-title">Appendix A: Analysis Checklist</h2></div></header><div class="prose"><p>Also published as <code>iris_toolkit_checklist_v5_2_0.csv</code>.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 20%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr>
+<th>Done</th>
+<th>Step</th>
+<th>Item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[ ]</td>
+<td>0</td>
+<td>Home grammar declared in parametric form (V, S, W, C, A)</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>0</td>
+<td>Hardest grammar, likely blind spots and (if used) LLM instances’ likely home grammars stated</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>1</td>
+<td>Phenomenon, time frame and scope defined</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>1</td>
+<td>Signal contestation level assessed</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>2</td>
+<td>Signal set built: core, adjacent, counter- and contested signals</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>2</td>
+<td>Source, type, ambiguity and justification for cross-grammar stability recorded for every signal</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>3</td>
+<td>Grammars selected and the selection justified</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>3</td>
+<td>V, S, W, C, A and E specified for every grammar; K, T, F where they discriminate</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>3</td>
+<td>Per-grammar status of each contested signal stated</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>3</td>
+<td>Boundaries between grammars specified (recommended)</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>3</td>
+<td>Specification test tried with another reader, or alone after a day (recommended)</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>4</td>
+<td>Processing record written for every grammar, counter-signals integrated</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>5</td>
+<td>Each divergence attributed to a parameter difference</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>5</td>
+<td>Seven-dimension comparison (<a class="xref" href="#ext-1">Extension 1</a>)</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>5</td>
+<td>Ontological check, with whether different objects follow from A alone (<a class="xref" href="#ext-2">Extension 2</a>)</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>5</td>
+<td>Grammar translation for each pair (<a class="xref" href="#ext-3">Extension 3</a>)</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>6</td>
+<td>Counter-signals consolidated; leakage documented</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>6</td>
+<td>Grammar stress test (<a class="xref" href="#ext-4">Extension 4</a>)</td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>after 6</td>
+<td>Post-analysis reflexive note compared with <a class="xref" href="#step0">Step 0</a></td>
+</tr>
+<tr>
+<td>[ ]</td>
+<td>if LLM instances used</td>
+<td>Briefing design checked against <a class="xref" href="#part3">Part III</a>; configuration recorded per instance and run; outputs, including methodological observations, archived</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="explore" id="checklist" data-explore="checklist">
+<figcaption>
+<span class="explore-tag">Explore</span> The checklist, to work through
+</figcaption>
+<div class="explore-body">
+<noscript>
+<p>
+This interactive figure needs JavaScript; the text and tables hold the same information.
+</p>
+</noscript>
+</div>
+<p class="explore-note">
+Items and columns from iris_toolkit_checklist_v5_2_0.csv. Nothing is saved unless you press “Save in this browser”.
+</p>
+</figure>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#part5"><span>←</span> Grammar families</a><a class="next" href="#appB"><span>→</span> Specification template</a></nav></div></div>
+</section>
+<section class="panel part-claims" id="appB" data-panel="appB" aria-labelledby="appB-spine">
+<button class="spine" id="appB-spine" type="button" aria-expanded="false" aria-controls="appB-body"><span class="spine-num">B</span><span class="spine-label">Specification template</span></button>
+<div class="panel-body" id="appB-body" role="region" aria-labelledby="appB-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="1067.6" y2="219.8" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1010.0" y2="235.2" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="952.4" y2="219.8" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="910.2" y2="177.6" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="894.8" y2="120.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="910.2" y2="62.4" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="952.4" y2="20.2" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1010.0" y2="4.8" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1067.6" y2="20.2" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1109.8" y2="62.4" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1125.2" y2="120.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1109.8" y2="177.6" stroke="#5a6420" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#5a6420" stroke-opacity="0.14" stroke-width="1"/><path d="M1023.0 142.5 A26 26 0 0 1 993.3 139.9" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#5a6420" stroke-opacity="0.16" stroke-width="1"/><path d="M1002.2 160.2 A41 41 0 0 1 970.2 110.1" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#5a6420" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M965.9 154.5 A56 56 0 0 1 998.4 65.2" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#5a6420" stroke-opacity="0.14" stroke-width="1"/><path d="M939.1 116.3 A71 71 0 0 1 1065.9 76.3" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#5a6420" stroke-opacity="0.16" stroke-width="1"/><path d="M948.1 60.3 A86 86 0 0 1 1087.3 157.7" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#5a6420" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1001.2 19.4 A101 101 0 0 1 1104.9 85.5" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#5a6420" stroke-opacity="0.14" stroke-width="1"/><path d="M1078.2 26.2 A116 116 0 0 1 1093.4 200.6" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#5a6420" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><h2 id="appB-title">Appendix B: Grammar Specification Template</h2></div></header><div class="prose"><p>Also published as <code>iris_grammar_specification_template_v5_2_0.csv</code>. Complete one per grammar.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grammar name</td>
+<td></td>
+</tr>
+<tr>
+<td>Source tradition (recommended)</td>
+<td></td>
+</tr>
+<tr>
+<td>V — Primary analytical variable</td>
+<td></td>
+</tr>
+<tr>
+<td>S — Signal selection rules (admitted; excluded, with justification)</td>
+<td></td>
+</tr>
+<tr>
+<td>W — Weighting priority (ranking rule)</td>
+<td></td>
+</tr>
+<tr>
+<td>C — Causal chain type</td>
+<td></td>
+</tr>
+<tr>
+<td>A — Admissible closure (admitted conclusion-forms; excluded conclusion-forms)</td>
+<td></td>
+</tr>
+<tr>
+<td>E — Excluded signals, each with its reason</td>
+<td></td>
+</tr>
+<tr>
+<td>K — Characteristic vocabulary (optional)</td>
+<td></td>
+</tr>
+<tr>
+<td>T — Temporal orientation (optional)</td>
+<td></td>
+</tr>
+<tr>
+<td>F — Temporal formation (optional)</td>
+<td></td>
+</tr>
+<tr>
+<td>Status of each contested signal under this grammar</td>
+<td></td>
+</tr>
+<tr>
+<td>Boundary: what change would turn this grammar into each other grammar (recommended)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example.</strong> The egalitarian grammar of the method paper’s worked example (method paper, Section <a class="xref xref-paper" href="interpretive-rotation-on-invariant-signals.html#s5">5</a>; method paper, Table <a class="xref xref-paper" href="interpretive-rotation-on-invariant-signals.html#table-1">1</a>), as a completed specification:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grammar name</td>
+<td>Egalitarian</td>
+</tr>
+<tr>
+<td>V — Primary analytical variable</td>
+<td>Class structure; economic distribution</td>
+</tr>
+<tr>
+<td>S — Signal selection rules</td>
+<td>Admits signals mappable to capital concentration and institutional capture. Excludes cultural identity as an independent cause.</td>
+</tr>
+<tr>
+<td>W — Weighting priority</td>
+<td>Economic power: spending and policy capture, signals (ii) and (iii) &gt; the revolving door (iv) &gt; the legal reasoning (i)</td>
+</tr>
+<tr>
+<td>C — Causal chain type</td>
+<td>Systemic-causal: capital accumulation → institutional capture → democratic erosion</td>
+</tr>
+<tr>
+<td>A — Admissible closure</td>
+<td>Reform, rupture or collective renewal. Cannot conclude that the current order is sustainable.</td>
+</tr>
+<tr>
+<td>E — Excluded signals, each with its reason</td>
+<td>Cultural identity and civilisational continuity (not effects of economic power), libertarian free-speech arguments (not readable as effects or instruments of economic power)</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="explore" id="spec" data-explore="spec">
+<figcaption>
+<span class="explore-tag">Explore</span> Grammar specifications, one per grammar
+</figcaption>
+<div class="explore-body">
+<noscript>
+<p>
+This interactive figure needs JavaScript; the text and tables hold the same information.
+</p>
+</noscript>
+</div>
+<p class="explore-note">
+Fields from iris_grammar_specification_template_v5_2_0.csv; “Start from the worked example” fills in the completed specification above. Nothing is saved unless you press “Save in this browser”.
+</p>
+</figure>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#appA"><span>←</span> Analysis checklist</a><a class="next" href="#appC"><span>→</span> Briefing template</a></nav></div></div>
+</section>
+<section class="panel part-claims" id="appC" data-panel="appC" aria-labelledby="appC-spine">
+<button class="spine" id="appC-spine" type="button" aria-expanded="false" aria-controls="appC-body"><span class="spine-num">C</span><span class="spine-label">Briefing template</span></button>
+<div class="panel-body" id="appC-body" role="region" aria-labelledby="appC-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="996.0" y2="234.3" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="940.7" y2="212.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="904.0" y2="165.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="895.7" y2="106.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="918.0" y2="50.7" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="965.0" y2="14.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1024.0" y2="5.7" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1079.3" y2="28.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1116.0" y2="75.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1124.3" y2="134.0" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1102.0" y2="189.3" stroke="#5a6420" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1055.0" y2="226.0" stroke="#5a6420" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#5a6420" stroke-opacity="0.14" stroke-width="1"/><path d="M1006.8 145.8 A26 26 0 0 1 984.7 125.8" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#5a6420" stroke-opacity="0.16" stroke-width="1"/><path d="M979.5 147.4 A41 41 0 0 1 984.2 88.1" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#5a6420" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M954.0 121.0 A56 56 0 0 1 1033.7 69.2" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#5a6420" stroke-opacity="0.14" stroke-width="1"/><path d="M955.6 74.4 A71 71 0 0 1 1081.0 118.8" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#5a6420" stroke-opacity="0.16" stroke-width="1"/><path d="M996.5 35.1 A86 86 0 0 1 1049.0 196.6" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#5a6420" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1063.5 34.3 A101 101 0 0 1 1106.6 149.5" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#5a6420" stroke-opacity="0.14" stroke-width="1"/><path d="M1120.9 86.1 A116 116 0 0 1 1028.1 234.6" fill="none" stroke="#5a6420" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#5a6420" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><h2 id="appC-title">Appendix C: Briefing Template for LLM Instances (prompt v4.0)</h2></div></header><div class="prose"><p>Also published as <code>iris_prompt_template_v4_0.txt</code>. Copy the text in the box and add a case section where indicated. This template is for <em>applying</em> the method. Unlike the briefings of the 2026 programme, which named the method’s working title and its author, it names neither; it does give the method’s vocabulary. Before using it, read “Designing a briefing” in <a class="xref" href="#part3">Part III</a>. For a run that tests whether instances produce something unprompted, delete the corresponding request before sending: the question at the end of <a class="xref" href="#step5">Step 5</a> on what each grammar takes the object of analysis to be, for different objects; or the closure-timing dimension in <a class="xref" href="#step5">Step 5</a>, for closure timing (the comparison then has six dimensions; change the number in the template). The <a class="xref" href="#step0">Step 0</a> home-grammar question is part of the protocol; for a run that tests <span class="gl" tabindex="0" data-gl="Home grammar">home grammars</span>, remove it from some briefings in the same way. The template does not ask for <span class="gl" tabindex="0" data-gl="Emerging grammar">emerging grammars</span>; to compare, add that request only to the comparison runs. Keep the briefing otherwise identical across the runs being compared. The historical prompts used in the 2026 programme (v1.0, v2.0, v2.1 and v3.0) are published verbatim in the IRIS Case Studies.</p>
+<p>The case section should contain: (1) a one-paragraph description of the phenomenon, its time frame and why it is a site of interpretive divergence; (2) a suggested signal set of sourced empirical inputs (the template in <a class="xref" href="#step2">Step 2</a> gives the ranges); and (3) the number of grammars to specify, with a note that the instance may specify more or fewer if it justifies the choice.</p>
+<pre class="text"><code>You are applying a structured analytical procedure for making visible how different interpretive frameworks process the same evidence into divergent conclusions. The procedure holds the empirical input constant, rotates the interpretive grammar, and observes what changes in the output.
+
+An interpretive grammar is a rule-bound processing system that transforms empirical input into analytical output. Specify each grammar by:
+
+Required
+- V, primary analytical variable: the factor the grammar treats as causally fundamental.
+- S, signal selection rules: the criteria governing which empirical inputs the grammar admits for processing.
+- W, weighting priority: an ordered ranking rule that determines which admitted signals are primary and which secondary (a ranking, not a numeric weighting).
+- C, causal chain type: the form of explanation the grammar can construct.
+- A, admissible closure: the set of conclusion-forms the grammar is permitted to reach.
+- E, excluded signals: the inputs available in the record that the grammar&#39;s selection rules suppress, each with the reason.
+
+Optional (include only where they distinguish the grammars)
+- K, characteristic vocabulary.
+- T, temporal orientation: does the grammar look backward (causal-historical), forward (prescriptive) or laterally (hermeneutic)?
+- F, temporal formation: when did the grammar form its current closure, and has later evidence been processed as confirmation, revision or damage control?
+
+CASE STUDY
+[Insert case section here]
+
+WHAT TO PRODUCE
+Complete every section. Target: 6,000–10,000 words.
+
+STEP 0. REFLEXIVE DECLARATION
+State your own likely home grammar for this topic in the form V, S, W, C, A, one line each. Then answer: which grammar will be hardest for you to operate faithfully, and why? What might you miss given your position?
+
+STEP 1. OBSERVATION FIELD
+Phenomenon, time frame and geographic scope; why interpretive divergence persists; the main interpretive communities, as context; whether the signal set is shared or contested.
+
+STEP 2. INVARIANT SIGNAL SET
+8–15 core signals, 3–5 counter-signals and 0–5 contested signals; 5–10 adjacent indicators if they help. For each: source, type, what makes it open to divergent processing, and why it can be held constant across the grammars.
+
+STEP 3. GRAMMAR SPECIFICATIONS
+Specify the grammars requested in the case section (justify any change in number). For each: V, S, W, C, A and E; K, T, F where they distinguish the grammars; the status of each contested signal under it; and, if you can, its source tradition and what change would turn it into each of the other grammars.
+
+STEP 4. ROTATION AND PROCESSING
+For each grammar, a 1,000–1,500-word processing record of the full signal set through that grammar&#39;s rules: which signals dominate, which are excluded, the causal chain, and the closure. Integrate counter-signals as you go, not at the end. Show where the grammar&#39;s own signals strain against its closure.
+
+STEP 5. CLOSURE COMPARISON (600–1,000 words)
+For each divergence, name the parameter difference that produces it. Compare the closures on seven dimensions: closure content, signal divergence, exclusion patterns, causal architecture, closure range, closure timing, and grammar translation (for each pair, how would one grammar re-describe the other&#39;s closure in its own vocabulary?). Then: what does each grammar take the object of analysis to be? Say whether the grammars analyse the same object, and, where they differ, whether the difference follows only from their admissible closures.
+
+STEP 6. COUNTER-SIGNALS AND LEAKAGE
+Consolidate the counter-signals; document each place where a grammar borrowed vocabulary, causal logic or signal categories from another; for each grammar, test whether it can absorb its most threatening counter-signal.
+
+POST-ANALYSIS NOTE (300–500 words)
+Compare against your Step 0 declaration: which grammar was in fact hardest, what you missed, and how the analysis would differ from another home grammar.
+
+METHODOLOGICAL OBSERVATIONS (300–500 words)
+What worked, what was difficult, and what you would change.</code></pre>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#appB"><span>←</span> Specification template</a><a class="next" href="#refs"><span>→</span> Glossary and references</a></nav></div></div>
+</section>
+<section class="panel part-back" id="refs" data-panel="refs" aria-labelledby="refs-spine">
+<button class="spine" id="refs-spine" type="button" aria-expanded="false" aria-controls="refs-body"><span class="spine-num">R</span><span class="spine-label">Glossary and references</span></button>
+<div class="panel-body" id="refs-body" role="region" aria-labelledby="refs-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="1039.8" y2="8.7" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1091.5" y2="38.5" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1121.3" y2="90.2" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1121.3" y2="149.8" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1091.5" y2="201.5" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1039.8" y2="231.3" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="980.2" y2="231.3" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="928.5" y2="201.5" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="898.7" y2="149.8" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="898.7" y2="90.2" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="928.5" y2="38.5" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="980.2" y2="8.7" stroke="#7b766d" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#7b766d" stroke-opacity="0.14" stroke-width="1"/><path d="M1016.7 94.9 A26 26 0 0 1 1035.9 117.7" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#7b766d" stroke-opacity="0.16" stroke-width="1"/><path d="M1044.0 97.1 A41 41 0 0 1 1031.1 155.1" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#7b766d" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1065.6 126.8 A56 56 0 0 1 979.5 167.0" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#7b766d" stroke-opacity="0.14" stroke-width="1"/><path d="M1057.5 172.8 A71 71 0 0 1 939.5 111.3" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#7b766d" stroke-opacity="0.16" stroke-width="1"/><path d="M1011.5 206.0 A86 86 0 0 1 982.0 38.7" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#7b766d" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M945.1 197.4 A101 101 0 0 1 918.5 77.3" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#7b766d" stroke-opacity="0.14" stroke-width="1"/><path d="M895.4 138.1 A116 116 0 0 1 1008.0 4.0" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#7b766d" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><h2 id="refs-title">Glossary and references</h2></div></header><div class="prose"><h3 id="glossary">Glossary</h3>
+<p>The glossary of the method paper applies unchanged; the core concepts in Part I quote it. Terms specific to the 2026 programme (Mark, run, domain, LLM instance, codable grammars) are defined there.</p>
+<h3>References</h3><ol class="refs"><li id="ref-argyle-2023"><span class="ref-entry">Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C., and Wingate, D. (2023). “Out of One, Many: Using Language Models to Simulate Human Samples.” <em>Political Analysis</em> 31(3): 337–351.</span> <a class="ref-link ref-checked site" href="https://doi.org/10.1017/pan.2023.2" title="DOI from the deposited reference check (Crossref)">Source <span aria-hidden="true">↗</span></a></li><li id="ref-bender-2021"><span class="ref-entry">Bender, E. M., Gebru, T., McMillan-Major, A., and Shmitchell, S. (2021). “On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?” In <em>Proceedings of FAccT ’21</em>, 610–623.</span> <a class="ref-link ref-manual site" href="https://doi.org/10.1145/3442188.3445922" title="publisher DOI (ACM)">Source <span aria-hidden="true">↗</span></a></li><li id="ref-bisbee-2024"><span class="ref-entry">Bisbee, J., Clinton, J. D., Dorff, C., Kenkel, B., and Larson, J. M. (2024). “Synthetic Replacements for Human Survey Data? The Perils of Large Language Models.” <em>Political Analysis</em> 32(4): 401–416.</span> <a class="ref-link ref-manual site" href="https://doi.org/10.1017/pan.2024.5" title="publisher DOI (Cambridge University Press), checked on Crossref">Source <span aria-hidden="true">↗</span></a></li><li id="ref-jazinski-2026a"><span class="ref-entry">Jazinski, R. (2026a). <em>Interpretive Rotation on Invariant Signals: A Method for Making Epistemic Architectures Visible</em>, working paper, version 2.2.0. Zenodo. https://doi.org/10.5281/zenodo.24547033</span> <a class="ref-link ref-manual site" href="https://doi.org/10.5281/zenodo.24547033" title="the method paper&#x27;s Zenodo record (version 2.2.0)">Source <span aria-hidden="true">↗</span></a> <a class="ref-link ref-site site" href="interpretive-rotation-on-invariant-signals.html">Guided edition on this site</a></li><li id="ref-jazinski-2026c"><span class="ref-entry">Jazinski, R. (2026c). <em>IRIS Case Studies: A Research Archive</em>, version 0.6.0. Zenodo. https://doi.org/10.5281/zenodo.24547017</span> <a class="ref-link ref-manual site" href="https://doi.org/10.5281/zenodo.24547017" title="the Case Studies&#x27;s Zenodo record (version 0.6.0)">Source <span aria-hidden="true">↗</span></a> <a class="ref-link ref-site site" href="iris-case-studies.html">Guided edition on this site</a></li><li id="ref-jazinski-2026d"><span class="ref-entry">Jazinski, R. (2026d). <em>IRIS Case Studies: Complete Archive</em>, version 0.3.0. Zenodo. https://doi.org/10.5281/zenodo.24547067</span> <a class="ref-link ref-manual site" href="https://doi.org/10.5281/zenodo.24547067" title="the Complete Archive&#x27;s Zenodo record (version 0.3.0)">Source <span aria-hidden="true">↗</span></a></li><li id="ref-santurkar-2023"><span class="ref-entry">Santurkar, S., Durmus, E., Ladhak, F., Lee, C., Liang, P., and Hashimoto, T. (2023). “Whose Opinions Do Language Models Reflect?” In <em>Proceedings of the 40th International Conference on Machine Learning</em>, PMLR 202: 29971–30004.</span> <a class="ref-link ref-manual site" href="https://proceedings.mlr.press/v202/santurkar23a.html" title="PMLR proceedings page (volume 202, 29971-30004)">Source <span aria-hidden="true">↗</span></a></li></ol></div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#appC"><span>←</span> Briefing template</a><a class="next" href="#statements"><span>→</span> Version and declarations</a></nav></div></div>
+</section>
+<section class="panel part-back" id="statements" data-panel="statements" aria-labelledby="statements-spine">
+<button class="spine" id="statements-spine" type="button" aria-expanded="false" aria-controls="statements-body"><span class="spine-num">D</span><span class="spine-label">Version and declarations</span></button>
+<div class="panel-body" id="statements-body" role="region" aria-labelledby="statements-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="940.7" y2="212.0" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="904.0" y2="165.0" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="895.7" y2="106.0" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="918.0" y2="50.7" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="965.0" y2="14.0" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1024.0" y2="5.7" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1079.3" y2="28.0" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1116.0" y2="75.0" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1124.3" y2="134.0" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1102.0" y2="189.3" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1055.0" y2="226.0" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="996.0" y2="234.3" stroke="#7b766d" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#7b766d" stroke-opacity="0.14" stroke-width="1"/><path d="M994.4 140.8 A26 26 0 0 1 985.1 112.4" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#7b766d" stroke-opacity="0.16" stroke-width="1"/><path d="M969.9 128.5 A41 41 0 0 1 1003.6 79.5" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#7b766d" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M961.0 92.9 A56 56 0 0 1 1055.9 87.9" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#7b766d" stroke-opacity="0.14" stroke-width="1"/><path d="M985.7 53.3 A71 71 0 0 1 1072.1 154.4" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#7b766d" stroke-opacity="0.16" stroke-width="1"/><path d="M1040.8 39.7 A86 86 0 0 1 1005.5 205.9" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#7b766d" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1099.2 72.6 A101 101 0 0 1 1078.9 193.9" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#7b766d" stroke-opacity="0.14" stroke-width="1"/><path d="M1123.0 146.1 A116 116 0 0 1 968.4 228.3" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#7b766d" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><h2 id="statements-title">Version note, data and declarations</h2></div></header><div class="prose"><h3 id="statements-version-note">Version note</h3>
+<p>Version 5.2.0, 1 December 2026. Supersedes version 5.1.5 (23 March 2026, <a href="https://doi.org/10.5281/zenodo.19192095" class="uri">https://doi.org/10.5281/zenodo.19192095</a>), which remains available. The main changes are listed below; the full list, with the issue each change closes, is in the changelog deposited with this version.</p>
+<ul>
+<li><strong>Alignment with the method paper.</strong> Definitions are quoted from the paper. The protocol is Step 0–6 in the paper’s order, with the signal set (Step 2) before grammar specification (Step 3). Step 0 requires a parametric declaration of V, S, W, C and A; E is required for every grammar in a rotation; K, T and F are optional; W is a ranking rule, not a weighting function.</li>
+<li><strong>Claims.</strong> The description of the toolkit as “validated”, of LLM instances as “independent” and as providing “inter-coder reliability at scale”, and of runs as “clean-slate” or “zero priming”, are removed. The examples in Part IV state what each shows and does not show. Instance orientations are reported as one analyst’s readings, not stable properties.</li>
+<li><strong>New material.</strong> Briefing design (Part III); grammar specification template (Appendix B); briefing template v4.0 aligned to the protocol and naming neither the method nor its author (Appendix C), replacing the historical v3.0 prompt, which moves to the Case Studies.</li>
+<li><strong>Taxonomy.</strong> Its provenance is stated; it is described as illustrative, and its opening sentence as the author’s reading.</li>
+<li><strong>Counts and licence.</strong> 20 case studies become 19 runs; Mark 4 had 15 instances, not 13; “All rights reserved” becomes CC BY 4.0, matching the Zenodo record.</li>
+<li><strong>Step 0.</strong> The home grammar is declared in parametric form; temporal orientation is no longer a separate Step 0 question, and is optional parameter T of the grammars.</li>
+<li><strong>Procedure.</strong> Step 5 asks for each divergence to be attributed to a parameter difference; boundaries, the specification test and source traditions are marked as recommended additions to the protocol; adjacent indicators are optional; the stress test states how to choose its counter-signal; the briefing template’s Step 5 question is open-ended, and its Step 4 no longer tells the instance what to conclude about its closure. A completed specification is added to Appendix B.</li>
+<li><strong>When to use it.</strong> The entry conditions are restated as three conditions the analyst can check (several architectures operate, the signals are stable enough, the grammars can be specified), in place of version 5.1.5’s list, which included persistent divergence and excluded divergence “trivially explained by different values alone”.</li>
+<li><strong>Checklist and table.</strong> “Specification test passed” becomes “tried with another reader”; the item “Methodological observations recorded” becomes part of archiving the outputs; the per-instance remarks in the instance table are replaced by one analyst’s orientation readings. “AI agents” become “LLM instances” throughout. References, a glossary pointer and declarations are added.</li>
+<li><strong>Removed.</strong> References to a companion book (the verbatim briefings in the Case Studies keep the title they named, as sent); the multi-agent scale recommendations (“five suffice … twelve for definitive verification”), which no test supports.</li>
+</ul>
+<h3 id="statements-data-and-transparency-statement">Data and transparency statement</h3>
+<p>This Toolkit reports no new data. Its examples summarise runs whose briefings and outputs are published in the Complete Archive and whose analysis is in the IRIS Case Studies; the per-instance coding will be published with the audit. Every reference was checked on 13 November 2026 for existence, authors, year and title against an index record, publisher page or Zenodo, and for venue, volume and pages where the record gives them; the check is published with the method paper as <code>iris_reference_check_v2_2_0.tsv</code>. Version 5.2.0 comprises this document, the analysis checklist and the grammar specification template as CSV files, the briefing template v4.0 as a text file, and the changelog, all under the same licence. The files are UTF-8 encoded. Corrections are invited and will be acknowledged in later versions. The Toolkit is versioned: each version supersedes the last, changes are listed in the version note, and all published versions remain available.</p>
+<h3 id="statements-declarations">Declarations</h3>
+<p><strong>Competing interests:</strong> The author declares no competing interests.</p>
+<p><strong>Funding:</strong> This work received no external funding.</p>
+<p><strong>Use of AI tools:</strong> The author used AI tools to assist with drafting and editing and to cross-check sources and claims. These include Claude (including Claude Code, which assisted in drafting and checking this version), DeepSeek, Mistral, Perplexity, Qwen and SciSpace. Their outputs were checked against one another and by the author. The method, the procedures, the direction of the work and all final editorial decisions are the author’s, and the author takes responsibility for the content.</p>
+<h3 id="statements-licence">Licence</h3>
+<p>This work is licensed under the Creative Commons Attribution 4.0 International Licence (CC BY 4.0). The author retains copyright. Anyone may share, adapt and build on the work, provided they credit the author, link to the licence and indicate any changes.</p>
+<p><strong>Suggested citation:</strong> Jazinski, R. (2026). IRIS: Interpretive Rotation on Invariant Signals. Operational toolkit &amp; researcher guide (Toolkit, version 5.2.0). Zenodo. https://doi.org/10.5281/zenodo.24547030</p>
+</div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#refs"><span>←</span> Glossary and references</a><a class="next" href="#about"><span>→</span> About this edition</a></nav></div></div>
+</section>
+<section class="panel part-back" id="about" data-panel="about" aria-labelledby="about-spine">
+<button class="spine" id="about-spine" type="button" aria-expanded="false" aria-controls="about-body"><span class="spine-num">i</span><span class="spine-label">About this edition</span></button>
+<div class="panel-body" id="about-body" role="region" aria-labelledby="about-spine"><div class="panel-scroll"><header class="panel-head"><div class="panel-art"><svg class="iris-art" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line x1="1010" y1="120" x2="895.0" y2="114.0" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="913.4" y2="57.3" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="957.7" y2="17.4" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1016.0" y2="5.0" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1072.7" y2="23.4" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1112.6" y2="67.7" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1125.0" y2="126.0" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1106.6" y2="182.7" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1062.3" y2="222.6" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="1004.0" y2="235.0" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="947.3" y2="216.6" stroke="#7b766d" stroke-opacity="0.07"/><line x1="1010" y1="120" x2="907.4" y2="172.3" stroke="#7b766d" stroke-opacity="0.07"/><circle cx="1010" cy="120" r="26" fill="none" stroke="#7b766d" stroke-opacity="0.14" stroke-width="1"/><path d="M984.0 118.6 A26 26 0 0 1 1002.4 95.1" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="41" fill="none" stroke="#7b766d" stroke-opacity="0.16" stroke-width="1"/><path d="M980.5 91.5 A41 41 0 0 1 1040.0 92.0" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="56" fill="none" stroke="#7b766d" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1005.1 64.2 A56 56 0 0 1 1062.3 140.1" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="71" fill="none" stroke="#7b766d" stroke-opacity="0.14" stroke-width="1"/><path d="M1051.7 62.6 A71 71 0 0 1 1016.2 190.7" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="86" fill="none" stroke="#7b766d" stroke-opacity="0.16" stroke-width="1"/><path d="M1093.8 100.7 A86 86 0 0 1 936.3 164.3" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="101" fill="none" stroke="#7b766d" stroke-opacity="0.18000000000000002" stroke-width="1"/><path d="M1099.2 167.4 A101 101 0 0 1 987.3 218.4" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="1010" cy="120" r="116" fill="none" stroke="#7b766d" stroke-opacity="0.14" stroke-width="1"/><path d="M1051.6 228.3 A116 116 0 0 1 897.0 146.1" fill="none" stroke="#7b766d" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="120" r="9" fill="#7b766d" fill-opacity="0.5"/></svg></div><div class="panel-head-text"><h2 id="about-title">About this edition</h2></div></header><div class="prose"><h3>Version</h3>
+<p>Technical note, toolkit, version 5.2.0, 1 December 2026. The changes from the previous version are listed in the record’s own <a href="#statements">version note</a>.</p>
+<h3>Licence</h3>
+<p>Deposited on Zenodo under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International licence</a> (CC BY 4.0).</p>
+<h3>Suggested citation</h3>
+<p>Jazinski, R. (2026). IRIS: Interpretive Rotation on Invariant Signals. Operational toolkit &amp; researcher guide (Toolkit, version 5.2.0). Zenodo. https://doi.org/10.5281/zenodo.24547030</p>
+<h3 id="author">About the author</h3>
+<p>Rodrigo Jazinski is an independent researcher. The research looks at how symbolic systems, such as languages, notations and methods, shape what people find easy or hard to think and to know. It is a long-term effort, not tied to any institution, and this work is one part of it.</p>
+<p class="author-links"><a href="https://www.rodrigojazinski.com">www.rodrigojazinski.com</a> · <a href="https://orcid.org/0009-0000-0362-1994">ORCID 0009-0000-0362-1994</a></p>
+<h3>About this web edition</h3>
+<p>This page presents version 5.2.0 of the Toolkit as deposited on Zenodo (<a href="https://doi.org/10.5281/zenodo.24547030">doi:10.5281/zenodo.24547030</a>). It is built from the Markdown source deposited with it, which was checked against the deposited PDF word for word; the text is reproduced as published, including its Declarations. The PDF on Zenodo is the version of record. It belongs with the guided edition of the <a href="interpretive-rotation-on-invariant-signals.html">method paper</a>, which governs.</p>
+<p>The web edition adds links to sources, cross-references (to this record and to the method paper), the method paper’s definitions of its terms, and interactive figures. The forms are built from the checklist, the specification template and the briefing template deposited with the Toolkit; the families figure from Part V’s table. They add no claims.</p>
+<p>Section art is generated. No cookies, no web fonts. Visits are counted with Cloudflare Web Analytics, which uses no cookies or browser storage and does not track individual visitors. What you enter in the checklist and the specification form stays on this page until you press “Save in this browser”; it is then kept only in your own browser, and “Forget” removes it. Export gives you a CSV file in the template’s own columns.</p></div><nav class="panel-nav" aria-label="Section navigation"><a class="prev" href="#statements"><span>←</span> Version and declarations</a><span></span></nav></div></div>
+</section>
+</main>
+<footer class="site-foot">
+  <span>Copyright © 2026 Rodrigo Jazinski</span>
+  <span class="site-foot-links"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://zenodo.org/records/24547030">Zenodo</a> · <a href="interpretive-rotation-on-invariant-signals.html">The method paper</a> · <a href="#author">About the author</a></span>
+</footer>
+<div class="popover" id="popover" role="dialog" aria-modal="false" hidden></div>
+<script type="application/json" id="iris-data">{"page": {"slug": "iris-toolkit", "title": "IRIS: Interpretive Rotation on Invariant Signals", "paper": "interpretive-rotation-on-invariant-signals.html"}, "refs": {"argyle-2023": {"entry": "Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C., and Wingate, D. (2023). “Out of One, Many: Using Language Models to Simulate Human Samples.” <em>Political Analysis<\/em> 31(3): 337–351.", "url": "https://doi.org/10.1017/pan.2023.2", "kind": "checked", "note": "DOI from the deposited reference check (Crossref)", "site": null}, "bender-2021": {"entry": "Bender, E. M., Gebru, T., McMillan-Major, A., and Shmitchell, S. (2021). “On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?” In <em>Proceedings of FAccT ’21<\/em>, 610–623.", "url": "https://doi.org/10.1145/3442188.3445922", "kind": "manual", "note": "publisher DOI (ACM)", "site": null}, "bisbee-2024": {"entry": "Bisbee, J., Clinton, J. D., Dorff, C., Kenkel, B., and Larson, J. M. (2024). “Synthetic Replacements for Human Survey Data? The Perils of Large Language Models.” <em>Political Analysis<\/em> 32(4): 401–416.", "url": "https://doi.org/10.1017/pan.2024.5", "kind": "manual", "note": "publisher DOI (Cambridge University Press), checked on Crossref", "site": null}, "jazinski-2026a": {"entry": "Jazinski, R. (2026a). <em>Interpretive Rotation on Invariant Signals: A Method for Making Epistemic Architectures Visible<\/em>, working paper, version 2.2.0. Zenodo. https://doi.org/10.5281/zenodo.24547033", "url": "https://doi.org/10.5281/zenodo.24547033", "kind": "manual", "note": "the method paper's Zenodo record (version 2.2.0)", "site": "interpretive-rotation-on-invariant-signals.html"}, "jazinski-2026c": {"entry": "Jazinski, R. (2026c). <em>IRIS Case Studies: A Research Archive<\/em>, version 0.6.0. Zenodo. https://doi.org/10.5281/zenodo.24547017", "url": "https://doi.org/10.5281/zenodo.24547017", "kind": "manual", "note": "the Case Studies's Zenodo record (version 0.6.0)", "site": "iris-case-studies.html"}, "jazinski-2026d": {"entry": "Jazinski, R. (2026d). <em>IRIS Case Studies: Complete Archive<\/em>, version 0.3.0. Zenodo. https://doi.org/10.5281/zenodo.24547067", "url": "https://doi.org/10.5281/zenodo.24547067", "kind": "manual", "note": "the Complete Archive's Zenodo record (version 0.3.0)", "site": null}, "santurkar-2023": {"entry": "Santurkar, S., Durmus, E., Ladhak, F., Lee, C., Liang, P., and Hashimoto, T. (2023). “Whose Opinions Do Language Models Reflect?” In <em>Proceedings of the 40th International Conference on Machine Learning<\/em>, PMLR 202: 29971–30004.", "url": "https://proceedings.mlr.press/v202/santurkar23a.html", "kind": "manual", "note": "PMLR proceedings page (volume 202, 29971-30004)", "site": null}}, "terms": {"Primary analytical variable (V)": {"quote": "The factor the grammar treats as causally fundamental: the lens through which all other signals are read.", "id": "term-primary-analytical-variable-v"}, "Characteristic vocabulary (K, optional)": {"quote": "The distinctive lexicon a grammar employs.", "id": "term-characteristic-vocabulary-k-optional"}, "Signal selection rules (S)": {"quote": "Inclusion and exclusion criteria governing which empirical inputs the grammar admits for processing.", "id": "term-signal-selection-rules-s"}, "Ontological pluralism": {"quote": "The case in which grammars do not merely process the same object differently but constitute different objects from shared empirical material.", "id": "term-ontological-pluralism"}, "Interpretive grammar": {"quote": "A rule-bound processing system, specified by the analyst through the parameters V, S, W, C and A, with its excluded signals E, that transforms empirical input into analytical output.", "id": "term-interpretive-grammar"}, "Invariant signal set": {"quote": "The signals the analyst holds constant across all grammars in a rotation, each with its source and a justification for its cross-grammar stability.", "id": "term-invariant-signal-set"}, "Temporal orientation (T, optional)": {"quote": "Whether the grammar looks backward (causal-historical), forward (prescriptive) or laterally (hermeneutic, meaning-making).", "id": "term-temporal-orientation-t-optional"}, "Excluded signals (E)": {"quote": "The inputs available in the empirical record that the grammar's selection rules suppress, each with the reason for its exclusion.", "id": "term-excluded-signals-e"}, "Admissible closure (A)": {"quote": "The set of permissible conclusion-forms the grammar can reach. Closure is not a single conclusion but a class of admissible outputs. A functions as a stopping rule.", "id": "term-admissible-closure-a"}, "Causal chain type (C)": {"quote": "The form of explanation the grammar can construct, which constrains the admissible logic connecting signals to conclusions.", "id": "term-causal-chain-type-c"}, "Temporal formation (F, optional)": {"quote": "When the grammar formed its current closure, and whether evidence arriving since has been processed as confirmation, revision or damage control.", "id": "term-temporal-formation-f-optional"}, "Weighting priority (W)": {"quote": "An ordered priority ranking that determines which admitted signals are treated as primary and which as secondary or background.", "id": "term-weighting-priority-w"}, "Contested signal": {"quote": "A signal whose evidentiary status is itself grammar-dependent: grammars disagree not only about what the data means but about what the data is.", "id": "term-contested-signal"}, "Emerging grammar": {"quote": "A grammar that analysts flag as not yet crystallised or not reducible to established interpretive traditions.", "id": "term-emerging-grammar"}, "Codable grammars": {"quote": "An instance's output names or specifies grammars that can be coded into V, S, W, C, A.", "id": "term-codable-grammars"}, "Counter-signal": {"quote": "A signal that could complicate or invert a grammar's preferred closure.", "id": "term-counter-signal"}, "Qualifying run": {"quote": "An audited run with at least nine specifications, which counts towards M1's threshold (protocol, Section 2).", "id": "term-qualifying-run"}, "Sensitivity set": {"quote": "The unflagged audited runs without the seven whose case sections described dimensions or named traditions (Section 6): 10 runs.", "id": "term-sensitivity-set"}, "Grammar aging": {"quote": "The observation that grammars form their closures at different moments in the evidence cycle: before the evidence is in (pre-evidential closure), as it accumulates (evidence-responsive closure), or only after a long evidence arc (post-evidential closure). This is a descriptive label; an operational definition is deferred.", "id": "term-grammar-aging"}, "Home grammar": {"quote": "The grammar an analyst, human or LLM instance, defaults to without prompting, produces with greatest fluency, and most resists abandoning under rotation.", "id": "term-home-grammar"}, "LLM instance": {"quote": "One deployed LLM service; 15 in total.", "id": "term-llm-instance"}, "Ventriloquism": {"quote": "Operating a grammar one does not inhabit: letting the grammar, not the analyst, speak the conclusion inherent to its architecture, with residual traces of the analyst's own processing.", "id": "term-ventriloquism"}, "Audited run": {"quote": "A run as counted in the audit, with Case F's three domains counted separately; 21 in total.", "id": "term-audited-run"}, "Rotation": {"quote": "Applying each grammar in turn to the same invariant signal set, so that differences in output can be traced to differences in the grammars' parameters.", "id": "term-rotation"}, "Flagged run": {"quote": "A run whose briefing's instruction to specify grammars suggested framework types, named the areas the domain spans, or named a grammar: Cases A, D, M2-B and M3-B.", "id": "term-flagged-run"}, "Leakage": {"quote": "A moment where a grammar borrows vocabulary, causal logic or signal categories from a neighbouring grammar under interpretive pressure. Leakage marks the edges of interpretive stability.", "id": "term-leakage"}, "Closure": {"quote": "The output a grammar's processing produces from a signal set. A grammar reaches closure when its processing has produced an output within its admissible closure (A).", "id": "term-closure"}, "Domain": {"quote": "One subject area analysed in a run; 15 in total; Case F covers three.", "id": "term-domain"}, "M1–M7": {"quote": "The audit's measures (protocol, Section 6); not to be confused with the run labels M2-A to M5-C, which name a Mark and a letter.", "id": "term-m1-m7"}, "Mark": {"quote": "One stage of the programme, with one prompt-version label; v3.0 covers two texts, used in Marks 4 and 5.", "id": "term-mark"}, "Run": {"quote": "One case briefing sent to a Mark's pool of LLM instances; 19 in total.", "id": "term-run"}, "Signal": {"quote": "An empirical, documentable, citable input available to the grammars under comparison. Where grammars dispute whether an input exists or counts as evidence, it is a contested signal, and the dispute is part of the finding.", "id": "term-signal"}}, "ledger": [{"id": "L1", "claim": "Grammar specifications recur in a small number of families per domain (M1)", "kind": "Observation", "grade": "Open until the audit; then Open if M1 is met in the qualifying unflagged runs (all but Cases A and D, M2-B and M3-B) and, where a human second coder has coded, κ ≥ 0.60 (Table 2, fourth rule); otherwise Contested", "principal_residual_confound": "Prompt asked for three grammars, so M1 has no chance baseline; framework types, areas or a grammar named in four briefings (flagged), and dimensions or traditions named in seven case sections (reported without them); shared training data; one analyst (κ to come from the audit)", "evidence": "Audit M1 and M3; M2 descriptive (audit protocol 1.7; CS audit section)", "what_would_raise_the_grade": "An independent test with human analysts on a new archive", "section": "7, 9", "short_grade": "Open"}, {"id": "L2", "claim": "Recurrence does not drop by more than 0.15 when summaries of earlier results are removed (M4)", "kind": "Observation", "grade": "Open until the audit; then Open if M4 shows no drop larger than 0.15 (Table 2, fourth rule); otherwise Contested", "principal_residual_confound": "Pool and method text changed between Marks 2–3 and 4–5", "evidence": "Audit M4", "what_would_raise_the_grade": "A same-pool comparison with and without summaries", "section": "7, 9", "short_grade": "Open"}, {"id": "L3", "claim": "Instances describe their grammars as constituting different objects without being asked (M5)", "kind": "Observation", "grade": "Open until the audit; then Open if M5 is met (Table 2, fourth rule); otherwise Contested", "principal_residual_confound": "Closure sets declared to differ (F2); Mark 1 asked for maximal divergence", "evidence": "Audit M5: Mark 1 outputs against Marks 2-5", "what_would_raise_the_grade": "F2 test", "section": "7, 9", "short_grade": "Open"}, {"id": "L4", "claim": "Instances flag emerging grammars without being asked (M6)", "kind": "Observation", "grade": "Open until the audit; then Open if M6 is met (Table 2, fourth rule); otherwise Contested", "principal_residual_confound": "Keyword search before freezing suggested none (disclosed); Mark 1 briefings asked for maximally divergent grammars", "evidence": "Audit M6: Mark 1-2 outputs against runs that asked", "what_would_raise_the_grade": "A run in one domain with and without the instruction", "section": "7, 9", "short_grade": "Open"}, {"id": "L5", "claim": "Instances distinguish closure timing without being asked (M7)", "kind": "Observation", "grade": "Open until the audit; then Open if M7 is met (Table 2, fourth rule); otherwise Contested", "principal_residual_confound": "Mark 1 sample of about 30 outputs; a prior look at closure speed in Mark 1 outputs (disclosed in the protocol)", "evidence": "Audit M7: Mark 1 outputs against Marks 2-5", "what_would_raise_the_grade": "Repeat in further runs without the request", "section": "7, 9", "short_grade": "Open"}, {"id": "L6", "claim": "The orientation the author reads in each instance's answers recurs across its runs", "kind": "Observation", "grade": "Open", "principal_residual_confound": "A home-grammar question was in every briefing; assignments are the author's reading", "evidence": "Author's reading across runs", "what_would_raise_the_grade": "Blind raters assign home grammars from outputs alone", "section": "7, 9", "short_grade": "Open"}, {"id": "L7", "claim": "Instances analysing AI consciousness list a functionalist grammar first (seven of the eight that specified grammars; one coded as functionalist by the author)", "kind": "Observation", "grade": "Open", "principal_residual_confound": "The briefing asked each instance whether it was implicated, and its signal list named functionalism first", "evidence": "Run M3-A: 8 of 9 instances specified grammars; 7 listed a functionalist grammar first (one coded as functionalist by the author) and Mistral listed it third", "what_would_raise_the_grade": "The same run without the self-referential question", "section": "7, 9", "short_grade": "Open"}, {"id": "L8", "claim": "One instance gave grammar names whose first terms are the author's own (whether this can happen without exposure to the author's usage is untested here)", "kind": "Observation", "grade": "Open", "principal_residual_confound": "The briefing named the method and its author; the instance searched the literature", "evidence": "Run M5-A, SciSpace", "what_would_raise_the_grade": "A run with search disabled and no author named", "section": "7, 9", "short_grade": "Open"}, {"id": "L9", "claim": "The families coded in the two Brexit runs differ between Marks 1 and 5 (not interpretable as a change in the grammar landscape)", "kind": "Observation", "grade": "Open", "principal_residual_confound": "Prompt version, pool and possibly models changed; the Mark 1 briefing suggested a class/distributional framework; same two-month window", "evidence": "Runs A and M5-B (Brexit)", "what_would_raise_the_grade": "Re-runs under a fixed prompt and pool, repeated over time", "section": "7, 9", "short_grade": "Open"}, {"id": "F1", "claim": "A grammar specification is operable by others", "kind": "Prediction", "grade": "Open", "principal_residual_confound": "—", "evidence": "None", "what_would_raise_the_grade": "Section 11, Table 6", "section": "11", "short_grade": "Open", "prediction": "A grammar specification is operable by others.", "test": "Independent analysts, given only a specification, decide for unseen signals whether the grammar admits them and how it ranks them.", "against": "Agreement between the analysts' decisions (admit or exclude, and rank) at or near chance, by a measure and threshold to be fixed and registered before testing."}, {"id": "F2", "claim": "Divergence does not depend on the closure set alone", "kind": "Prediction", "grade": "Open", "principal_residual_confound": "—", "evidence": "None", "what_would_raise_the_grade": "Section 11, Table 6", "section": "11", "short_grade": "Open", "prediction": "Divergence does not depend on the closure set alone.", "test": "Analysts given V, S, W and C but not A process the same signals.", "against": "The conclusions reached diverge only when A is supplied, by a measure of divergence to be fixed before testing; this would make divergence definitional."}, {"id": "F3", "claim": "Specifications predict where divergence falls", "kind": "Prediction", "grade": "Open", "principal_residual_confound": "—", "evidence": "None", "what_would_raise_the_grade": "Section 11, Table 6", "section": "11", "short_grade": "Open", "prediction": "Specifications predict where divergence falls.", "test": "Before rotation, the analyst names the signal expected to diverge most across grammars.", "against": "The named signal is not among the most divergent after rotation, by a measure and over a number of cases to be fixed and registered before testing."}, {"id": "F4", "claim": "The analyst's home grammar leaves detectable traces in outputs", "kind": "Prediction", "grade": "Open", "principal_residual_confound": "—", "evidence": "None", "what_would_raise_the_grade": "Section 11, Table 6", "section": "11", "short_grade": "Open", "prediction": "The analyst's home grammar leaves detectable traces in outputs.", "test": "The home grammar is declared at Step 0, before any output is written; raters blind to the declaration score the fluency and coherence of each grammar's output.", "against": "Outputs in the home grammar are not scored higher than the others, by a measure and threshold to be fixed and registered before testing."}, {"id": "F5", "claim": "Analyst grammars correspond to real interpretive communities", "kind": "Prediction", "grade": "Open", "principal_residual_confound": "—", "evidence": "None", "what_would_raise_the_grade": "Section 11, Table 6", "section": "11", "short_grade": "Open", "prediction": "Analyst grammars correspond to real interpretive communities.", "test": "Communities co-specify their grammar, then process new signals; the specification's predictions are compared with what they do.", "against": "Predictions no better than chance, or worse than a baseline without the specification, by measures to be fixed and registered before testing; or communities reject every specification offered as a description of their own reasoning."}], "archive": {"zenodo": "https://zenodo.org/records/24547067"}, "panels": [{"id": "cover", "short": "Cover", "part": "front"}, {"id": "howto", "short": "How to use this Toolkit", "part": "front"}, {"id": "part1", "short": "The method", "part": "method"}, {"id": "step0", "short": "Reflexive declaration", "part": "protocol"}, {"id": "step1", "short": "Define the observation field", "part": "protocol"}, {"id": "step2", "short": "Construct the invariant signal set", "part": "protocol"}, {"id": "step3", "short": "Specify the grammars", "part": "protocol"}, {"id": "step4", "short": "Rotate and process", "part": "protocol"}, {"id": "step5", "short": "Compare closures", "part": "protocol"}, {"id": "step6", "short": "Identify counter-signals and leakage", "part": "protocol"}, {"id": "part3", "short": "Using LLM instances", "part": "programme"}, {"id": "part4", "short": "Examples from 2026", "part": "programme"}, {"id": "part5", "short": "Grammar families", "part": "bounds"}, {"id": "appA", "short": "Analysis checklist", "part": "claims"}, {"id": "appB", "short": "Specification template", "part": "claims"}, {"id": "appC", "short": "Briefing template", "part": "claims"}, {"id": "refs", "short": "Glossary and references", "part": "back"}, {"id": "statements", "short": "Version and declarations", "part": "back"}, {"id": "about", "short": "About this edition", "part": "back"}], "checklist": [{"step": "0", "item": "Home grammar declared in parametric form (V, S, W, C, A)", "done": ""}, {"step": "0", "item": "Hardest grammar, likely blind spots and (if used) LLM instances' likely home grammars stated", "done": ""}, {"step": "1", "item": "Phenomenon, time frame and scope defined", "done": ""}, {"step": "1", "item": "Signal contestation level assessed", "done": ""}, {"step": "2", "item": "Signal set built: core, adjacent, counter- and contested signals", "done": ""}, {"step": "2", "item": "Source, type, ambiguity and justification for cross-grammar stability recorded for every signal", "done": ""}, {"step": "3", "item": "Grammars selected and the selection justified", "done": ""}, {"step": "3", "item": "V, S, W, C, A and E specified for every grammar; K, T, F where they discriminate", "done": ""}, {"step": "3", "item": "Per-grammar status of each contested signal stated", "done": ""}, {"step": "3", "item": "Boundaries between grammars specified (recommended)", "done": ""}, {"step": "3", "item": "Specification test tried with another reader, or alone after a day (recommended)", "done": ""}, {"step": "4", "item": "Processing record written for every grammar, counter-signals integrated", "done": ""}, {"step": "5", "item": "Each divergence attributed to a parameter difference", "done": ""}, {"step": "5", "item": "Seven-dimension comparison (Extension 1)", "done": ""}, {"step": "5", "item": "Ontological check, with whether different objects follow from A alone (Extension 2)", "done": ""}, {"step": "5", "item": "Grammar translation for each pair (Extension 3)", "done": ""}, {"step": "6", "item": "Counter-signals consolidated; leakage documented", "done": ""}, {"step": "6", "item": "Grammar stress test (Extension 4)", "done": ""}, {"step": "after 6", "item": "Post-analysis reflexive note compared with Step 0", "done": ""}, {"step": "if LLM instances used", "item": "Briefing design checked against Part III; configuration recorded per instance and run; outputs, including methodological observations, archived", "done": ""}], "fields": ["Grammar name", "Source tradition (recommended)", "V — Primary analytical variable", "S — Signal selection rules (admitted; excluded, with justification)", "W — Weighting priority (ranking rule)", "C — Causal chain type", "A — Admissible closure (admitted conclusion-forms; excluded conclusion-forms)", "E — Excluded signals, each with its reason", "K — Characteristic vocabulary (optional)", "T — Temporal orientation (optional)", "F — Temporal formation (optional)", "Status of each contested signal under this grammar", "Boundary: what change would turn this grammar into each other grammar (recommended)"], "example": {"Grammar name": "Egalitarian", "V — Primary analytical variable": "Class structure; economic distribution", "S — Signal selection rules": "Admits signals mappable to capital concentration and institutional capture. Excludes cultural identity as an independent cause.", "W — Weighting priority": "Economic power: spending and policy capture, signals (ii) and (iii) > the revolving door (iv) > the legal reasoning (i)", "C — Causal chain type": "Systemic-causal: capital accumulation → institutional capture → democratic erosion", "A — Admissible closure": "Reform, rupture or collective renewal. Cannot conclude that the current order is sustainable.", "E — Excluded signals, each with its reason": "Cultural identity and civilisational continuity (not effects of economic power), libertarian free-speech arguments (not readable as effects or instruments of economic power)"}, "families": [{"family": "Historical Justice", "variable": "Past injustice and moral repair", "signals": "Historical oppression, inequality persistence, transitional justice precedents", "closure": "Reparations, apology, institutional redress"}, {"family": "Civic Universalist", "variable": "Equal citizenship and legal neutrality", "signals": "Constitutional principles, individual rights, rule-of-law precedents", "closure": "Universal policies; rejection of group-specific remedies"}, {"family": "Structural Inequality", "variable": "Systemic reproduction of inequality", "signals": "Statistical disparities, institutional feedback loops, economic data", "closure": "Structural reform, redistributive policy"}, {"family": "Market Efficiency", "variable": "Economic incentives and productivity", "signals": "Growth rates, investment behaviour, price signals", "closure": "Market solutions, deregulation, targeted incentives"}, {"family": "Cultural-Civilisational", "variable": "Norms, values and civilisational identity", "signals": "Social practices, trust indicators, cultural heritage", "closure": "Cultural renewal, civilisational restoration"}, {"family": "Institutional Capacity", "variable": "Governance feasibility and administrative limits", "signals": "Bureaucratic capability, implementation costs, policy complexity", "closure": "Incremental reform, institutional redesign"}, {"family": "National Sovereignty", "variable": "Autonomy and geopolitical power", "signals": "Territorial control, foreign intervention, national security", "closure": "Sovereignty defence, border protection"}, {"family": "Human Rights", "variable": "Universal moral rights", "signals": "International conventions, humanitarian crises, rights violations", "closure": "Protection mechanisms, international accountability"}, {"family": "Security Threat", "variable": "Risk and threat management", "signals": "Intelligence assessments, conflict indicators, technological risks", "closure": "Preventive intervention, surveillance, defence"}, {"family": "Identity Recognition", "variable": "Recognition and dignity of identity groups", "signals": "Cultural exclusion, representation gaps, symbolic recognition", "closure": "Recognition policies, representation reforms"}, {"family": "Technocratic Problem-Solving", "variable": "Optimisation through expert knowledge", "signals": "Data models, policy experiments, cost-benefit analysis", "closure": "Evidence-based reform, incremental optimisation"}, {"family": "Emergent Commons", "variable": "Governance design and collective coordination", "signals": "Blockchain metrics, DAO participation, protocol governance data", "closure": "Commons-based institutional alternatives"}], "familiesNote": "The taxonomy below is a heuristic for finding candidate grammars quickly in a new domain, not a finding."}</script>
+<script type="text/plain" id="iris-cite">Jazinski, R. (2026). IRIS: Interpretive Rotation on Invariant Signals. Operational toolkit &amp; researcher guide (Toolkit, version 5.2.0). Zenodo. https://doi.org/10.5281/zenodo.24547030</script>
+<script src="interpretive-rotation-on-invariant-signals/js/iris.js" defer></script>
+</body>
+</html>

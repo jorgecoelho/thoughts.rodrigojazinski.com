@@ -124,6 +124,47 @@ html:not(.js) .spine-cue { display: none; }
 .act-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-size: 0.95rem; padding: 0.95rem 0.9rem; }
 .act-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .card-doi { margin: 1rem 0 0; font-size: 0.74rem; color: var(--muted); }
+.card-records { margin-top: 1.4rem; padding-top: 0.8rem; border-top: 1px solid var(--rule); font-size: 0.8rem; }
+.card-records-h { margin: 0 0 0.45rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.card-records ul { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+.card-records a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.card-records a:hover { border-bottom-color: var(--accent); }
+.card-records span { color: var(--muted); }
+/* "New edition": a satin band across the open card's top corner, as on a book's cover; the card's edge trims it.
+   Its centre sits --k in from both edges, clear of the card's padding. It is kept out of the card's opening
+   animation (which reveals from the centre line and would make it seem to slide): it fades in, in place,
+   once the card is open, and fades out at once when it closes. */
+.card { position: relative; }
+.edition-ribbon {
+  --k: 2.4rem; --h: 1.7rem;
+  position: absolute; z-index: 1; top: calc(var(--k) - var(--h) / 2); right: calc(var(--k) - 7rem); width: 14rem; height: var(--h);
+  transform: rotate(45deg); pointer-events: none; text-align: center;
+  font: 400 0.74rem/var(--h) var(--serif); font-variant: small-caps; letter-spacing: 0.16em; color: #fffaf3;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 72%, #fff) 0%, var(--accent) 38%, color-mix(in srgb, var(--accent) 78%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 1px rgba(0, 0, 0, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.22);
+  opacity: 0; transition: opacity 0.15s ease-out;
+}
+.edition-ribbon::before, .edition-ribbon::after {    /* the stitching */
+  content: ""; position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(255, 250, 243, 0.5);
+}
+.edition-ribbon::before { top: 3px; }
+.edition-ribbon::after { bottom: 3px; }
+.thought.open .edition-ribbon { opacity: 1; transition: opacity 0.5s ease-in 0.6s; }
+html:not(.js) .edition-ribbon { opacity: 1; }
+:root[data-theme="dark"] .edition-ribbon { color: #1c120a; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25); }
+:root[data-theme="dark"] .edition-ribbon::before, :root[data-theme="dark"] .edition-ribbon::after { border-top-color: rgba(28, 18, 10, 0.4); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .edition-ribbon { color: #1c120a; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25); }
+  :root:not([data-theme="light"]) .edition-ribbon::before, :root:not([data-theme="light"]) .edition-ribbon::after { border-top-color: rgba(28, 18, 10, 0.4); }
+}
+@media (max-width: 640px) {
+  .edition-ribbon { --k: 2rem; --h: 1.35rem; right: calc(var(--k) - 5.5rem); width: 11rem; font-size: 0.62rem; letter-spacing: 0.14em; }
+  .edition-ribbon::before { top: 2px; } .edition-ribbon::after { bottom: 2px; }
+  .card:has(.edition-ribbon) .card-sub { padding-right: 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .thought.open .edition-ribbon { transition: none; } }
+@media print { .edition-ribbon { display: none; } }
 
 /* ------------------------------------------------------------ footer */
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 1.5rem; padding: 0.6rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom, 0px)); font-size: 0.72rem; line-height: 1.4; color: var(--muted); }

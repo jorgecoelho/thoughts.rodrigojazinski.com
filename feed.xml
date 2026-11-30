@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-GB">
+<title>Thoughts — Rodrigo Jazinski</title>
+<subtitle>Guided readings of independent research by Rodrigo Jazinski. Each thought is a working paper presented here as a navigable edition.</subtitle>
+<link rel="self" type="application/atom+xml" href="https://thoughts.rodrigojazinski.com/feed.xml"/>
+<link rel="alternate" type="text/html" href="https://thoughts.rodrigojazinski.com/"/>
+<id>https://thoughts.rodrigojazinski.com/</id>
+<updated>2026-12-01T00:00:00Z</updated>
+<author><name>Rodrigo Jazinski</name><uri>https://www.rodrigojazinski.com</uri></author>
+<rights>Copyright © 2026 Rodrigo Jazinski. CC BY 4.0.</rights>
+<entry>
+  <title>Shaped at the Threshold</title>
+  <link rel="alternate" type="text/html" href="https://thoughts.rodrigojazinski.com/shaped-at-the-threshold.html"/>
+  <id>https://thoughts.rodrigojazinski.com/shaped-at-the-threshold.html</id>
+  <published>2026-11-13T00:00:00Z</published>
+  <updated>2026-11-13T00:00:00Z</updated>
+  <summary>What accompanying material makes accessible in a fixed recording, through Tom Zé&#x27;s Com Defeito de Fabricação (Fabrication Defect) and Björk&#x27;s Biophilia</summary>
+  <category term="Working paper"/>
+</entry>
+<entry>
+  <title>Cognitive effects at the interfaces</title>
+  <link rel="alternate" type="text/html" href="https://thoughts.rodrigojazinski.com/cognitive-effects-at-the-interfaces.html"/>
+  <id>https://thoughts.rodrigojazinski.com/cognitive-effects-at-the-interfaces.html</id>
+  <published>2026-11-11T00:00:00Z</published>
+  <updated>2026-11-11T00:00:00Z</updated>
+  <summary>An exploratory comparative essay on linguistic architecture and the accessibility of mathematics</summary>
+  <category term="Working paper"/>
+</entry>
+<entry>
+  <title>Interpretive Rotation on Invariant Signals</title>
+  <link rel="alternate" type="text/html" href="https://thoughts.rodrigojazinski.com/interpretive-rotation-on-invariant-signals.html"/>
+  <id>https://thoughts.rodrigojazinski.com/interpretive-rotation-on-invariant-signals.html</id>
+  <published>2026-12-01T00:00:00Z</published>
+  <updated>2026-12-01T00:00:00Z</updated>
+  <summary>A method for making epistemic architectures visible</summary>
+  <category term="Working paper"/>
+</entry>
+<entry>
+  <title>Composed, Not Observed</title>
+  <link rel="alternate" type="text/html" href="https://thoughts.rodrigojazinski.com/composed-not-observed.html"/>
+  <id>https://thoughts.rodrigojazinski.com/composed-not-observed.html</id>
+  <published>2026-11-24T00:00:00Z</published>
+  <updated>2026-11-24T00:00:00Z</updated>
+  <summary>What the celestial disc of the Brazilian flag carries of the sky over Rio de Janeiro on 15 November 1889, and what its texts supply</summary>
+  <category term="Working paper"/>
+</entry>
+<entry>
+  <title>Thoughts for thoughts</title>
+  <link rel="alternate" type="text/html" href="https://thoughts.rodrigojazinski.com/thoughts-for-thoughts.html"/>
+  <id>https://thoughts.rodrigojazinski.com/thoughts-for-thoughts.html</id>
+  <published>2026-01-26T00:00:00Z</published>
+  <updated>2026-01-26T00:00:00Z</updated>
+  <summary>Starting points for three questions and a way of asking them</summary>
+  <category term="Essay"/>
+</entry>
+<entry>
+  <title>Catalogue of Epistemological Science</title>
+  <link rel="alternate" type="text/html" href="https://thoughts.rodrigojazinski.com/catalogue-of-epistemological-science.html"/>
+  <id>https://thoughts.rodrigojazinski.com/catalogue-of-epistemological-science.html</id>
+  <published>2026-11-17T00:00:00Z</published>
+  <updated>2026-11-17T00:00:00Z</updated>
+  <summary>A map of where knowledge is located, who counts as a knower, and how rival claims are decided</summary>
+  <category term="Dataset"/>
+</entry>
+<entry>
+  <title>Catalogue of Scientific Methods</title>
+  <link rel="alternate" type="text/html" href="https://thoughts.rodrigojazinski.com/catalogue-of-scientific-methods.html"/>
+  <id>https://thoughts.rodrigojazinski.com/catalogue-of-scientific-methods.html</id>
+  <published>2026-11-17T00:00:00Z</published>
+  <updated>2026-11-17T00:00:00Z</updated>
+  <summary>A map of how the sciences produce and test knowledge</summary>
+  <category term="Dataset"/>
+</entry>
+</feed>

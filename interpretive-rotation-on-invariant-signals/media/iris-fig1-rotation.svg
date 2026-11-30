@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Helvetica, Arial, sans-serif">
+  <title>Figure 1. The rotation</title>
+  <desc>A signal set held constant on the left is processed by three grammars in the middle, each specified by V, S, W, C and A with excluded signals E, and each reaching a different closure on the right.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="440" fill="#ffffff"/>
+
+  <!-- column headings -->
+  <text x="110" y="34" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Held constant</text>
+  <text x="480" y="34" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Rotated</text>
+  <text x="840" y="34" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Compared</text>
+
+  <!-- signal set -->
+  <rect x="20" y="60" width="180" height="330" rx="8" fill="#f2f2f2" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="110" y="88" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Invariant signal set</text>
+  <g font-size="13" fill="#222">
+    <rect x="40" y="110" width="140" height="36" rx="5" fill="#ffffff" stroke="#8a8a8a"/><text x="110" y="133" text-anchor="middle">signal s₁</text>
+    <rect x="40" y="160" width="140" height="36" rx="5" fill="#ffffff" stroke="#8a8a8a"/><text x="110" y="183" text-anchor="middle">signal s₂</text>
+    <rect x="40" y="210" width="140" height="36" rx="5" fill="#ffffff" stroke="#8a8a8a"/><text x="110" y="233" text-anchor="middle">signal s₃</text>
+    <rect x="40" y="260" width="140" height="36" rx="5" fill="#ffffff" stroke="#8a8a8a"/><text x="110" y="283" text-anchor="middle">signal s₄</text>
+  </g>
+  <text x="110" y="330" text-anchor="middle" font-size="12" fill="#555">sources declared;</text>
+  <text x="110" y="347" text-anchor="middle" font-size="12" fill="#555">accepted by every</text>
+  <text x="110" y="364" text-anchor="middle" font-size="12" fill="#555">grammar compared</text>
+
+  <!-- grammars -->
+  <g font-size="13" fill="#222">
+    <rect x="330" y="60" width="300" height="96" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.5"/>
+    <text x="480" y="84" text-anchor="middle" font-weight="bold">Grammar G₁ = (V, S, W, C, A)</text>
+    <text x="480" y="106" text-anchor="middle" font-size="12">selects and ranks: s₂ &gt; s₃ &gt; s₁</text>
+    <text x="480" y="124" text-anchor="middle" font-size="12">causal chain type C₁</text>
+    <text x="480" y="144" text-anchor="middle" font-size="12" fill="#666" font-style="italic">E₁: s₄ excluded, with reason</text>
+
+    <rect x="330" y="177" width="300" height="96" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.5"/>
+    <text x="480" y="201" text-anchor="middle" font-weight="bold">Grammar G₂ = (V, S, W, C, A)</text>
+    <text x="480" y="223" text-anchor="middle" font-size="12">selects and ranks: s₁ &gt; s₂ &gt; s₃</text>
+    <text x="480" y="241" text-anchor="middle" font-size="12">causal chain type C₂</text>
+    <text x="480" y="261" text-anchor="middle" font-size="12" fill="#666" font-style="italic">E₂: s₄ excluded, with another reason</text>
+
+    <rect x="330" y="294" width="300" height="96" rx="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.5"/>
+    <text x="480" y="318" text-anchor="middle" font-weight="bold">Grammar G₃ = (V, S, W, C, A)</text>
+    <text x="480" y="340" text-anchor="middle" font-size="12">selects and ranks: s₃ &gt; s₁ &gt; s₂</text>
+    <text x="480" y="358" text-anchor="middle" font-size="12">causal chain type C₃</text>
+    <text x="480" y="378" text-anchor="middle" font-size="12" fill="#666" font-style="italic">E₃: s₄ excluded, with a third reason</text>
+  </g>
+
+  <!-- arrows signals -> grammars -->
+  <g stroke="#4a4a4a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M200,225 C260,225 270,108 326,108"/>
+    <path d="M200,225 L326,225"/>
+    <path d="M200,225 C260,225 270,342 326,342"/>
+  </g>
+
+  <!-- closures -->
+  <g font-size="13" fill="#222">
+    <rect x="760" y="78" width="160" height="60" rx="8" fill="#f2f2f2" stroke="#4a4a4a" stroke-width="1.5"/>
+    <text x="840" y="104" text-anchor="middle" font-weight="bold">Closure 1</text>
+    <text x="840" y="123" text-anchor="middle" font-size="12">within A₁</text>
+    <rect x="760" y="195" width="160" height="60" rx="8" fill="#f2f2f2" stroke="#4a4a4a" stroke-width="1.5"/>
+    <text x="840" y="221" text-anchor="middle" font-weight="bold">Closure 2</text>
+    <text x="840" y="240" text-anchor="middle" font-size="12">within A₂</text>
+    <rect x="760" y="312" width="160" height="60" rx="8" fill="#f2f2f2" stroke="#4a4a4a" stroke-width="1.5"/>
+    <text x="840" y="338" text-anchor="middle" font-weight="bold">Closure 3</text>
+    <text x="840" y="357" text-anchor="middle" font-size="12">within A₃</text>
+  </g>
+  <g stroke="#4a4a4a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M630,108 L756,108"/>
+    <path d="M630,225 L756,225"/>
+    <path d="M630,342 L756,342"/>
+  </g>
+
+  <!-- comparison bracket -->
+  <path d="M930,108 L942,108 L942,342 L930,342" stroke="#4a4a4a" stroke-width="1.5" fill="none"/>
+  <text x="480" y="424" text-anchor="middle" font-size="12.5" fill="#333">Comparing closures shows which parameter differences generate the divergence (Step 5). Divergence that follows from A alone is definitional (prediction F2).</text>
+</svg>
