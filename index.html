@@ -27,7 +27,8 @@
 <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="thoughts-index/index.css">
-<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("idx-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var t=(localStorage.getItem("site-theme")||localStorage.getItem("idx-theme"));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>addEventListener("pageshow",function(e){if(e.persisted)try{var t=localStorage.getItem("site-theme");if(t)document.documentElement.dataset.theme=t}catch(x){}});</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Thoughts — Rodrigo Jazinski", "url": "https://thoughts.rodrigojazinski.com/", "author": {"@type": "Person", "name": "Rodrigo Jazinski", "identifier": "https://orcid.org/0009-0000-0362-1994"}, "hasPart": [{"@type": "ScholarlyArticle", "headline": "Shaped at the Threshold", "url": "https://thoughts.rodrigojazinski.com/shaped-at-the-threshold.html", "identifier": "https://doi.org/10.5281/zenodo.24162832", "datePublished": "2026-11-13"}, {"@type": "ScholarlyArticle", "headline": "Cognitive effects at the interfaces", "url": "https://thoughts.rodrigojazinski.com/cognitive-effects-at-the-interfaces.html", "identifier": "https://doi.org/10.5281/zenodo.24121073", "datePublished": "2026-11-11"}, {"@type": "ScholarlyArticle", "headline": "Interpretive Rotation on Invariant Signals", "url": "https://thoughts.rodrigojazinski.com/interpretive-rotation-on-invariant-signals.html", "identifier": "https://doi.org/10.5281/zenodo.24547033", "datePublished": "2026-12-01"}, {"@type": "ScholarlyArticle", "headline": "Composed, Not Observed", "url": "https://thoughts.rodrigojazinski.com/composed-not-observed.html", "identifier": "https://doi.org/10.5281/zenodo.24480292", "datePublished": "2026-11-24"}, {"@type": "ScholarlyArticle", "headline": "Thoughts for thoughts", "url": "https://thoughts.rodrigojazinski.com/thoughts-for-thoughts.html", "identifier": "https://thoughts.rodrigojazinski.com/thoughts-for-thoughts.html", "datePublished": "2026-01-26"}, {"@type": "ScholarlyArticle", "headline": "Catalogue of Epistemological Science", "url": "https://thoughts.rodrigojazinski.com/catalogue-of-epistemological-science.html", "identifier": "https://doi.org/10.5281/zenodo.24319301", "datePublished": "2026-11-17"}, {"@type": "ScholarlyArticle", "headline": "Catalogue of Scientific Methods", "url": "https://thoughts.rodrigojazinski.com/catalogue-of-scientific-methods.html", "identifier": "https://doi.org/10.5281/zenodo.24319301", "datePublished": "2026-11-17"}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "60e85ec2844e451cbc4b76624190bbad"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -64,6 +65,7 @@
           <div class="card-actions">
             <a class="act act-primary" href="shaped-at-the-threshold.html">Read the guided edition <span aria-hidden="true">→</span></a>
             
+            
             <a class="act" href="https://zenodo.org/records/24162832">Zenodo record</a>
             <a class="act" href="https://zenodo.org/records/24162832/files/Shaped_at_the_Threshold_v0_0_8.pdf?download=1">PDF</a>
             <button class="act" type="button" data-cite="Jazinski, R. (2026). Shaped at the threshold: What accompanying material makes accessible in a fixed recording, through Tom Zé&#x27;s Com Defeito de Fabricação (Fabrication Defect) and Björk&#x27;s Biophilia (Working paper, version 0.0.8). Zenodo. https://doi.org/10.5281/zenodo.24162832">Copy citation</button>
@@ -97,6 +99,7 @@
           <ul class="card-facts"><li><span class="fact-n">14</span><span class="fact-l">sections</span></li><li><span class="fact-n">23</span><span class="fact-l">graded claims</span></li><li><span class="fact-n">102</span><span class="fact-l">references</span></li><li><span class="fact-n">6</span><span class="fact-l">interactive figures</span></li></ul>
           <div class="card-actions">
             <a class="act act-primary" href="cognitive-effects-at-the-interfaces.html">Read the guided edition <span aria-hidden="true">→</span></a>
+            
             
             <a class="act" href="https://zenodo.org/records/24121073">Zenodo record</a>
             <a class="act" href="https://zenodo.org/records/24121073/files/Cognitive_effects_at_the_interfaces_v1_0_0.pdf?download=1">PDF</a>
@@ -132,6 +135,7 @@
           <div class="card-actions">
             <a class="act act-primary" href="interpretive-rotation-on-invariant-signals.html">Read the guided edition <span aria-hidden="true">→</span></a>
             <a class="act" href="iris-toolkit.html">The Toolkit, guided</a><a class="act" href="iris-case-studies.html">The Case Studies, guided</a>
+            
             <a class="act" href="https://zenodo.org/records/24547033">Zenodo record</a>
             <a class="act" href="https://zenodo.org/records/24547033/files/IRIS-method-paper_v2.2.0.pdf?download=1">PDF</a>
             <button class="act" type="button" data-cite="Jazinski, R. (2026). Interpretive rotation on invariant signals: a method for making epistemic architectures visible (Working paper, version 2.2.0). Zenodo. https://doi.org/10.5281/zenodo.24547033">Copy citation</button>
@@ -165,6 +169,7 @@
           <ul class="card-facts"><li><span class="fact-n">10</span><span class="fact-l">sections</span></li><li><span class="fact-n">27</span><span class="fact-l">stars measured</span></li><li><span class="fact-n">35</span><span class="fact-l">references</span></li><li><span class="fact-n">18</span><span class="fact-l">interactive figures</span></li></ul>
           <div class="card-actions">
             <a class="act act-primary" href="composed-not-observed.html">Read the guided edition <span aria-hidden="true">→</span></a>
+            
             
             <a class="act" href="https://zenodo.org/records/24480292">Zenodo record</a>
             <a class="act" href="https://zenodo.org/records/24480292/files/Composed_Not_Observed_v0_0_7.pdf?download=1">PDF</a>
@@ -201,6 +206,7 @@
             <a class="act act-primary" href="thoughts-for-thoughts.html">Read the guided edition <span aria-hidden="true">→</span></a>
             
             
+            
             <a class="act" href="thoughts-for-thoughts.html#save-pdf">Save as PDF</a>
             <button class="act" type="button" data-cite="Jazinski, R. (2026). Thoughts for thoughts: Starting points for three questions and a way of asking them (Working paper No. 00, version 0.0.4). thoughts.rodrigojazinski.com.">Copy citation</button>
           </div>
@@ -234,6 +240,7 @@
           <div class="card-actions">
             <a class="act act-primary" href="catalogue-of-epistemological-science.html">Read the guided edition <span aria-hidden="true">→</span></a>
             <a class="act" href="register-of-works.html">The shared register</a>
+            <a class="act act-game" href="nous-of-the-fallen.html#epistemology">Play Nous of the Fallen</a>
             <a class="act" href="https://zenodo.org/records/24319301">Zenodo record</a>
             <a class="act" href="https://zenodo.org/records/24319301/files/Catalogue_of_Epistemological_Science_v0_0_8.pdf?download=1">PDF</a>
             <button class="act" type="button" data-cite="Jazinski, R. (2026). Catalogue of Epistemological Science: A map of where knowledge is located, who counts as a knower, and how rival claims are decided (version 0.0.8). In Register of works for the Catalogues of Scientific Methods and Epistemological Science (Dataset). Zenodo. https://doi.org/10.5281/zenodo.24319301">Copy citation</button>
@@ -268,6 +275,7 @@
           <div class="card-actions">
             <a class="act act-primary" href="catalogue-of-scientific-methods.html">Read the guided edition <span aria-hidden="true">→</span></a>
             <a class="act" href="register-of-works.html">The shared register</a>
+            <a class="act act-game" href="nous-of-the-fallen.html#methods">Play Nous of the Fallen</a>
             <a class="act" href="https://zenodo.org/records/24319301">Zenodo record</a>
             <a class="act" href="https://zenodo.org/records/24319301/files/Catalogue_of_Scientific_Methods_v0_0_8.pdf?download=1">PDF</a>
             <button class="act" type="button" data-cite="Jazinski, R. (2026). Catalogue of Scientific Methods: A map of how the sciences produce and test knowledge (version 0.0.8). In Register of works for the Catalogues of Scientific Methods and Epistemological Science (Dataset). Zenodo. https://doi.org/10.5281/zenodo.24319301">Copy citation</button>

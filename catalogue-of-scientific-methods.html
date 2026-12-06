@@ -34,7 +34,8 @@
 <meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121515" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="catalogue-of-scientific-methods/css/catalogues.css">
-<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("cat-theme");if(t)document.documentElement.dataset.theme=t;var z=localStorage.getItem("cat-size");if(z)document.documentElement.dataset.size=z}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var t=(localStorage.getItem("site-theme")||localStorage.getItem("cat-theme"));if(t)document.documentElement.dataset.theme=t;var z=localStorage.getItem("cat-size");if(z)document.documentElement.dataset.size=z}catch(e){}</script>
+<script>addEventListener("pageshow",function(e){if(e.persisted)try{var t=localStorage.getItem("site-theme");if(t)document.documentElement.dataset.theme=t}catch(x){}});</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Catalogue of Scientific Methods", "headline": "Catalogue of Scientific Methods", "alternativeHeadline": "A map of how the sciences produce and test knowledge", "author": {"@type": "Person", "name": "Rodrigo Jazinski", "identifier": "https://orcid.org/0009-0000-0362-1994"}, "datePublished": "2026-11-17", "version": "0.0.8", "license": "https://creativecommons.org/licenses/by/4.0/", "identifier": "https://doi.org/10.5281/zenodo.24319301", "url": "https://thoughts.rodrigojazinski.com/catalogue-of-scientific-methods.html", "inLanguage": "en-GB", "isBasedOn": "https://zenodo.org/records/24319301", "keywords": ["scientific method", "philosophy of science", "experiment", "statistical inference", "causal inference", "explanation", "models", "simulation", "complexity", "qualitative methods", "science and technology studies", "situated knowledge", "Indigenous methodologies", "participatory research", "replication", "research integrity"]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "60e85ec2844e451cbc4b76624190bbad"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -44,6 +45,7 @@
   <div class="topbar-left"><a class="back" href="./" title="All thoughts"><span aria-hidden="true">←</span> Thoughts</a><a class="brand" href="#cover"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Catalogue of Scientific Methods</span></a></div>
   <div class="topbar-tools">
     <button class="tool trail-btn" type="button" data-trail aria-label="Trail of entries opened" title="Trail of entries opened"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="12" r="2"/><circle cx="8" cy="5" r="2"/><circle cx="13" cy="10" r="2"/><path d="M3 12 8 5l5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="trail-n">0</span></button>
+    <a class="tool game-tool" href="nous-of-the-fallen.html#methods" aria-label="Play Nous of the Fallen, the catalogues' game" title="Play Nous of the Fallen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 4h6.8A3.6 3.6 0 0 1 15 7.6v1.9a2.6 2.6 0 0 1-4.7 1.5L9.4 9.8H6.6l-.9 1.2A2.6 2.6 0 0 1 1 9.5V7.6A3.6 3.6 0 0 1 4.6 4zm.4 2v1.2H3.8v1.2H5v1.2h1.2V8.4h1.2V7.2H6.2V6zm5.9.4a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6zm1.6 1.6a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z"/></svg></a>
     <a class="zenodo" href="https://zenodo.org/records/24319301" title="Version of record on Zenodo"><span class="zenodo-z">Zenodo</span><span class="zenodo-doi">10.5281/zenodo.24319301</span></a>
     <button class="tool" type="button" data-size-toggle aria-label="Text size" title="Text size">Aa</button>
     <button class="tool" type="button" data-theme-toggle aria-label="Light or dark" title="Light or dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 1.6a6.6 6.6 0 1 0 3.8 10.6A5.4 5.4 0 0 1 10.6 1.6z"/></svg></button>
@@ -63,6 +65,7 @@
   <div class="cover-actions">
     <a class="btn btn-primary" href="#s1">Start reading <span aria-hidden="true">→</span></a>
     <a class="btn" href="#field">Explore the register</a>
+    <a class="btn btn-game" href="nous-of-the-fallen.html#methods"><span>Play <i>Nous of the Fallen</i></span></a>
     <a class="btn" href="https://zenodo.org/records/24319301">Zenodo record</a>
     <a class="btn" href="https://zenodo.org/records/24319301/files/Catalogue_of_Scientific_Methods_v0_0_8.pdf?download=1">Download PDF</a>
     <button class="btn" type="button" data-copy-cite>Copy citation</button>

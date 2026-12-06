@@ -612,3 +612,52 @@ html:not(.js) .panel-head { margin-left: -1.25rem; margin-right: -1.25rem; }
   #about .prose > h3:nth-last-of-type(-n+3), #about .prose > h3:nth-last-of-type(-n+3) ~ * { display: none !important; }
   .gl-item { break-inside: avoid; }
 }
+
+/* ------------------------------------------------------------ highlights (the same block in every guided edition's styles)
+   Four colours, tuned for light and dark; the controls float over the screen in the page's own colours. */
+mark.hl { color: inherit; border-radius: 2px; padding: 0 .04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; }
+mark.hl-yellow { background: rgba(255, 213, 0, .42); }
+mark.hl-green { background: rgba(72, 196, 110, .32); }
+mark.hl-blue { background: rgba(70, 150, 255, .28); }
+mark.hl-pink { background: rgba(255, 95, 170, .28); }
+:root[data-theme="dark"] mark.hl-yellow { background: rgba(255, 210, 40, .34); }
+:root[data-theme="dark"] mark.hl-green { background: rgba(80, 210, 120, .30); }
+:root[data-theme="dark"] mark.hl-blue { background: rgba(90, 160, 255, .34); }
+:root[data-theme="dark"] mark.hl-pink { background: rgba(255, 110, 180, .32); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) mark.hl-yellow { background: rgba(255, 210, 40, .34); }
+  :root:not([data-theme="light"]) mark.hl-green { background: rgba(80, 210, 120, .30); }
+  :root:not([data-theme="light"]) mark.hl-blue { background: rgba(90, 160, 255, .34); }
+  :root:not([data-theme="light"]) mark.hl-pink { background: rgba(255, 110, 180, .32); }
+}
+.hl-ui { position: fixed; z-index: 90; display: flex; align-items: center; gap: 4px; padding: 4px; background: var(--paper, #fbfaf7); color: var(--ink, #1a1a1a);
+  border: 1px solid var(--rule, #d8d4ca); border-radius: 999px; box-shadow: 0 6px 20px rgba(0, 0, 0, .18); font: 400 13px/1.3 var(--sans, system-ui, sans-serif); }
+.hl-ui[hidden] { display: none !important; }
+.hl-ui button { font: inherit; color: inherit; cursor: pointer; }
+.hl-sw { width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 2px solid rgba(0, 0, 0, .18); }
+.hl-sw.hl-sm { width: 18px; height: 18px; }
+.hl-sw.hl-yellow { background: #f5cf2a; } .hl-sw.hl-green { background: #58c27b; } .hl-sw.hl-blue { background: #5a9cf0; } .hl-sw.hl-pink { background: #f075b2; }
+.hl-sw:hover, .hl-sw[aria-pressed="true"] { border-color: var(--ink, #1a1a1a); }
+.hl-copy, .hl-rm { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; }
+.hl-copy:hover, .hl-rm:hover { background: var(--rule, #e5e1d8); }
+.hl-copy svg { width: 15px; height: 15px; fill: currentColor; }
+.hl-copy.hl-done { background: #2e7d4f; color: #fff; }
+.hl-rm { font-size: 18px; line-height: 1; color: var(--muted, #777); }
+.hl-tool { position: relative; }
+.hl-tool svg { width: 16px; height: 16px; fill: currentColor; }
+.hl-tool .hl-count { position: absolute; top: 2px; right: 0; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px; background: var(--accent, #2f5d8a); color: #fff;
+  font: 700 10px/15px var(--sans, system-ui, sans-serif); text-align: center; }
+.hl-menu { display: block; width: min(19rem, calc(100vw - 16px)); padding: 12px 14px; border-radius: 10px; }
+.hl-menu-h { margin: 0 0 8px; font-weight: 700; }
+.hl-menu-h span { color: var(--muted, #777); font-weight: 400; }
+.hl-styles { margin: 0 0 10px; padding: 0; border: 0; }
+.hl-styles legend { padding: 0; margin: 0 0 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #777); }
+.hl-styles label { display: block; padding: 3px 0; cursor: pointer; }
+.hl-act { display: block; width: 100%; margin: 6px 0 0; padding: 7px 10px; text-align: left; border: 1px solid var(--rule, #d8d4ca); border-radius: 6px; background: transparent; }
+.hl-act:hover { background: var(--rule, #e5e1d8); }
+.hl-export { font-weight: 700 !important; }
+.hl-copyall.hl-done { background: #2e7d4f; color: #fff; }
+.hl-forget.hl-sure { border-color: #b3261e; color: #b3261e; }
+.hl-note { margin: 10px 0 0; font-size: 12px; color: var(--muted, #777); }
+@media (pointer: coarse) { .hl-sw { width: 34px; height: 34px; } .hl-sw.hl-sm { width: 28px; height: 28px; } .hl-copy, .hl-rm { width: 38px; height: 38px; } }
+@media print { .hl-ui, .hl-tool { display: none !important; } mark.hl { background: none; text-decoration: underline; } }

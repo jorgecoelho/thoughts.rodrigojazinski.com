@@ -218,6 +218,7 @@
     var dark = root.dataset.theme ? root.dataset.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
     store.set("tft-theme", root.dataset.theme);
+    store.set("site-theme", root.dataset.theme);   // one choice for the whole site: the index, games.html and every guided edition
   });
   $("[data-size-toggle]").addEventListener("click", function () {
     var root = document.documentElement;
@@ -1204,5 +1205,338 @@
   if (start === "save-pdf") { openPanel("cover", { instant: true, noScroll: true }); setTimeout(function () { window.print(); }, 400); }
   else if (start && document.getElementById(start)) goTo(start, { instant: true });
   else openPanel("cover", { instant: true, noScroll: true });
+  /* ------------------------------------------------------------ highlights (the same block in every guided edition's script)
+     The reader selects words in the text and picks a colour. Kept as "highlights:<slug>" when the reader makes one, each as
+     its words and their place (section, paragraph, characters), so a new version keeps it where the words are unchanged and
+     drops it otherwise, never misplaced. Marks are added at run time: the page's text is unchanged. A highlight copies with
+     its citation; the top bar exports them all as a .txt file in the reader's citation style ("cite-style"). */
+  (function () {
+    var HL_KEY = "highlights:" + BM_KEY.slice("bookmark:".length), STYLE_KEY = "cite-style";
+    var COLOURS = [["yellow", "Yellow"], ["green", "Green"], ["blue", "Blue"], ["pink", "Pink"]];
+    var STYLES = [["apa", "APA (7th edition)"], ["chicago", "Chicago (18th edition, notes and bibliography)"], ["mla", "MLA (9th edition)"], ["harvard", "Harvard (Cite Them Right)"], ["bibtex", "BibTeX"]];
+    var paras = bmNodes, list = [], bar, pop, tool, menu, pending = null, popFor = null;
+    var COPY_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1.5h7.5A1.5 1.5 0 0 1 14 3v8.5h-1.5V3H5z"/><path d="M3.5 4.5h6A1.5 1.5 0 0 1 11 6v7.5A1.5 1.5 0 0 1 9.5 15h-6A1.5 1.5 0 0 1 2 13.5V6a1.5 1.5 0 0 1 1.5-1.5zm0 1.5v7.5h6V6z"/></svg>';
+    var PEN_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.9 1.4l3.7 3.7-7.4 7.4H3.5V8.8z"/><path d="M1.5 14h13v1.5h-13z" opacity=".55"/></svg>';
+    function make(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; }
+    function txt(s) { return document.createTextNode(s); }
+    function panelOf(p) { return p.closest(".panel"); }
+    function inSame(p) { var pa = panelOf(p); return paras.filter(function (n) { return panelOf(n) === pa; }); }
+    function label(p) { var l = panelOf(p).querySelector(".spine-label"); return l ? l.textContent.replace(/\s+/g, " ").trim() : ""; }
+    function save() { if (list.length) store.set(HL_KEY, JSON.stringify(list)); else store.del(HL_KEY); }
+
+    /* ---- the citation: parsed from the page's own suggested citation (APA) and its citation_ meta tags */
+    var REC = (function () {
+      var meta = function (n) { var m = document.querySelector('meta[name="' + n + '"]'); return m ? m.getAttribute("content") : ""; };
+      var c = CITE.replace(/\s+/g, " ").trim();
+      var m = c.match(/^(.+?) \((\d{4})\)\. (.+?) \(([^()]*version [^()]*)\)\. (?:In (.+?) \(([^()]*)\)\. )?(.+?)\.(?: (https?:\/\/\S+))?$/);
+      var name = meta("citation_author") || "Jazinski, Rodrigo", parts = name.split(/,\s*/);
+      var canon = document.querySelector('link[rel="canonical"]'), d = (meta("citation_publication_date") || "").split("/");
+      var r = { apa: c, family: parts[0], given: parts[1] || "", year: m ? m[2] : (d[0] || ""), month: +d[1] || 0, day: +d[2] || 0,
+                title: m ? m[3] : meta("citation_title"), desc: m ? m[4] : "", container: m && m[5] ? m[5] : "", ctype: m && m[6] ? m[6] : "",
+                publisher: m ? m[7] : "", link: m && m[8] ? m[8] : (canon ? canon.href : location.href), page: canon ? canon.href : location.href };
+      var v = r.desc.match(/version ([^,)\s]+)/); r.version = v ? v[1] : "";
+      r.type = r.desc.replace(/,?\s*version [^,)\s]+/, "").trim();   // "Working paper", "Dataset", "Toolkit" … ("" for a catalogue, whose type is the container's)
+      r.doi = (r.link.match(/doi\.org\/(.+)$/) || [])[1] || "";
+      return r;
+    })();
+    var MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var MLA_MON = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+    function today() { var t = new Date(); return t.getDate() + " " + MON[t.getMonth()] + " " + t.getFullYear(); }
+    function sentence(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+    function where(h) {   // the place of a highlight: its section and paragraph(s)
+      var ns = h.parts.map(function (p) { return p.n + 1; }), a = Math.min.apply(null, ns), b = Math.max.apply(null, ns);
+      return { section: h.parts[0].label, para: a === b ? "para. " + a : "paras. " + a + "–" + b, mlaPara: a === b ? "par. " + a : "pars. " + a + "–" + b, n: a === b ? String(a) : a + "–" + b };
+    }
+    var R = REC, inits = R.given.split(/[\s-]+/).filter(Boolean).map(function (g) { return g.charAt(0) + "."; }).join(" ");
+    var KEY = (R.family + R.year + (R.title.match(/[A-Za-z]+/) || ["x"])[0]).toLowerCase().replace(/[^a-z0-9]/g, "");
+    var REF = {
+      apa: R.apa,
+      chicago: R.family + ", " + R.given + ". " + (R.container ? "“" + R.title + ".” In " + R.container + (R.ctype ? " (" + R.ctype.toLowerCase() + ")" : "") + ", version " + R.version
+               : /^dataset$/i.test(R.type) ? "“" + R.title + "” (dataset). Version " + R.version : "“" + R.title + ".” " + (R.type ? sentence(R.type) + ", version " : "Version ") + R.version) +
+               ". " + R.publisher + ", " + R.year + ". " + R.link + ".",   // as Taylor & Francis's CMOS models: the year only
+      mla: R.family + ", " + R.given + ". " + (R.container ? "“" + R.title + ".” " + R.container + ", version " + R.version : R.title + ". Version " + R.version) +
+           ", " + R.publisher + ", " + (R.day ? R.day + " " : "") + (R.month ? MLA_MON[R.month - 1] + " " : "") + R.year + ", " + R.link + ".",
+      harvard: R.family + ", " + inits + " (" + R.year + ") " + R.title + ". " + (R.container ? "In: " + R.container + (R.ctype ? " (" + R.ctype + ")" : "") + ". " : "") +
+               (R.type ? sentence(R.type) + ", version " : "Version ") + R.version + ". " + R.publisher + ". Available at: " + R.link + " (Accessed: " + today() + ").",
+      bibtex: "@misc{" + KEY + ",\n  author = {" + R.family + ", " + R.given + "},\n  title = {{" + R.title + "}},\n  year = {" + R.year + "},\n" +
+              (R.version ? "  version = {" + R.version + "},\n" : "") + "  publisher = {" + R.publisher + "},\n" + (R.doi ? "  doi = {" + R.doi + "},\n" : "") +
+              "  url = {" + R.link + "},\n" + "  note = {" + (R.container ? "In: " + R.container + (R.ctype ? " (" + R.ctype + ")" : "") : sentence(R.type || "online")) + (R.version ? ", version " + R.version : "") + "}\n}"
+    };
+    function inText(style, h, first) {
+      var w = where(h);
+      if (style === "apa") return "(" + R.family + ", " + R.year + ", " + w.section + " section, " + w.para + ")";
+      if (style === "harvard") return "(" + R.family + ", " + R.year + ")";
+      if (style === "mla") return "(" + R.family + ")";
+      if (style === "bibtex") return "\\cite[" + w.section + ", " + w.para + "]{" + KEY + "}";
+      var short = R.title.split(":")[0];   // Chicago: a full note the first time, a short note after
+      return first ? R.given + " " + R.family + ", “" + R.title + ",” " + (R.type ? R.type.toLowerCase() + ", " : "") + "version " + R.version + " (" + R.publisher + ", " + R.year + "), “" + w.section + ",” " + w.para + ", " + R.link + "."
+                   : R.family + ", “" + short + ",” “" + w.section + ",” " + w.para + ".";
+    }
+    function style() { var s = store.get(STYLE_KEY); return STYLES.some(function (x) { return x[0] === s; }) ? s : "apa"; }
+    function styleName(s) { return STYLES.filter(function (x) { return x[0] === s; })[0][1]; }
+    function quoteOf(h) { return h.parts.map(function (p) { return p.t; }).join(" […] "); }
+    function colourName(c) { return COLOURS.filter(function (x) { return x[0] === c; })[0][1]; }
+    function oneText(h) {
+      var s = style(), w = where(h);
+      return "“" + quoteOf(h) + "”\n" + inText(s, h, true) + "\nLocation: " + w.section + ", paragraph " + w.n + "\n\n" + (s === "chicago" ? "Bibliography\n" : s === "mla" ? "Work Cited\n" : s === "bibtex" ? "" : "Reference\n") + REF[s] + "\n";
+    }
+    function allText() {
+      var s = style(), out = [];
+      out.push("Highlights from: " + R.title);
+      out.push(R.page);
+      out.push("Exported " + today() + " · Citation style: " + styleName(s));
+      if (s !== "bibtex") out.push("Titles that the style sets in italics appear here as plain text.");
+      out.push("");
+      order().forEach(function (h, i) {
+        var w = where(h);
+        out.push((i + 1) + ". [" + colourName(h.c) + "] “" + quoteOf(h) + "”");
+        out.push("   " + inText(s, h, i === 0));
+        out.push("   Location: " + w.section + ", paragraph " + w.n);
+        out.push("");
+      });
+      out.push(s === "chicago" ? "Bibliography" : s === "mla" ? "Work Cited" : s === "bibtex" ? "BibTeX entry" : "Reference");
+      out.push(REF[s]);
+      return out.join("\n") + "\n";
+    }
+    function order() {   // in reading order
+      return list.slice().sort(function (a, b) {
+        var pa = paras.indexOf(nodeOf(a.parts[0])), pb = paras.indexOf(nodeOf(b.parts[0]));
+        return pa - pb || a.parts[0].s - b.parts[0].s;
+      });
+    }
+    function copy(text, btn) {
+      var done = function () { if (!btn) return; btn.classList.add("hl-done"); setTimeout(function () { btn.classList.remove("hl-done"); }, 1400); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.prompt("Copy", text); });
+      else window.prompt("Copy", text);
+    }
+
+    /* ---- marks in the text */
+    function nodeOf(p) {
+      var pa = document.getElementById(p.panel), ns = pa ? paras.filter(function (n) { return panelOf(n) === pa; }) : [];
+      return ns[p.n] || null;
+    }
+    function texts(node) {
+      var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, { acceptNode: function (t) { return t.parentNode.closest(".bm, .hl-ui") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), out = [], t;
+      while ((t = w.nextNode())) out.push(t);
+      return out;
+    }
+    function plain(node) { return texts(node).map(function (t) { return t.nodeValue; }).join(""); }
+    function wrap(node, s, e, h) {
+      var pos = 0;
+      texts(node).forEach(function (t) {
+        var a = pos, b = pos + t.nodeValue.length; pos = b;
+        if (b <= s || a >= e) return;
+        var from = Math.max(s, a) - a, to = Math.min(e, b) - a;
+        if (to < t.nodeValue.length) t.splitText(to);
+        var mid = from > 0 ? t.splitText(from) : t;
+        var mk = make("mark", "hl hl-" + h.c); mk.setAttribute("data-hl", h.id);
+        mid.parentNode.insertBefore(mk, mid); mk.appendChild(mid);
+      });
+    }
+    function unwrap(id) {
+      Array.prototype.slice.call(document.querySelectorAll('mark.hl[data-hl="' + id + '"]')).forEach(function (mk) {
+        var par = mk.parentNode;
+        while (mk.firstChild) par.insertBefore(mk.firstChild, mk);
+        par.removeChild(mk); par.normalize();
+      });
+    }
+    function paint(h) { h.parts.forEach(function (p) { var n = nodeOf(p); if (n) wrap(n, p.s, p.e, h); }); }
+    function recolour(h) { Array.prototype.slice.call(document.querySelectorAll('mark.hl[data-hl="' + h.id + '"]')).forEach(function (mk) { mk.className = "hl hl-" + h.c; }); }
+    function overlaps(a, b) { return a.parts.some(function (p) { return b.parts.some(function (q) { return p.panel === q.panel && p.n === q.n && p.s < q.e && q.s < p.e; }); }); }
+    function add(parts, c) {
+      var h = { id: "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), c: c, parts: parts };
+      list.filter(function (o) { return overlaps(o, h); }).forEach(remove);   // a new highlight takes the place of any it covers
+      list.push(h); paint(h); save(); refresh();
+      return h;
+    }
+    function remove(h) { unwrap(h.id); list = list.filter(function (o) { return o !== h; }); }
+    function find(id) { return list.filter(function (h) { return h.id === id; })[0]; }
+
+    /* ---- the selection: one part per paragraph it touches, trimmed of spaces */
+    function partsOf(range) {
+      var out = [];
+      paras.forEach(function (n) {
+        if (!range.intersectsNode(n)) return;
+        var full = plain(n), s = 0, e = full.length;
+        if (n.contains(range.startContainer)) { var r1 = document.createRange(); r1.setStart(n, 0); r1.setEnd(range.startContainer, range.startOffset); s = textLen(r1, n); }
+        if (n.contains(range.endContainer)) { var r2 = document.createRange(); r2.setStart(n, 0); r2.setEnd(range.endContainer, range.endOffset); e = textLen(r2, n); }
+        while (s < e && /\s/.test(full.charAt(s))) s++;
+        while (e > s && /\s/.test(full.charAt(e - 1))) e--;
+        if (e - s < 1) return;
+        var pa = panelOf(n);
+        out.push({ panel: pa.id, n: inSame(n).indexOf(n), s: s, e: e, t: full.slice(s, e).replace(/\s+/g, " "), label: label(n) });
+      });
+      return out;
+    }
+    function textLen(r, n) {   // characters of the paragraph's own text before a point (the ribbon and the highlight controls left out)
+      var frag = r.cloneContents(), drop = frag.querySelectorAll ? frag.querySelectorAll(".bm, .hl-ui") : [];
+      Array.prototype.forEach.call(drop, function (d) { d.parentNode.removeChild(d); });
+      return frag.textContent.length;
+    }
+
+    /* ---- the colour bar over a selection */
+    bar = make("div", "hl-ui hl-bar");
+    bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Highlight the selected text");
+    COLOURS.forEach(function (c) {
+      var b = make("button", "hl-sw hl-" + c[0]); b.type = "button"; b.setAttribute("data-c", c[0]);
+      b.setAttribute("aria-label", "Highlight " + c[1].toLowerCase()); b.title = "Highlight: " + c[1].toLowerCase();
+      bar.appendChild(b);
+    });
+    bar.hidden = true; document.body.appendChild(bar);
+    bar.addEventListener("mousedown", function (e) { e.preventDefault(); });   // keep the selection
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-c]"); if (!b || !pending) return;
+      add(pending, b.getAttribute("data-c"));
+      pending = null; bar.hidden = true;
+      var sel = window.getSelection(); if (sel) sel.removeAllRanges();
+    });
+    var coarse = window.matchMedia("(pointer: coarse)").matches, selTimer;
+    function onSelect() {
+      var sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) { bar.hidden = true; pending = null; return; }
+      var range = sel.getRangeAt(0), parts = partsOf(range);
+      if (!parts.length) { bar.hidden = true; pending = null; return; }
+      pending = parts; hidePop();
+      var rect = range.getBoundingClientRect(), rs = range.getClientRects(), last = rs.length ? rs[rs.length - 1] : rect;
+      bar.hidden = false;
+      var bw = bar.offsetWidth, bh = bar.offsetHeight, x, y;
+      if (coarse) { x = last.right - bw / 2; y = last.bottom + 10; }   // under the selection: the phone's own menu sits above it
+      else { x = rect.left + rect.width / 2 - bw / 2; y = rect.top - bh - 8; if (y < 56) y = rect.bottom + 8; }
+      bar.style.left = Math.max(8, Math.min(window.innerWidth - bw - 8, x)) + "px";
+      bar.style.top = Math.max(8, Math.min(window.innerHeight - bh - 8, y)) + "px";
+    }
+    document.addEventListener("selectionchange", function () { clearTimeout(selTimer); selTimer = setTimeout(onSelect, coarse ? 350 : 120); });
+    /* the controls sit over the screen, not the page: a scroll (of the window or of a section) moves the bar with its text */
+    addEventListener("scroll", function (e) { if (e.target.closest && e.target.closest(".hl-menu")) return; if (!bar.hidden) onSelect(); if (popFor) hidePop(); }, true);
+
+    /* ---- over a highlight: copy it with its citation, change its colour, or remove it */
+    pop = make("div", "hl-ui hl-pop");
+    pop.setAttribute("role", "group"); pop.setAttribute("aria-label", "Highlight");
+    var cp = make("button", "hl-copy", COPY_SVG); cp.type = "button"; cp.setAttribute("aria-label", "Copy with citation"); cp.title = "Copy with citation";
+    pop.appendChild(cp);
+    COLOURS.forEach(function (c) {
+      var b = make("button", "hl-sw hl-sm hl-" + c[0]); b.type = "button"; b.setAttribute("data-c", c[0]);
+      b.setAttribute("aria-label", "Change to " + c[1].toLowerCase()); b.title = c[1];
+      pop.appendChild(b);
+    });
+    var rm = make("button", "hl-rm", "×"); rm.type = "button"; rm.setAttribute("aria-label", "Remove highlight"); rm.title = "Remove highlight";
+    pop.appendChild(rm);
+    pop.hidden = true; document.body.appendChild(pop);
+    var hideTimer;
+    function showPop(mk) {
+      var h = find(mk.getAttribute("data-hl")); if (!h) return;
+      clearTimeout(hideTimer);
+      popFor = h;
+      Array.prototype.forEach.call(pop.querySelectorAll("[data-c]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-c") === h.c ? "true" : "false"); });
+      pop.hidden = false;
+      var r = mk.getClientRects()[0] || mk.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+      var x = r.left, y = r.top - ph - 4;
+      if (y < 56) y = r.bottom + 4;
+      pop.style.left = Math.max(8, Math.min(window.innerWidth - pw - 8, x)) + "px";
+      pop.style.top = y + "px";
+    }
+    function hidePop() { pop.hidden = true; popFor = null; }
+    document.addEventListener("mouseover", function (e) {
+      if (coarse) return;
+      var mk = e.target.closest && e.target.closest("mark.hl");
+      if (mk && bar.hidden) showPop(mk);
+      else if (e.target.closest && e.target.closest(".hl-pop")) clearTimeout(hideTimer);
+      else if (!pop.hidden) { clearTimeout(hideTimer); hideTimer = setTimeout(hidePop, 400); }
+    });
+    document.addEventListener("click", function (e) {
+      var mk = e.target.closest("mark.hl");
+      if (mk && !e.target.closest("a, button")) {
+        var sel = window.getSelection(); if (sel && !sel.isCollapsed) return;
+        showPop(mk); return;
+      }
+      if (!e.target.closest(".hl-pop")) hidePop();
+    });
+    pop.addEventListener("click", function (e) {
+      var h = popFor; if (!h) return;
+      if (e.target.closest(".hl-copy")) { copy(oneText(h), cp); return; }
+      if (e.target.closest(".hl-rm")) { remove(h); save(); refresh(); hidePop(); return; }
+      var b = e.target.closest("[data-c]");
+      if (b) { h.c = b.getAttribute("data-c"); recolour(h); save(); showPop(document.querySelector('mark.hl[data-hl="' + h.id + '"]')); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { hidePop(); bar.hidden = true; closeMenu(); } });
+
+    /* ---- the top bar: shown when this page has highlights; export them all, choose the style, or forget them */
+    var theme = document.querySelector("[data-theme-toggle]");
+    tool = make("button", (theme ? theme.className + " " : "") + "hl-tool", PEN_SVG + '<span class="hl-count"></span>');
+    tool.type = "button"; tool.setAttribute("aria-haspopup", "true"); tool.setAttribute("aria-expanded", "false");
+    tool.hidden = true;
+    if (theme) theme.parentNode.insertBefore(tool, theme);
+    menu = make("div", "hl-ui hl-menu");
+    menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "Your highlights");
+    menu.hidden = true; document.body.appendChild(menu);
+    function refresh() {
+      tool.hidden = !list.length;
+      tool.querySelector(".hl-count").textContent = list.length;
+      tool.setAttribute("aria-label", "Your highlights (" + list.length + ")"); tool.title = "Your highlights: export, citation style";
+      if (!list.length) closeMenu(); else if (!menu.hidden) fillMenu();
+    }
+    function fillMenu() {
+      var s = style();
+      menu.innerHTML = "";
+      menu.appendChild(make("p", "hl-menu-h", "Your highlights <span>" + list.length + "</span>"));
+      var fs = make("fieldset", "hl-styles"); fs.appendChild(make("legend", "", "Citation style"));
+      STYLES.forEach(function (x) {
+        var lab = make("label"), r = make("input"); r.type = "radio"; r.name = "hl-style"; r.value = x[0]; r.checked = x[0] === s;
+        lab.appendChild(r); lab.appendChild(txt(" " + x[1])); fs.appendChild(lab);
+      });
+      menu.appendChild(fs);
+      var ex = make("button", "hl-act hl-export", "Export as .txt"); ex.type = "button"; menu.appendChild(ex);
+      var cpa = make("button", "hl-act hl-copyall", "Copy all"); cpa.type = "button"; menu.appendChild(cpa);
+      var fg = make("button", "hl-act hl-forget", "Forget my highlights"); fg.type = "button"; menu.appendChild(fg);
+      menu.appendChild(make("p", "hl-note", "Kept in this browser only. Select words in the text to add more."));
+    }
+    function openMenu() {
+      fillMenu(); menu.hidden = false; tool.setAttribute("aria-expanded", "true");
+      var r = tool.getBoundingClientRect(), mw = menu.offsetWidth;
+      menu.style.left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.right - mw)) + "px";
+      menu.style.top = r.bottom + 6 + "px";
+      var f = menu.querySelector("input:checked"); if (f) f.focus();
+    }
+    function closeMenu() { if (!menu || menu.hidden) return; menu.hidden = true; tool.setAttribute("aria-expanded", "false"); }
+    tool.addEventListener("click", function () { if (menu.hidden) openMenu(); else closeMenu(); });
+    document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest(".hl-menu, .hl-tool")) closeMenu(); });
+    menu.addEventListener("change", function (e) { if (e.target.name === "hl-style") store.set(STYLE_KEY, e.target.value); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest(".hl-export")) {
+        var blob = new Blob([allText()], { type: "text/plain;charset=utf-8" }), a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = HL_KEY.slice("highlights:".length) + "-highlights.txt";
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      } else if (e.target.closest(".hl-copyall")) copy(allText(), e.target.closest(".hl-copyall"));
+      else if (e.target.closest(".hl-forget")) {
+        var b = e.target.closest(".hl-forget");
+        if (!b.classList.contains("hl-sure")) { b.classList.add("hl-sure"); b.textContent = "Forget all " + list.length + "? Press again"; return; }
+        list.slice().forEach(remove); save(); refresh();
+      }
+    });
+
+    /* ---- what was kept: each part where its words still are (its paragraph, or elsewhere in its section), or dropped */
+    (function () {
+      var kept;
+      try { kept = JSON.parse(store.get(HL_KEY) || "[]"); } catch (err) { kept = []; }
+      if (!Array.isArray(kept)) kept = [];
+      var changed = false;
+      kept.forEach(function (h) {
+        var ok = h && h.parts && h.parts.length && h.parts.every(function (p) {
+          var n = nodeOf(p), full = n ? plain(n) : "";
+          if (n && full.slice(p.s, p.e).replace(/\s+/g, " ") === p.t) return true;
+          var pa = document.getElementById(p.panel), ns = pa ? paras.filter(function (q) { return panelOf(q) === pa; }) : [];
+          for (var i = 0; i < ns.length; i++) {
+            var f = plain(ns[i]), at = f.replace(/\s+/g, " ") === f ? f.indexOf(p.t) : -1;
+            if (at >= 0) { p.n = i; p.s = at; p.e = at + p.t.length; p.label = label(ns[i]); changed = true; return true; }
+          }
+          return false;
+        });
+        if (ok && COLOURS.some(function (c) { return c[0] === h.c; })) { list.push(h); paint(h); } else changed = true;
+      });
+      if (changed) save();
+      refresh();
+    })();
+  })();
+
   narrow.addEventListener("change", function () { if (current) openPanel(current.id, { keepScroll: true, noScroll: true }); });
 })();

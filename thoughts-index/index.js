@@ -21,13 +21,14 @@
     });
   });
 
-  /* light or dark: follows the system until the reader chooses; the choice is kept as "idx-theme" */
+  /* light or dark: follows the system until the reader chooses; the choice is kept as "site-theme", shared by every page
+     of the site (and as "idx-theme", read where "site-theme" is not yet set) */
   var toggle = document.querySelector("[data-theme-toggle]");
   if (toggle) toggle.addEventListener("click", function () {
     var root = document.documentElement;
     var dark = root.dataset.theme ? root.dataset.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
-    try { localStorage.setItem("idx-theme", root.dataset.theme); } catch (err) { /* private mode */ }
+    try { localStorage.setItem("idx-theme", root.dataset.theme); localStorage.setItem("site-theme", root.dataset.theme); } catch (err) { /* private mode */ }
   });
 
   document.addEventListener("click", function (e) {
