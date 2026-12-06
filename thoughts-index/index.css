@@ -177,6 +177,13 @@ html:not(.js) .edition-ribbon { opacity: 1; }
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
 }
 .act-bm { border-color: var(--accent); gap: 0.8rem; }
+/* the game's Play button: the game's own icon, and a slow pulse to draw the eye (author's request, 6 December 2026); still under reduced motion */
+.act-game { border-color: var(--accent); animation: game-pulse 2.8s ease-in-out infinite; }
+.act-game > span { display: inline-flex; align-items: center; gap: 0.6rem; }
+.act-game img { width: 20px; height: 20px; image-rendering: pixelated; flex: none; }
+.act-game:hover, .act-game:focus-visible { animation: none; }
+@keyframes game-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 0%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .act-game { animation: none; } }
 .bm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media print {
