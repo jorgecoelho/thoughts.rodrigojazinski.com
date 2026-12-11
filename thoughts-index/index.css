@@ -40,15 +40,31 @@ button { font: inherit; color: inherit; }
 .mast-owner { grid-column: 1 / -1; margin: 0 0 clamp(2.5rem, 9vh, 6rem); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; }
 .mast-owner a { text-decoration: none; }
 .mast-owner a:hover { text-decoration: underline; }
-.mast-title {
-  grid-column: 1 / 8; margin: 0; align-self: end;
-  font: 700 clamp(4.2rem, 15vw, 13.5rem)/0.82 var(--grot); letter-spacing: -0.055em;
+/* the title and its pair: "Thoughts", and under it, flush with its right edge, "and Things" at 0.0686 of its size (a fifth, then 30% smaller three times: author, 8 December 2026; never under 11px, to stay legible on phones)
+   (things.html has "Things / and Thoughts" in the same proportions; author, 8 December 2026); it sits just under the
+   descenders, clear of the g */
+.mast-name {
+  grid-column: 1 / 8; align-self: end; justify-self: start; display: flex; flex-direction: column; align-items: flex-end;
+  font: 700 clamp(4.2rem, 15vw, 13.5rem)/0.82 var(--grot);
 }
+.mast-title { margin: 0 0 0.161em; padding-right: 0.03em; font: inherit; letter-spacing: -0.055em; }
+/* its baseline on the bottom of the title's g: the title's box ends 0.161em above that point (the g's descent, measured
+   in Helvetica Neue Bold), and the small line's baseline sits 0.875 of its own size below its top (line-height 1) */
+.mast-and { margin: -0.875em 0 0; font-size: max(0.0686em, 11px); line-height: 1; letter-spacing: -0.02em; color: var(--muted); }
+.mast-and a { color: var(--ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s; }
+.mast-and a:hover, .mast-and a:focus-visible { background-size: 100% 1px; }
+/* the second line in one grey (20% lighter than first set, then 20% lighter again), "and" and the link alike (author, 8 December 2026); in dark mode a grey light enough to
+   read on the near-black page */
+:root { --and: #8b8a87; --and-w: #aeadab; }   /* --and-w: the word "and" alone, 30% lighter (author, 8 December 2026) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --and: #b4b1ad; --and-w: #83827f; } }   /* in dark, "and" recedes 30% towards the page instead */
+:root[data-theme="dark"] { --and: #b4b1ad; --and-w: #83827f; }
+.mast-and { color: var(--and-w); }
+.mast-and a { color: var(--and); }
 .mast-intro { grid-column: 9 / -1; align-self: end; margin: 0; max-width: 34rem; font: 400 clamp(1rem, 0.9rem + 0.35vw, 1.2rem)/1.5 var(--serif); color: var(--ink-2); }
 .mast-count { grid-column: 1 / -1; margin: clamp(2rem, 5vw, 3.5rem) 0 0; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .mast-count span { color: var(--ink); font-weight: 700; }
 @media (max-width: 820px) {
-  .mast-title { grid-column: 1 / -1; }
+  .mast-name { grid-column: 1 / -1; }
   .mast-intro { grid-column: 1 / -1; margin-top: 1.5rem; }
 }
 
@@ -72,10 +88,10 @@ button { font: inherit; color: inherit; }
 .spine > span { position: relative; z-index: 1; }
 .spine-num { align-self: start; font: 700 clamp(1rem, 0.8rem + 0.8vw, 1.6rem)/1 var(--grot); color: var(--accent); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .spine-title {
-  font: 700 clamp(2.3rem, 1.2rem + 4.6vw, 6.8rem)/0.9 var(--grot); letter-spacing: -0.045em;
+  font: 700 clamp(1.86rem, 0.97rem + 3.73vw, 5.51rem)/0.9 var(--grot);   /* 81% of the first size: two 10% steps (author, 8 December 2026) */ letter-spacing: -0.045em;
   text-wrap: balance; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
-.spine-title-long { font-size: clamp(2rem, 1.1rem + 3.4vw, 5rem); line-height: 0.95; }
+.spine-title-long { font-size: clamp(1.62rem, 0.89rem + 2.75vw, 4.05rem); line-height: 0.95; }
 .spine:hover .spine-title { transform: translateX(0.35rem); }
 .spine-meta { display: grid; gap: 0.15rem; justify-self: end; text-align: right; font-size: 0.78rem; line-height: 1.35; color: var(--ink-2); }
 .spine-meta span:first-child { font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
@@ -123,6 +139,10 @@ html:not(.js) .spine-cue { display: none; }
 .act:hover { background: var(--ink); color: var(--bg); }
 .act-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-size: 0.95rem; padding: 0.95rem 0.9rem; }
 .act-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.act-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+.act-icon { justify-content: flex-start; gap: 0.55rem; padding: 0.55rem 0.7rem; }
+.act-icon img { width: 24px; height: 24px; flex: none; border-radius: 5px; }
+.act-icon span { line-height: 1.2; }
 .card-doi { margin: 1rem 0 0; font-size: 0.74rem; color: var(--muted); }
 .card-records { margin-top: 1.4rem; padding-top: 0.8rem; border-top: 1px solid var(--rule); font-size: 0.8rem; }
 .card-records-h { margin: 0 0 0.45rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -215,4 +235,4 @@ html:not(.js) .edition-ribbon { opacity: 1; }
 .card-name { font-style: normal; font-weight: 700; font-family: var(--grot); color: var(--ink); letter-spacing: -0.01em; }
 /* "title_one_line": the title keeps to one line, shrinking with its column when it must (container units) */
 .spine-title-one { container-type: inline-size; }
-.spine-title-one .st-in { display: block; white-space: nowrap; font-size: min(1em, calc(100cqi / 10.9)); }
+.spine-title-one .st-in { display: block; white-space: nowrap; font-size: min(1em, calc(100cqi / 13.46)); }

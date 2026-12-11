@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="The display cube">
+  <title>The display cube</title>
+  <g stroke="#1AA5BC" stroke-width="1.2" stroke-linejoin="round" fill="none">
+    <path d="M12 2.5 20 7v10l-8 4.5L4 17V7z"/>
+    <path d="M4 7l8 4.5L20 7M12 11.5v10"/>
+  </g>
+  <path d="M12 11.5 20 7v10l-8 4.5z" fill="#1AA5BC" fill-opacity=".28"/>
+  <path d="M12 2.5 20 7l-8 4.5L4 7z" fill="#F0A020" fill-opacity=".9"/>
+</svg>

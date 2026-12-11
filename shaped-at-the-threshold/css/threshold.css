@@ -713,10 +713,10 @@ mark.hl-pink { background: rgba(255, 95, 170, .28); }
 .hl-sw.hl-sm { width: 18px; height: 18px; }
 .hl-sw.hl-yellow { background: #f5cf2a; } .hl-sw.hl-green { background: #58c27b; } .hl-sw.hl-blue { background: #5a9cf0; } .hl-sw.hl-pink { background: #f075b2; }
 .hl-sw:hover, .hl-sw[aria-pressed="true"] { border-color: var(--ink, #1a1a1a); }
-.hl-copy, .hl-rm { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; }
-.hl-copy:hover, .hl-rm:hover { background: var(--rule, #e5e1d8); }
-.hl-copy svg { width: 15px; height: 15px; fill: currentColor; }
-.hl-copy.hl-done { background: #2e7d4f; color: #fff; }
+.hl-copy, .hl-link, .hl-rm { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; }
+.hl-copy:hover, .hl-link:hover, .hl-rm:hover { background: var(--rule, #e5e1d8); }
+.hl-copy svg, .hl-link svg { width: 15px; height: 15px; fill: currentColor; }
+.hl-copy.hl-done, .hl-link.hl-done { background: #2e7d4f; color: #fff; }
 .hl-rm { font-size: 18px; line-height: 1; color: var(--muted, #777); }
 .hl-tool { position: relative; }
 .hl-tool svg { width: 16px; height: 16px; fill: currentColor; }
@@ -733,6 +733,8 @@ mark.hl-pink { background: rgba(255, 95, 170, .28); }
 .hl-export { font-weight: 700 !important; }
 .hl-copyall.hl-done { background: #2e7d4f; color: #fff; }
 .hl-forget.hl-sure { border-color: #b3261e; color: #b3261e; }
+.hl-hint { margin: 3px 0 0; font-size: 12px; color: var(--muted, #777); }
 .hl-note { margin: 10px 0 0; font-size: 12px; color: var(--muted, #777); }
-@media (pointer: coarse) { .hl-sw { width: 34px; height: 34px; } .hl-sw.hl-sm { width: 28px; height: 28px; } .hl-copy, .hl-rm { width: 38px; height: 38px; } }
+@media (pointer: coarse) { .hl-sw { width: 34px; height: 34px; } .hl-sw.hl-sm { width: 28px; height: 28px; } .hl-copy, .hl-link, .hl-rm { width: 38px; height: 38px; } }
 @media print { .hl-ui, .hl-tool { display: none !important; } mark.hl { background: none; text-decoration: underline; } }
+/* ------------------------------------------------------------ end of the highlights block */

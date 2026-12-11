@@ -5,7 +5,7 @@
 <link rel="self" type="application/atom+xml" href="https://thoughts.rodrigojazinski.com/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://thoughts.rodrigojazinski.com/"/>
 <id>https://thoughts.rodrigojazinski.com/</id>
-<updated>2026-12-01T00:00:00Z</updated>
+<updated>2026-12-12T00:00:00Z</updated>
 <author><name>Rodrigo Jazinski</name><uri>https://www.rodrigojazinski.com</uri></author>
 <rights>Copyright © 2026 Rodrigo Jazinski. CC BY 4.0.</rights>
 <entry>
@@ -34,6 +34,15 @@
   <updated>2026-12-01T00:00:00Z</updated>
   <summary>A method for making epistemic architectures visible</summary>
   <category term="Working paper"/>
+</entry>
+<entry>
+  <title>Structure and Becoming</title>
+  <link rel="alternate" type="text/html" href="https://thoughts.rodrigojazinski.com/structure-and-becoming.html"/>
+  <id>https://thoughts.rodrigojazinski.com/structure-and-becoming.html</id>
+  <published>2026-12-12T00:00:00Z</published>
+  <updated>2026-12-12T00:00:00Z</updated>
+  <summary>Seeing and hearing the routes between two hexagrams</summary>
+  <category term="Design essay"/>
 </entry>
 <entry>
   <title>Composed, Not Observed</title>

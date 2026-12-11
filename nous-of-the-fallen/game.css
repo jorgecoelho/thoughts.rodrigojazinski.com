@@ -175,6 +175,8 @@ html[data-input="keys"] #wt-touch, html[data-input="pad"] #wt-touch { display: n
 .wt-help:hover { background: rgba(30, 42, 54, .85); }
 .wt-help:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wt-howto li { margin: .2em 0; }
+.wt-link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+.wt-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wt-controls th { text-align: left; white-space: nowrap; padding-right: 1em; }
 .wt-actions.wt-stack { flex-direction: column; align-items: stretch; }
 .wt-actions.wt-stack .wt-btn { text-align: left; }
@@ -188,6 +190,19 @@ html[data-input="keys"] #wt-touch, html[data-input="pad"] #wt-touch { display: n
 .wt-rec td.wt-rec-na { color: var(--muted); font-style: italic; }
 .wt-rec-gate { color: var(--muted); font-size: .85em; white-space: nowrap; }
 .wt-rec th { text-align: left; font-weight: 500; }
+.wt-rec-score { display: block; color: var(--ink-2); font-weight: 500; font-size: .9em; font-variant-numeric: tabular-nums; }
+.wt-rec-total { font: 600 14px/1.4 var(--sans); margin: -2px 0 8px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.wt-rec-total span { font-weight: 400; color: var(--muted); font-size: .9em; }
+
+/* a stage's score on its results screen */
+.wt-score { border: 1px solid var(--rule); border-left: 3px solid var(--accent); padding: 6px 10px; margin: 0 0 12px; background: var(--sheet-2); font: 400 13px/1.4 var(--sans); }
+.wt-score-head { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.wt-score-pts b { font-size: 1.5em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.wt-score-new { font: 600 11px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 3px 6px; color: var(--sheet); background: var(--accent); }
+.wt-score-best { color: var(--muted); font-variant-numeric: tabular-nums; }
+.wt-score-parts { list-style: none; margin: 0; padding: 0; columns: 2 170px; column-gap: 18px; color: var(--ink-2); }
+.wt-score-parts li { display: flex; justify-content: space-between; gap: 8px; break-inside: avoid; }
+.wt-score-parts b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .wt-cert-name { display: block; margin: .3em 0 .6em; font-size: .95em; }
 .wt-cert-name input { display: block; width: 100%; max-width: 26em; margin-top: .3em; padding: .4em .6em; font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--muted); border-radius: 2px; }
 .wt-cert-img { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 1px solid rgba(0,0,0,.2); margin: .2em 0 .4em; }
@@ -286,3 +301,73 @@ html[data-input="keys"] #wt-touch, html[data-input="pad"] #wt-touch { display: n
 .wt-dial-c .wt-btn { min-width: 2.6em; }
 .wt-board { display: block; width: 100%; max-width: 520px; height: auto; margin: 6px auto 8px; border: 4px solid #5a3a20; }
 
+/* A controller in a box (8 December 2026): the focus always shows, as a thick ring, while a controller is in use. */
+html[data-input="pad"] .wt-modal :focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+html[data-input="pad"] .wt-modal .wt-toggle:focus-within, html[data-input="pad"] .wt-modal .wt-range:focus-within, html[data-input="pad"] .wt-modal .wt-cert-name:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+html[data-input="pad"] .wt-modal .wt-ab-pane:focus { outline: none; }
+.wt-pad-only { display: none; }
+html[data-input="pad"] .wt-pad-only { display: block; }
+.wt-pad-test { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; padding: 0; list-style: none; }
+.wt-pad-test li { font: 600 11.5px/1 var(--sans); padding: 5px 7px; color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--rule); }
+.wt-pad-test li.on { color: var(--btn-fg); background: var(--btn-bg); box-shadow: none; }
+.wt-pad-acts { margin-bottom: 12px; }
+
+/* How to play in two parts (howto.js): one column, the buttons last, except on a phone held sideways (below) */
+.wt-ht { display: flex; flex-direction: column; }
+.wt-ht-side, .wt-ht-main { display: contents; }
+.wt-ht .wt-actions { order: 9; }
+
+/* ---- a phone held sideways (8 December 2026): About and How to play take the whole screen, in a layout of their own.
+   A side column holds the name (or the phase and its goal), the tabs and the buttons; the text scrolls in a pane beside
+   it, so the short screen goes to reading. ui.js adds .wt-phone (WT.phoneBox: a window under 500 px tall, wider than tall). */
+.wt-modal.wt-phone { inset: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); width: auto; max-height: none; }
+.wt-modal.wt-phone::before { content: ""; position: fixed; inset: 0; z-index: -1; background: rgba(8, 10, 12, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: wt-dim 220ms ease both; }
+@keyframes wt-dim { from { opacity: 0; } }
+.wt-modal.wt-phone > .wt-sheet { height: 100%; max-height: none; overflow: hidden; padding: 12px 14px; --c: 7px; }
+.wt-phone .wt-ab, .wt-phone .wt-ht { display: grid; height: 100%; min-height: 0; grid-template-columns: minmax(170px, 31%) minmax(0, 1fr); column-gap: 16px; }
+/* the side column */
+.wt-phone .wt-ab { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "head pane" "foot pane"; }
+.wt-phone .wt-ab-head { grid-area: head; margin: 0 0 10px; padding: 0 0 8px; }
+.wt-phone .wt-ab-head .wt-name { font-size: 17px; line-height: 1.15; }
+.wt-phone .wt-ab-head .wt-motto { font-size: 11.5px; letter-spacing: .08em; }
+.wt-phone .wt-ab-foot { grid-area: foot; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 8px; min-height: 0; margin: 0; padding: 0; border: 0; overflow-y: auto; }
+.wt-phone .wt-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.wt-phone .wt-tab { min-height: 30px; padding: 6px 8px; font-size: 12.5px; text-align: center; }
+.wt-phone .wt-tab.wt-danger { grid-column: 1 / -1; }
+.wt-phone .wt-ab-foot > .wt-btn.primary, .wt-phone .wt-ht-side .wt-actions .wt-btn { width: 100%; min-height: 34px; justify-content: center; text-align: center; }
+.wt-phone .wt-ht-side { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+.wt-phone .wt-ht-side .wt-title { font-size: 18px; margin: 0 0 6px; }
+.wt-phone .wt-ht-side .wt-body { font-size: 13px; line-height: 1.45; }
+.wt-phone .wt-ht-side .wt-actions { order: 0; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 8px; }
+.wt-phone .wt-ht-side .wt-btn { padding: 7px 10px; }
+/* the pane: the text, scrolling smoothly inside it, faded at its edges */
+.wt-phone .wt-ab-pane, .wt-phone .wt-ht-main {
+  display: block; grid-area: auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  padding: 2px 6px 14px 16px; border-left: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  -webkit-mask-image: linear-gradient(#000 0, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(#000 0, #000 calc(100% - 18px), transparent 100%);
+}
+.wt-phone .wt-ab-pane { grid-area: pane; }
+.wt-phone .wt-ab-pane.wt-scrolls { padding-right: 6px; }
+.wt-phone .wt-ab-pane .wt-body, .wt-phone .wt-ab-pane .wt-body li, .wt-phone .wt-ht-main .wt-body, .wt-phone .wt-ht-main li { font-size: 13px; line-height: 1.5; margin-top: 0; }
+.wt-phone .wt-ht-main .wt-howto { margin: 0 0 12px; padding-left: 18px; }
+.wt-phone .wt-ht-main .wt-howto li { margin: 0 0 .45em; }
+.wt-phone .wt-ht-main .wt-controls { font-size: 12.5px; }
+.wt-phone .wt-ab-pane .wt-kicker:first-child { margin-top: 0; }
+/* the "?" stays out of the way while the box fills the screen (the box has its own Play button) */
+html.wt-phone-modal .wt-help { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .wt-modal.wt-phone::before { animation: none; } .wt-phone .wt-ab-pane, .wt-phone .wt-ht-main { scroll-behavior: auto; } }
+
+/* ---- a phone held upright: the game asks to be turned sideways (as Structure and Becoming's set asks to be held upright).
+   A page cannot lock the orientation in Safari, so this is the nearest to it. Phones only: a coarse pointer on a screen
+   under 500 px wide; a tablet held upright is far wider and plays as it is. main.js pauses a phase while it shows. */
+.wt-turn { display: none; }
+@media (orientation: portrait) and (max-width: 500px) and (pointer: coarse) {
+  .wt-turn { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: #0c0e0e; color: #e6e3d9; text-align: center; font-family: var(--sans); }
+  .wt-turn svg { display: block; width: 64px; height: 64px; margin: 0 auto 14px; fill: none; stroke: #d6b25e; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .wt-turn .wt-turn-phone { transform-origin: 32px 32px; animation: wt-turn 2.6s cubic-bezier(.6, 0, .2, 1) infinite; }
+  .wt-turn h2 { margin: 0 0 6px; font: 650 18px/1.3 var(--sans); }
+  .wt-turn p { margin: 0 auto; max-width: 18rem; color: #b8b2a2; font: 400 14px/1.5 var(--sans); }
+  .wt-turn .wt-turn-motto { margin: 22px 0 0; color: #7d7a70; font: italic 400 12px/1.3 Georgia, "Times New Roman", serif; letter-spacing: .12em; }
+}
+@keyframes wt-turn { 0%, 20% { transform: rotate(0deg); } 50%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0deg); } }
+@media (prefers-reduced-motion: reduce) { .wt-turn .wt-turn-phone { animation: none; transform: rotate(-90deg); } }

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Things made from the thoughts: games built from the papers' own data, interactions that run a paper's rules in the browser, and more to come.">
+<link rel="canonical" href="https://thoughts.rodrigojazinski.com/things.html">
+<title>Things — Rodrigo Jazinski</title>
+<script>try{var t=localStorage.getItem("site-theme")||localStorage.getItem("idx-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+addEventListener("pageshow",function(e){if(e.persisted)try{var t=localStorage.getItem("site-theme");if(t)document.documentElement.dataset.theme=t}catch(x){}});</script>
+<style>:root { --bg: #f3f1ec; --paper: #faf9f6; --ink: #141414; --ink-2: #3d3b37; --muted: #8a867d; --rule: #d9d5cb; --accent: #1f6f6b;
+  --grot: "Helvetica Neue", Helvetica, "Inter", "Arial Nova", Arial, system-ui, sans-serif; --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --gutter: clamp(1.1rem, 4vw, 3.5rem); color-scheme: light; }
+/* dark follows the reader's system unless they choose with the toggle; the choice is the site's own ("site-theme"), shared with the index and the guided editions */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #121314; --paper: #18191b; --ink: #ecebe6; --ink-2: #c9c6be; --muted: #8f8b82; --rule: #2c2d30; --accent: #6fbfb6; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #121314; --paper: #18191b; --ink: #ecebe6; --ink-2: #c9c6be; --muted: #8f8b82; --rule: #2c2d30; --accent: #6fbfb6; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--grot); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* the index's masthead: the same grid, spacing and parts (name, title, intro beside it, count), so the rule under it sits where the index's does at every width (author, 8 December 2026) */
+.mast { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(2rem, 5vw, 4rem); border-bottom: 2px solid var(--ink); }
+.mast-intro { grid-column: 9 / -1; align-self: end; display: grid; margin: 0; max-width: 34rem; font: 400 clamp(1rem, .9rem + .35vw, 1.2rem)/1.5 var(--serif); color: var(--ink-2); }
+/* no intro on Things (author, 8 December 2026), but its cell keeps the room of the index's intro (an invisible copy, hidden from
+   screen readers), so the rule under the masthead lines up with the index's at every width */
+.mast-intro > span { grid-area: 1 / 1; }
+.mast-intro-size { visibility: hidden; }
+/* where the index's intro moves under its title (820px and below), Things keeps no room for it: no empty gap on phones and narrow
+   tablets, so there its rule sits higher than the index's (author, 8 December 2026) */
+@media (max-width: 820px) { .mast .mast-name { grid-column: 1 / -1; } .mast-intro { display: none; } }
+/* the author's name at the top, as on the index (author, 8 December 2026); the way back to the index is "and Thoughts" and the footer */
+.mast-owner { grid-column: 1 / -1; margin: 0 0 clamp(2.5rem, 9vh, 6rem); font-size: .82rem; font-weight: 500; letter-spacing: .04em; }
+.mast-owner a { text-decoration: none; }
+.mast-owner a:hover { text-decoration: underline; }
+.theme-toggle { position: absolute; top: clamp(1.1rem, 3.4vw, 2.6rem); right: var(--gutter); width: 2.4rem; height: 2.4rem; display: grid; place-items: center;
+  padding: 0; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
+.theme-toggle:hover { border-color: var(--rule); background: var(--paper); }
+.theme-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+@media print { .theme-toggle { display: none; } }
+/* the title and its pair: "Things", the size of the index's "Thoughts", and under it, flush with its right edge, "and Thoughts" at 0.0686 of its size (never under 11px) (as the index has "Thoughts / and Things"; author, 8 December 2026) */
+.mast-name { grid-column: 1 / 8; align-self: end; justify-self: start; display: flex; width: fit-content; flex-direction: column; align-items: flex-end; margin: 0; font: 700 clamp(4.2rem, 15vw, 13.5rem)/.82 var(--grot); }
+h1 { margin: 0 0 .161em; padding-right: .03em; font: inherit; letter-spacing: -.055em; overflow-wrap: anywhere; }
+/* its baseline on the bottom of the title's g: the title's box ends 0.161em above that point (the g's descent, measured
+   in Helvetica Neue Bold), and the small line's baseline sits 0.875 of its own size below its top (line-height 1) */
+.mast-and { margin: -0.875em 0 0; font-size: max(0.0686em, 11px); line-height: 1; letter-spacing: -.02em; color: var(--muted); }
+.mast-and a { color: var(--ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s; }
+.mast-and a:hover, .mast-and a:focus-visible { background-size: 100% 1px; }
+/* the second line in one grey (20% lighter than first set, then 20% lighter again), "and" and the link alike (author, 8 December 2026); in dark mode a grey light enough to
+   read on the near-black page */
+:root { --and: #8b8a87; --and-w: #aeadab; }   /* --and-w: the word "and" alone, 30% lighter (author, 8 December 2026) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --and: #b4b1ad; --and-w: #83827f; } }   /* in dark, "and" recedes 30% towards the page instead */
+:root[data-theme="dark"] { --and: #b4b1ad; --and-w: #83827f; }
+.mast-and { color: var(--and-w); }
+.mast-and a { color: var(--and); }
+.mast-count { grid-column: 1 / -1; margin: clamp(2rem, 5vw, 3.5rem) 0 0; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.mast-count span { color: var(--ink); font-weight: 700; }
+.intro { max-width: 38rem; margin: 1.5rem 0 0; font: 400 clamp(1rem, .9rem + .35vw, 1.2rem)/1.5 var(--serif); color: var(--ink-2); }
+.game, .sim { display: grid; grid-template-columns: minmax(0, 7fr) minmax(14rem, 3fr); gap: 1.5rem 3rem; padding: clamp(1.5rem, 4vw, 3rem) var(--gutter); border-bottom: 1px solid var(--rule); }
+.card-title { margin: 0 0 .6rem; font: 700 clamp(1.8rem, 4vw, 3rem)/1 var(--grot); letter-spacing: -.03em; }
+.card-head { display: flex; align-items: flex-end; justify-content: space-between; gap: .4rem 1.5rem; flex-wrap: wrap; }
+.card-head > div { min-width: 0; }
+.cat { flex: none; margin: 0 0 1rem auto; padding: .3rem .65rem .28rem; border: 1px solid var(--ink); font: 600 .72rem/1 var(--grot); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.game .tag { display: inline-block; margin: 0 0 .8rem; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.game p, .sim p { margin: 0 0 .9rem; max-width: 40rem; font: 400 1.05rem/1.55 var(--serif); color: var(--ink-2); }
+.play { display: inline-block; margin: .4rem 0 0; padding: .8rem 1.4rem; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 700; letter-spacing: .02em; }
+.play:hover { background: var(--accent); }
+.side { font-size: .9rem; }
+.side h3 { margin: 0 0 .4rem; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.side ul { list-style: none; margin: 0 0 1.2rem; padding: 0; }
+.side li { margin: 0 0 .3rem; }
+.small { font-size: .82rem; color: var(--muted); }
+.motto .sep { display: inline-block; font-size: .55em; vertical-align: .18em; margin: 0 .15em; font-style: normal; }
+.motto { margin: -.2rem 0 1rem; font: italic 400 1rem/1.3 Georgia, "Times New Roman", serif; letter-spacing: .12em; color: var(--muted); }
+footer { padding: 2rem var(--gutter) 3rem; font-size: .8rem; color: var(--muted); }
+footer a { color: inherit; text-decoration: none; }
+footer a:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 760px) { .game, .sim { grid-template-columns: 1fr; } }
+.side ul.notes { list-style: disc; margin: .2rem 0 .6rem; padding-left: 1.1rem; font-size: .85rem; color: var(--ink-2); }
+.side ul.notes li { margin: .15rem 0; }
+.game .side p.small, .sim .side p.small { margin: 0 0 .9rem; font: 400 .82rem/1.5 var(--grot); color: var(--muted); }   /* the side column's notes stay small (the card's paragraph style had overridden them) */
+.side details.ver { margin: 0 0 .5rem; }   /* each version's notes, folded until opened */
+.side details.ver summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: .45rem; margin: 0; color: var(--ink-2); }
+.side details.ver summary::-webkit-details-marker { display: none; }
+.side details.ver summary::before { content: "›"; display: inline-block; width: .7em; color: var(--muted); transition: transform .15s; }
+.side details.ver[open] summary::before { transform: rotate(90deg); }
+.side details.ver summary:hover { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .side details.ver summary::before { transition: none; } }
+.shots { margin: 2rem 0 0; }   /* in the left column, under the Play button (author, 6 December 2026) */
+.lead { margin: .2rem 0 1.2rem; }
+.game > div:first-child p, .sim > div:first-child p { max-width: none; }   /* the text spans the column, as wide as the screenshot above it */
+.lead img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; image-rendering: pixelated; background: #000; border: 1px solid var(--rule); }
+.shots h3 { margin: 0 0 .7rem; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.shots ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.shots figure { margin: 0; }
+.lead a, .shots a { display: block; }
+.shots a { cursor: zoom-in; }
+dialog.lightbox { padding: 0; border: 0; background: transparent; max-width: min(96vw, 1400px); width: 100%; }
+dialog.lightbox::backdrop { background: rgba(0, 0, 0, .82); }
+dialog.lightbox figure { margin: 0; position: relative; }
+dialog.lightbox img { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 1px solid #444; background: #000; }
+dialog.lightbox figcaption { margin: .5rem 0 0; color: #ddd; font-size: .9rem; text-align: center; }
+dialog.lightbox .close { position: absolute; top: .4rem; right: .4rem; width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .65); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+dialog.lightbox .close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.lead a:hover img, .shots a:hover img, .lead a:focus-visible img, .shots a:focus-visible img { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; image-rendering: pixelated; background: #000; border: 1px solid var(--rule); }
+.shots figcaption { margin: .35rem 0 0; font-size: .8rem; color: var(--muted); }
+/* the simulacra's screenshots are smooth renders, not pixel art */
+.sim .lead img, .sim .shots img, dialog.lightbox.smooth img { image-rendering: auto; aspect-ratio: auto; background: #07080A; }
+.sim .lead a { cursor: pointer; }
+/* the simulacra's pictures follow the reader's theme: the light set unless the page is dark (system or toggle) */
+/* (specific enough to beat ".lead img" and ".shots img", which set display: block; 8 December 2026 fix: with the toggle on dark both showed) */
+:root .sim img.th-l { display: none; }
+:root:not([data-theme="dark"]) .sim img.th-l { display: block; }
+:root:not([data-theme="dark"]) .sim img.th-d { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sim img.th-l { display: none; } :root:not([data-theme="light"]) .sim img.th-d { display: block; } }
+/* The site's licence in a box over the page (the footer's "Licence"; thoughts_prototype/licence.py). The page behind is
+   blurred and dimmed; the box rises in, and its text scrolls inside it, never the page. Uses the page's own colours. */
+html.lic-open { overflow: hidden; }
+dialog.lic {
+  width: min(40rem, calc(100vw - 2rem)); max-width: none; max-height: min(44rem, calc(100dvh - 2rem)); padding: 0; margin: auto;
+  border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); color: var(--ink); overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 30px 80px -20px rgba(0, 0, 0, .45), 0 10px 24px -12px rgba(0, 0, 0, .3);
+}
+dialog.lic[open] { display: flex; animation: lic-in .42s cubic-bezier(.2, .8, .2, 1) both; }
+dialog.lic::backdrop { background: rgba(18, 19, 20, .28); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); animation: lic-fade .42s ease both; }
+dialog.lic.closing { animation: lic-out .22s ease-in both; }
+dialog.lic.closing::backdrop { animation: lic-fade .22s ease-in reverse both; }
+@keyframes lic-in { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+@keyframes lic-out { to { opacity: 0; transform: translateY(8px) scale(.99); } }
+@keyframes lic-fade { from { opacity: 0; } }
+.lic-box { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.lic-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.1rem .9rem 1.6rem; border-bottom: 1px solid var(--rule); }
+.lic-head h2 { margin: 0; font: 700 1.45rem/1 var(--grot); letter-spacing: -.03em; }
+.lic-x { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0; border: 1px solid transparent; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s; }
+.lic-x:hover { border-color: var(--rule); background: var(--bg); }
+.lic-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.lic-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  padding: 1.3rem 1.6rem 1.5rem; scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 1.1rem, #000 calc(100% - 1.4rem), transparent 100%);
+  mask-image: linear-gradient(transparent 0, #000 1.1rem, #000 calc(100% - 1.4rem), transparent 100%);
+}
+.lic-body p { margin: 0 0 1em; max-width: none; font: 400 1rem/1.6 var(--serif); color: var(--ink-2); overflow-wrap: anywhere; }
+.lic-body p:first-child { font: 600 .82rem/1.4 var(--grot); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lic-body p:last-child { margin-bottom: 0; }
+.lic-body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
+.lic-body a:hover { text-decoration-color: currentColor; }
+.lic-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1.6rem calc(.9rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--rule); font: 400 .78rem/1.4 var(--grot); color: var(--muted); }
+.lic-foot a { color: inherit; }
+.lic-foot a:hover { color: var(--ink); }
+@media (max-width: 560px) {
+  dialog.lic { width: 100vw; max-height: 88dvh; margin: auto 0 0; border-radius: 16px 16px 0 0; border-width: 1px 0 0; }
+  @keyframes lic-in { from { transform: translateY(100%); } }
+  @keyframes lic-out { to { transform: translateY(100%); } }
+  .lic-head { padding-left: 1.2rem; }
+  .lic-body { padding: 1.1rem 1.2rem 1.3rem; }
+  .lic-body p { font-size: .96rem; }
+  .lic-foot { padding-left: 1.2rem; padding-right: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { dialog.lic[open], dialog.lic::backdrop, dialog.lic.closing, dialog.lic.closing::backdrop { animation: none; } .lic-body { scroll-behavior: auto; } }
+@media print { dialog.lic { display: none; } }</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "60e85ec2844e451cbc4b76624190bbad"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<header class="mast">
+  <p class="mast-owner"><a href="https://www.rodrigojazinski.com" rel="me">Rodrigo Jazinski</a></p>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Light or dark" title="Light or dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 1.6a6.6 6.6 0 1 0 3.8 10.6A5.4 5.4 0 0 1 10.6 1.6z"/></svg></button>
+  <div class="mast-name"><h1>Things</h1><p class="mast-and">and <a href="index.html">Thoughts</a></p></div>
+  <div class="mast-intro" aria-hidden="true"><span class="mast-intro-size">Guided readings of independent research. Each thought is a working paper presented here as a navigable edition: every citation links to its source, technical terms are explained, and the paper&#x27;s tables become figures you can explore.</span></div>
+  <p class="mast-count"><span>02</span> things</p>
+</header>
+<main>
+<article class="sim" id="structure-and-becoming">
+  <div>
+    <div class="card-head"><div><h3 class="card-title">Routes between two hexagrams</h3>
+    <p class="motto">Structure and Becoming</p></div><span class="cat">Interaction</span></div>
+    <figure class="lead"><a class="lead-link" href="structure-and-becoming-interact.html" title="Interact"><img class="th-d" src="simulacra-screens/structure-and-becoming-00-casting.webp" width="1440" height="900" alt="Interact: Casting: a cast from hexagram 13 played as light, with the message log"><img class="th-l" src="simulacra-screens/structure-and-becoming-00-casting-light.webp" width="1440" height="900" alt="Interact: Casting: a cast from hexagram 13 played as light, with the message log"></a></figure>
+    <p>The display cube is a silent 4×4×4 lattice of lights in which each hexagram has one cell; given two hexagrams, it lights at once every hexagram on a shortest route between them, the pair&#x27;s transition cloud. The handheld cube is an instrument with a 6×6 touch face laid out like a guitar neck in all-fourths tuning. A press sets a hexagram, tilt selects a musical mode, and a cast with the traditional yarrow-stalk odds chooses which lines change; the cube then plays the change one line at a time, as notes and light.</p>
+    <p class="small">Both cubes of the essay as one set, in its four programmes (Casting, Exploring, Playing and Teaching), run by the essay&#x27;s own rules (Appendix C): the handheld cube holds the state and the display cube is driven only by the messages it receives, which are logged. A cast can be copied as a link and replayed exactly, and every variant of Appendix F that is a behaviour of the set can be switched on and played. Laid out as a workstation, it records takes that play back exactly and can be downloaded as sound (WAV), MIDI or data (CSV, JSON).</p>
+    <a class="play" href="structure-and-becoming-interact.html">Interact</a>
+    <section class="shots" aria-label="Screenshots"><h3>Screenshots</h3><ul><li><figure><a class="zoom" href="simulacra-screens/structure-and-becoming-01-exploring.webp" data-light="simulacra-screens/structure-and-becoming-01-exploring-light.webp" data-cap="Exploring: the neighbours of hexagram 2, across the faces of the lattice"><img class="th-d" src="simulacra-screens/structure-and-becoming-01-exploring.webp" loading="lazy" width="1440" height="900" alt="Exploring: the neighbours of hexagram 2, across the faces of the lattice"><img class="th-l" src="simulacra-screens/structure-and-becoming-01-exploring-light.webp" loading="lazy" width="1440" height="900" alt="Exploring: the neighbours of hexagram 2, across the faces of the lattice"></a><figcaption>Exploring: the neighbours of hexagram 2, across the faces of the lattice</figcaption></figure></li><li><figure><a class="zoom" href="simulacra-screens/structure-and-becoming-02-teaching.webp" data-light="simulacra-screens/structure-and-becoming-02-teaching-light.webp" data-cap="Teaching: every route of the cloud in turn, the routes played staying lit"><img class="th-d" src="simulacra-screens/structure-and-becoming-02-teaching.webp" loading="lazy" width="1440" height="900" alt="Teaching: every route of the cloud in turn, the routes played staying lit"><img class="th-l" src="simulacra-screens/structure-and-becoming-02-teaching-light.webp" loading="lazy" width="1440" height="900" alt="Teaching: every route of the cloud in turn, the routes played staying lit"></a><figcaption>Teaching: every route of the cloud in turn, the routes played staying lit</figcaption></figure></li><li><figure><a class="zoom" href="simulacra-screens/structure-and-becoming-03-playing.webp" data-light="simulacra-screens/structure-and-becoming-03-playing-light.webp" data-cap="Playing: the pressure engine, touch order, the columns read as frets"><img class="th-d" src="simulacra-screens/structure-and-becoming-03-playing.webp" loading="lazy" width="1440" height="900" alt="Playing: the pressure engine, touch order, the columns read as frets"><img class="th-l" src="simulacra-screens/structure-and-becoming-03-playing-light.webp" loading="lazy" width="1440" height="900" alt="Playing: the pressure engine, touch order, the columns read as frets"></a><figcaption>Playing: the pressure engine, touch order, the columns read as frets</figcaption></figure></li><li><figure><a class="zoom" href="simulacra-screens/structure-and-becoming-04-variants.webp" data-light="simulacra-screens/structure-and-becoming-04-variants-light.webp" data-cap="The variants of Appendix F, in a tab of their own, each labelled"><img class="th-d" src="simulacra-screens/structure-and-becoming-04-variants.webp" loading="lazy" width="1440" height="900" alt="The variants of Appendix F, in a tab of their own, each labelled"><img class="th-l" src="simulacra-screens/structure-and-becoming-04-variants-light.webp" loading="lazy" width="1440" height="900" alt="The variants of Appendix F, in a tab of their own, each labelled"></a><figcaption>The variants of Appendix F, in a tab of their own, each labelled</figcaption></figure></li></ul></section>
+  </div>
+  <div class="side">
+    <h3>Made from</h3><ul><li><a href="structure-and-becoming.html">Structure and Becoming, the guided edition</a></li><li><a href="structure-and-becoming-interact.html">The set, to play</a></li></ul>
+    <h3>The deposit</h3><ul><li><a href="https://zenodo.org/records/24704833">Structure and Becoming, version 1.0.0, on Zenodo</a></li></ul>
+    <h3>Versions</h3><p class="small">The simulation is part of the guided edition, version 1.0.0; the essay it runs, the deposit, is version 1.0.0 too. They are numbered separately: a new version of the simulation does not change the deposit.</p><details class="ver"><summary class="small"><b>1.0.0</b> · 12 December 2026</summary><ul class="notes"><li>The first version: both cubes, four programmes, the message log, replay links, and the variants of Appendix F, laid out as a workstation with takes (recorded, played back exactly, downloaded as WAV, MIDI, CSV or JSON), an inspector, an oscilloscope and spectrum, saved set-ups and keyboard shortcuts, with the guided edition of the essay.</li></ul></details>
+    <h3>Play on</h3><p class="small">Phone, tablet or computer. Mouse, touch or keyboard; device tilt where the browser allows it (not when the page is opened from a file). Sound and vibration are off until switched on.</p>
+    <h3>Credits</h3><p class="small">No external images, fonts, scripts or sound files. The lattice is drawn by the page itself (WebGL2, or Canvas 2D where that is not available) and the sound is synthesised in the browser; timbre, room and vibration are an illustration, and the essay&#x27;s own values (pitch, timing, filter) are exact. The screenshots are of the simulation.</p>
+  </div>
+</article>
+<article class="game" id="register-game">
+  <div>
+    
+    <div class="card-head"><div><h3 class="card-title">Nous of the Fallen</h3>
+    <p class="motto">scientia <span class="sep" aria-hidden="true">◆</span> ars <span class="sep" aria-hidden="true">◆</span> intellectus</p></div><span class="cat">Game</span></div>
+    <figure class="lead"><a href="nous-of-the-fallen.html" title="Play"><img src="screens/nous-of-the-fallen/00-title.png" width="1920" height="1080" alt="Play Nous of the Fallen (title screen)"></a></figure>
+    <p>An arcade game in twelve phases, each borrowing a familiar genre: a platformer, a maze chase, a first-person maze, a vertical shooter and more. Each phase enacts one thing the catalogues do with their works: putting them in order, coding them, combining codes into families and modes, holding tensions, following links. Play the methods route and the epistemology route to meet all 252 works of the register.</p>
+    <p class="small">The Register and all twelve phases, on both routes (phase 9, Concordance, is on the methods route only, as the epistemology catalogue has no concordance table).</p>
+    <a class="play" href="nous-of-the-fallen.html">Play</a>
+    <section class="shots" aria-label="Screenshots"><h3>Screenshots</h3><ul><li><figure><a class="zoom" href="screens/nous-of-the-fallen/01-sections.png" data-cap="Phase 1 · Sections"><img src="screens/nous-of-the-fallen/01-sections.png" width="960" height="540" loading="lazy" alt="Nous of the Fallen: Phase 1 · Sections"></a><figcaption>Phase 1 · Sections</figcaption></figure></li><li><figure><a class="zoom" href="screens/nous-of-the-fallen/02-rules-of-coding.png" data-cap="Phase 2 · Rules of coding"><img src="screens/nous-of-the-fallen/02-rules-of-coding.png" width="960" height="540" loading="lazy" alt="Nous of the Fallen: Phase 2 · Rules of coding"></a><figcaption>Phase 2 · Rules of coding</figcaption></figure></li><li><figure><a class="zoom" href="screens/nous-of-the-fallen/03-families-and-modes.png" data-cap="Phase 3 · Families and modes"><img src="screens/nous-of-the-fallen/03-families-and-modes.png" width="960" height="540" loading="lazy" alt="Nous of the Fallen: Phase 3 · Families and modes"></a><figcaption>Phase 3 · Families and modes</figcaption></figure></li><li><figure><a class="zoom" href="screens/nous-of-the-fallen/04-coding.png" data-cap="Phase 4 · Coding"><img src="screens/nous-of-the-fallen/04-coding.png" width="960" height="540" loading="lazy" alt="Nous of the Fallen: Phase 4 · Coding"></a><figcaption>Phase 4 · Coding</figcaption></figure></li><li><figure><a class="zoom" href="screens/nous-of-the-fallen/05-tensions.png" data-cap="Phase 5 · Tensions"><img src="screens/nous-of-the-fallen/05-tensions.png" width="960" height="540" loading="lazy" alt="Nous of the Fallen: Phase 5 · Tensions"></a><figcaption>Phase 5 · Tensions</figcaption></figure></li><li><figure><a class="zoom" href="screens/nous-of-the-fallen/06-links.png" data-cap="Phase 6 · Links"><img src="screens/nous-of-the-fallen/06-links.png" width="800" height="450" loading="lazy" alt="Nous of the Fallen: Phase 6 · Links"></a><figcaption>Phase 6 · Links</figcaption></figure></li><li><figure><a class="zoom" href="screens/nous-of-the-fallen/07-routes-to-a-question.png" data-cap="Phase 7 · Routes to a question"><img src="screens/nous-of-the-fallen/07-routes-to-a-question.png" width="960" height="540" loading="lazy" alt="Nous of the Fallen: Phase 7 · Routes to a question"></a><figcaption>Phase 7 · Routes to a question</figcaption></figure></li><li><figure><a class="zoom" href="screens/nous-of-the-fallen/08-reading-a-disagreement.png" data-cap="Phase 8 · Reading a disagreement"><img src="screens/nous-of-the-fallen/08-reading-a-disagreement.png" width="960" height="540" loading="lazy" alt="Nous of the Fallen: Phase 8 · Reading a disagreement"></a><figcaption>Phase 8 · Reading a disagreement</figcaption></figure></li><li><figure><a class="zoom" href="screens/nous-of-the-fallen/09-concordance.png" data-cap="Phase 9 · Concordance"><img src="screens/nous-of-the-fallen/09-concordance.png" width="960" height="540" loading="lazy" alt="Nous of the Fallen: Phase 9 · Concordance"></a><figcaption>Phase 9 · Concordance</figcaption></figure></li><li><figure><a class="zoom" href="screens/nous-of-the-fallen/10-statuses.png" data-cap="Phase 10 · Statuses"><img src="screens/nous-of-the-fallen/10-statuses.png" width="800" height="450" loading="lazy" alt="Nous of the Fallen: Phase 10 · Statuses"></a><figcaption>Phase 10 · Statuses</figcaption></figure></li><li><figure><a class="zoom" href="screens/nous-of-the-fallen/11-bridges.png" data-cap="Phase 11 · Bridges"><img src="screens/nous-of-the-fallen/11-bridges.png" width="960" height="540" loading="lazy" alt="Nous of the Fallen: Phase 11 · Bridges"></a><figcaption>Phase 11 · Bridges</figcaption></figure></li><li><figure><a class="zoom" href="screens/nous-of-the-fallen/12-constraints.png" data-cap="Phase 12 · Constraints"><img src="screens/nous-of-the-fallen/12-constraints.png" width="800" height="450" loading="lazy" alt="Nous of the Fallen: Phase 12 · Constraints"></a><figcaption>Phase 12 · Constraints</figcaption></figure></li></ul></section>
+  </div>
+  <div class="side">
+    <h3>Made from</h3><ul><li><a href="catalogue-of-scientific-methods.html">Catalogue of Scientific Methods</a></li><li><a href="catalogue-of-epistemological-science.html">Catalogue of Epistemological Science</a></li><li><a href="register-of-works.html">Register of Works</a></li></ul>
+    <h3>The deposit</h3><ul><li><a href="https://doi.org/10.5281/zenodo.24319301">Register of Works, version 0.0.8, on Zenodo</a></li></ul>
+    <h3>Versions</h3><p class="small">The game is version 0.0.3; the deposit it is played from is version 0.0.8. They are numbered separately: the game’s number counts its own releases, and a new version of the game does not change the deposit.</p><details class="ver"><summary class="small"><b>0.0.3</b> · 12 December 2026</summary><ul class="notes"><li>Phase 3: reading a floor’s last entry no longer ends it; a way out opens off the hall, with a switch inside, and a new Bag shows everything gathered on the floor.</li><li>Phase 4: fewer words over the field: struck works show a small mark, and the work in your sights is named only in the strip.</li><li>Phase 6: every clue can now be read with Space (the count could stop at 5 of 6); the hours always add up; once you catch up, a magic door takes you back to the office.</li><li>Phase 7: the top bars no longer hide the top road; Q-B is a new part of town at evening (a river and bridges, a park, one-way streets) with ringing phone boxes, urgent letters and a traffic warden, and neither section opens with “nobody in”.</li><li>Phase 8: each encounter ends at a door at the far end, after the last room’s things, and has its own place, rooms and puzzles: trading, crates, timed doors, rising haze and belts.</li><li>Phase 12: walking away from us, the main character no longer flashes his face on the back of his head.</li><li>Every gate quiz (and the Register’s quiz) now ends on a summary, with the score, each question marked and a button back.</li><li>Scores: every stage now ends with a score in points from that phase’s own measures, with your best kept; the record adds them up per phase and in all, and the certificate carries the total. A low score never stops a clear, and Assist costs no points.</li><li>Controllers: every box and menu now works with a controller alone, A no longer acts twice (phase 8 can jump), cheap USB pads are read too, and Settings has a controller test.</li><li>Phones: held sideways, About and How to play now open as screens of their own, with the text scrolling beside the tabs and buttons; held upright, the game asks to be turned sideways (a tablet plays either way).</li></ul></details><details class="ver"><summary class="small"><b>0.0.2</b> · 6 December 2026</summary><ul class="notes"><li>About has a new Versions tab: the game’s number and the deposit’s, told apart.</li><li>Phase maps: no more lines cut short.</li><li>Phase 6 rebuilt: rooms by period, a time office with an Archivist, a traveller with gifts, and three ways to play.</li><li>Phase 8: puzzles to solve and books to find in every room.</li><li>Phase 9: named sectors with events, and a pilot who earns medals, ranks, upgrades and new craft.</li><li>Phases 1 and 4: more variety as you go, with new abilities in phase 1 and new craft and bigger guns in phase 4.</li><li>Phases 10 and 12: longer errands and codebook questions; a furnished home with a story to uncover.</li><li>Many fixes, among them stuck outlines on touch screens, faces, people walking through each other, and repeated quiz questions.</li></ul></details><details class="ver"><summary class="small"><b>0.0.1</b> · 3 December 2026</summary><ul class="notes"><li>The first version: the Register and all twelve phases, on both routes, and the ending.</li></ul></details>
+    <h3>Play on</h3><p class="small">Phone, tablet or computer. Keyboard, mouse, touch or game controller. One player.</p>
+    <h3>The name</h3><p class="small">Nous is the Greek νοῦς, mind or intellect; of the Fallen: of those who came before us. The motto is three Latin words: scientia, knowledge (the Latin for the Greek epistēmē); ars, art or craft; intellectus, understanding.</p>
+    <h3>Credits</h3><p class="small">Art: Kenney (kenney.nl), CC0, recoloured, scaled and adapted: Pixel Platformer and its Farm and Industrial expansions, Pixel Shmup, Tiny Dungeon, Retro Textures Fantasy, Retro Fantasy Kit, Retro Urban Kit, Planets, Space Shooter Remastered and Extension, Smoke Particles, Isometric Miniature Library, Furniture Kit, Pixel Vehicle Pack, Toon Characters, Pico-8 City, Playing Cards Pack, Boardgame Pack, Input Prompts, Mobile Controls and Emotes Pack. Everything else (the ships, the roads, the streets, the walls, the trees) is drawn by the game’s own code. Font: monogram by Vinícius Menézio, MIT licence (notice in LICENSE-monogram.txt), adapted. Sound effects and jingles: Kenney, Digital Audio, Interface Sounds and Music Jingles, CC0. Music: thirteen loops (the Register and the twelve phases), made with Suno, the loops were cut from the songs by the game’s build. The certificate’s song: Habanera, by the author, made from the game’s own sound effects. Game testing: Thomas R. J.</p>
+  </div>
+</article>
+</main>
+<dialog class="lightbox" aria-label="Screenshot"><figure><img alt=""><button class="close" type="button" aria-label="Close">×</button><figcaption></figcaption></figure></dialog>
+<footer>Copyright © 2026 Rodrigo Jazinski · <a href="index.html">Thoughts</a> · <a href="LICENSE" data-licence>Licence</a> · CC BY 4.0, except material under its own licence, credited with each item.</footer>
+<dialog class="lic" aria-labelledby="lic-h">
+  <div class="lic-box">
+    <div class="lic-head"><h2 id="lic-h">Licence</h2><button class="lic-x" type="button" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+    <div class="lic-body">
+<p>Copyright © 2026 Rodrigo Jazinski</p>
+<p>The content of this site (the text of the papers, their web editions, the interactive figures, the data drawn from the deposited datasets, the games and interactions listed on Things, and the code that builds and runs the pages) is licensed under the Creative Commons Attribution 4.0 International Licence (CC BY 4.0): <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
+<p>You may share and adapt this work for any purpose, including commercially, provided you credit the author, link to the licence and indicate if changes were made. Suggested credit: Rodrigo Jazinski, thoughts.rodrigojazinski.com, CC BY 4.0.</p>
+<p>Where a paper is deposited on Zenodo, the deposit is its version of record and carries the same licence; cite it with its DOI, as given on its page.</p>
+<p>Not covered by this licence: material by others that the pages reproduce under their own terms. Photographs, images and recordings from Wikimedia Commons keep the licences credited beside each one and in each page's About panel; public-domain images and documents are credited in the same way. The album covers in Shaped at the Threshold are reproduced for criticism and review, as in the deposited paper. The author's self-portrait beside About the author in Thoughts for thoughts is not licensed for reuse. Works cited in the papers belong to their authors. The Zenodo logo beside each record link on the index is Zenodo's (CERN), used only to link to Zenodo.</p>
+<p>The game Nous of the Fallen (nous-of-the-fallen.html and nous-of-the-fallen/) reuses material under its own licences: art and sounds by Kenney (CC0), and the monogram font by Vinícius Menézio (MIT, notice in nous-of-the-fallen/LICENSE-monogram.txt). Its music was made by the author with Suno. The interaction of Structure and Becoming (structure-and-becoming-interact.html) uses no external images, fonts, scripts or sound files.</p>
+<p>For anything not covered here, contact the author via <a href="https://www.rodrigojazinski.com">https://www.rodrigojazinski.com</a>.</p>
+    </div>
+    <div class="lic-foot"><span>CC BY 4.0</span><a href="LICENSE" download="LICENSE.txt">Download as text</a></div>
+  </div>
+</dialog>
+<script>
+/* light or dark: follows the system until the reader chooses; the choice is kept as "site-theme", shared by every page */
+document.querySelector("[data-theme-toggle]").addEventListener("click", function () {
+  var root = document.documentElement;
+  var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("site-theme", root.dataset.theme); } catch (err) { /* private mode */ }
+});
+/* a screenshot opens larger in a box over the page: its × or a click outside closes it (Esc too); without the script the link shows the image */
+(function () {
+  var box = document.querySelector("dialog.lightbox");
+  if (!box || !box.showModal) return;
+  var img = box.querySelector("img"), cap = box.querySelector("figcaption");
+  document.querySelectorAll("a.zoom").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      img.src = (!dark && a.dataset.light) || a.getAttribute("href"); img.alt = a.querySelector("img").alt; cap.textContent = a.dataset.cap || "";   // the picture for the reader's theme
+      box.classList.toggle("smooth", !!a.closest(".sim"));
+      box.showModal();
+    });
+  });
+  box.querySelector(".close").addEventListener("click", function () { box.close(); });
+  box.addEventListener("click", function (ev) { if (ev.target === box) box.close(); });   // outside the picture
+})();
+/* The site's licence in a box over the page (thoughts_prototype/licence.py): the footer's "Licence" opens it; its ×, Esc
+   or a press outside it closes it. Without the script, or without <dialog>, the link opens LICENSE itself. */
+(function () {
+  "use strict";
+  var box = document.querySelector("dialog.lic");
+  if (!box || !box.showModal) return;
+  var root = document.documentElement, body = box.querySelector(".lic-body"), from = null;
+  function shut() {
+    if (!box.open || box.classList.contains("closing")) return;
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.classList.add("closing");
+    setTimeout(function () { box.classList.remove("closing"); box.close(); }, calm ? 0 : 210);
+  }
+  document.querySelectorAll("[data-licence]").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      from = a;
+      root.classList.add("lic-open");
+      box.showModal();
+      body.scrollTop = 0;
+      box.querySelector(".lic-x").focus({ preventScroll: true });
+    });
+  });
+  box.addEventListener("close", function () { root.classList.remove("lic-open"); if (from) from.focus({ preventScroll: true }); });
+  box.addEventListener("cancel", function (ev) { ev.preventDefault(); shut(); });   // Esc: closes with the same fade
+  box.querySelector(".lic-x").addEventListener("click", shut);
+  box.addEventListener("click", function (ev) { if (ev.target === box) shut(); });   // a press on the blurred page around it
+})();
+</script>
+</body>
+</html>

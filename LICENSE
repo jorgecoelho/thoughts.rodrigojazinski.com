@@ -1,30 +1,36 @@
 Copyright © 2026 Rodrigo Jazinski
 
-The content of this site — the text of the papers, their web editions, the
-interactive figures, the data drawn from the deposited datasets, and the code
-that builds and runs the pages — is licensed under the Creative Commons
-Attribution 4.0 International Licence (CC BY 4.0):
-https://creativecommons.org/licenses/by/4.0/
+The content of this site (the text of the papers, their web editions, the
+interactive figures, the data drawn from the deposited datasets, the games and
+interactions listed on Things, and the code that builds and runs the pages) is
+licensed under the Creative Commons Attribution 4.0 International Licence
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
 
-You may share, adapt and build on this work, for any purpose, provided you
-credit the author, link to the licence and indicate any changes you made.
-Suggested credit: Rodrigo Jazinski, thoughts.rodrigojazinski.com, CC BY 4.0.
+You may share and adapt this work for any purpose, including commercially,
+provided you credit the author, link to the licence and indicate if changes
+were made. Suggested credit: Rodrigo Jazinski, thoughts.rodrigojazinski.com,
+CC BY 4.0.
 
 Where a paper is deposited on Zenodo, the deposit is its version of record and
 carries the same licence; cite it with its DOI, as given on its page.
 
-Not covered by this licence: material by others that the pages reproduce
-under their own terms. Photographs from Wikimedia Commons keep the licences
-credited beside each one and in each page's About panel. The album covers in
-Shaped at the Threshold are reproduced for criticism and review, as in the
-deposited paper. The author's self-portrait beside About the author in
-Thoughts for thoughts is not licensed for reuse. Works cited in the papers
-belong to their authors.
+Not covered by this licence: material by others that the pages reproduce under
+their own terms. Photographs, images and recordings from Wikimedia Commons keep
+the licences credited beside each one and in each page's About panel;
+public-domain images and documents are credited in the same way. The album
+covers in Shaped at the Threshold are reproduced for criticism and review, as
+in the deposited paper. The author's self-portrait beside About the author in Thoughts
+for thoughts is not licensed for reuse. Works cited in the papers belong to
+their authors. The Zenodo logo beside each record link on the index is
+Zenodo's (CERN), used only to link to Zenodo.
 
 The game Nous of the Fallen (nous-of-the-fallen.html and nous-of-the-fallen/)
-reuses material under its own licences: art and sounds by Kenney (CC0), the
+reuses material under its own licences: art and sounds by Kenney (CC0), and the
 monogram font by Vinícius Menézio (MIT, notice in
-nous-of-the-fallen/LICENSE-monogram.txt). Its music was made by the author.
+nous-of-the-fallen/LICENSE-monogram.txt). Its music was made by the author
+with Suno. The interaction of Structure and Becoming
+(structure-and-becoming-interact.html) uses no external images, fonts, scripts
+or sound files.
 
 For anything not covered here, contact the author via
 https://www.rodrigojazinski.com.

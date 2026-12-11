@@ -1,0 +1,46 @@
+/* The site's licence in a box over the page (the footer's "Licence"; thoughts_prototype/licence.py). The page behind is
+   blurred and dimmed; the box rises in, and its text scrolls inside it, never the page. Uses the page's own colours. */
+html.lic-open { overflow: hidden; }
+dialog.lic {
+  width: min(40rem, calc(100vw - 2rem)); max-width: none; max-height: min(44rem, calc(100dvh - 2rem)); padding: 0; margin: auto;
+  border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); color: var(--ink); overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 30px 80px -20px rgba(0, 0, 0, .45), 0 10px 24px -12px rgba(0, 0, 0, .3);
+}
+dialog.lic[open] { display: flex; animation: lic-in .42s cubic-bezier(.2, .8, .2, 1) both; }
+dialog.lic::backdrop { background: rgba(18, 19, 20, .28); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); animation: lic-fade .42s ease both; }
+dialog.lic.closing { animation: lic-out .22s ease-in both; }
+dialog.lic.closing::backdrop { animation: lic-fade .22s ease-in reverse both; }
+@keyframes lic-in { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+@keyframes lic-out { to { opacity: 0; transform: translateY(8px) scale(.99); } }
+@keyframes lic-fade { from { opacity: 0; } }
+.lic-box { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.lic-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.1rem .9rem 1.6rem; border-bottom: 1px solid var(--rule); }
+.lic-head h2 { margin: 0; font: 700 1.45rem/1 var(--grot); letter-spacing: -.03em; }
+.lic-x { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0; border: 1px solid transparent; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s; }
+.lic-x:hover { border-color: var(--rule); background: var(--bg); }
+.lic-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.lic-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  padding: 1.3rem 1.6rem 1.5rem; scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 1.1rem, #000 calc(100% - 1.4rem), transparent 100%);
+  mask-image: linear-gradient(transparent 0, #000 1.1rem, #000 calc(100% - 1.4rem), transparent 100%);
+}
+.lic-body p { margin: 0 0 1em; max-width: none; font: 400 1rem/1.6 var(--serif); color: var(--ink-2); overflow-wrap: anywhere; }
+.lic-body p:first-child { font: 600 .82rem/1.4 var(--grot); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lic-body p:last-child { margin-bottom: 0; }
+.lic-body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
+.lic-body a:hover { text-decoration-color: currentColor; }
+.lic-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1.6rem calc(.9rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--rule); font: 400 .78rem/1.4 var(--grot); color: var(--muted); }
+.lic-foot a { color: inherit; }
+.lic-foot a:hover { color: var(--ink); }
+@media (max-width: 560px) {
+  dialog.lic { width: 100vw; max-height: 88dvh; margin: auto 0 0; border-radius: 16px 16px 0 0; border-width: 1px 0 0; }
+  @keyframes lic-in { from { transform: translateY(100%); } }
+  @keyframes lic-out { to { transform: translateY(100%); } }
+  .lic-head { padding-left: 1.2rem; }
+  .lic-body { padding: 1.1rem 1.2rem 1.3rem; }
+  .lic-body p { font-size: .96rem; }
+  .lic-foot { padding-left: 1.2rem; padding-right: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { dialog.lic[open], dialog.lic::backdrop, dialog.lic.closing, dialog.lic.closing::backdrop { animation: none; } .lic-body { scroll-behavior: auto; } }
+@media print { dialog.lic { display: none; } }

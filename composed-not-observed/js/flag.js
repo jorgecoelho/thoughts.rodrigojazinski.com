@@ -216,7 +216,7 @@
     var dark = root.dataset.theme ? root.dataset.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
     store.set("cno-theme", root.dataset.theme);
-    store.set("site-theme", root.dataset.theme);   // one choice for the whole site: the index, games.html and every guided edition
+    store.set("site-theme", root.dataset.theme);   // one choice for the whole site: the index, things.html and every guided edition
   });
   $("[data-size-toggle]").addEventListener("click", function () {
     var root = document.documentElement, next = { "": "l", l: "xl", xl: "" }[root.dataset.size || ""];
@@ -1178,7 +1178,8 @@
      The reader selects words in the text and picks a colour. Kept as "highlights:<slug>" when the reader makes one, each as
      its words and their place (section, paragraph, characters), so a new version keeps it where the words are unchanged and
      drops it otherwise, never misplaced. Marks are added at run time: the page's text is unchanged. A highlight copies with
-     its citation; the top bar exports them all as a .txt file in the reader's citation style ("cite-style"). */
+     its citation, or as a link to the passage; the top bar exports them all as a .txt file in the reader's citation style
+     ("cite-style") or as W3C Web Annotations (.jsonld). export.py checks that this block is the same in every edition. */
   (function () {
     var HL_KEY = "highlights:" + BM_KEY.slice("bookmark:".length), STYLE_KEY = "cite-style";
     var COLOURS = [["yellow", "Yellow"], ["green", "Green"], ["blue", "Blue"], ["pink", "Pink"]];
@@ -1190,6 +1191,7 @@
     var paras = bmNodes.concat(coverParas), list = [], bar, pop, tool, menu, pending = null, popFor = null;
     var COPY_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1.5h7.5A1.5 1.5 0 0 1 14 3v8.5h-1.5V3H5z"/><path d="M3.5 4.5h6A1.5 1.5 0 0 1 11 6v7.5A1.5 1.5 0 0 1 9.5 15h-6A1.5 1.5 0 0 1 2 13.5V6a1.5 1.5 0 0 1 1.5-1.5zm0 1.5v7.5h6V6z"/></svg>';
     var PEN_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.9 1.4l3.7 3.7-7.4 7.4H3.5V8.8z"/><path d="M1.5 14h13v1.5h-13z" opacity=".55"/></svg>';
+    var LINK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.7 10.3a.75.75 0 0 1 0-1.06l3.54-3.54a.75.75 0 1 1 1.06 1.06l-3.54 3.54a.75.75 0 0 1-1.06 0z"/><path d="M8.2 3.6l1.3-1.3a3.25 3.25 0 0 1 4.6 4.6l-1.8 1.8a3.25 3.25 0 0 1-4.6 0 .75.75 0 0 1 1.06-1.06 1.75 1.75 0 0 0 2.48 0l1.8-1.8a1.75 1.75 0 0 0-2.48-2.48l-1.3 1.3A.75.75 0 0 1 8.2 3.6z"/><path d="M7.8 12.4l-1.3 1.3a3.25 3.25 0 0 1-4.6-4.6l1.8-1.8a3.25 3.25 0 0 1 4.6 0 .75.75 0 0 1-1.06 1.06 1.75 1.75 0 0 0-2.48 0l-1.8 1.8a1.75 1.75 0 0 0 2.48 2.48l1.3-1.3a.75.75 0 0 1 1.06 1.06z"/></svg>';
     function make(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; }
     function txt(s) { return document.createTextNode(s); }
     function panelOf(p) { return p.closest(".panel"); }
@@ -1265,6 +1267,7 @@
         out.push((i + 1) + ". [" + colourName(h.c) + "] “" + quoteOf(h) + "”");
         out.push("   " + inText(s, h, i === 0));
         out.push("   Location: " + w.section + ", paragraph " + w.n);
+        out.push("   Link: " + passageLink(h));
         out.push("");
       });
       out.push(s === "chicago" ? "Bibliography" : s === "mla" ? "Work Cited" : s === "bibtex" ? "BibTeX entry" : "Reference");
@@ -1281,6 +1284,89 @@
       var done = function () { if (!btn) return; btn.classList.add("hl-done"); setTimeout(function () { btn.classList.remove("hl-done"); }, 1400); };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.prompt("Copy", text); });
       else window.prompt("Copy", text);
+    }
+    function download(text, type, ext) {
+      var blob = new Blob([text], { type: type }), a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = HL_KEY.slice("highlights:".length) + "-highlights" + ext;
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    }
+
+    /* ---- a link to the passage: the section's id, so this page opens the section, then a text directive for the words
+       (WICG, URL Fragment Text Directives: "#id:~:text=[prefix-,]start[,end][,-suffix]"). The words are widened to whole
+       words; a long passage gives its first and last four; the words before and after are added only when the start also
+       occurs elsewhere on the page, as browsers match case-insensitively across the whole page. */
+    function around(p) {   // a part widened to whole words, with the words of its paragraph before and after it
+      var n = nodeOf(p), full = n ? plain(n).replace(/\s/g, " ") : p.t, s = n ? p.s : 0, e = n ? p.e : full.length;
+      while (s > 0 && full.charAt(s - 1) !== " ") s--;
+      while (e < full.length && full.charAt(e) !== " ") e++;
+      var words = function (x) { return x.split(" ").filter(Boolean); };
+      return { words: words(full.slice(s, e)), before: words(full.slice(0, s)), after: words(full.slice(e)) };
+    }
+    function pageText() {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (t) { return t.parentNode.closest("script, style, .bm, .hl-ui") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), out = [], t;
+      while ((t = w.nextNode())) out.push(t.nodeValue);
+      return out.join("").replace(/\s+/g, " ").toLowerCase();
+    }
+    function directive(s) { return encodeURIComponent(s).replace(/-/g, "%2D").replace(/,/g, "%2C"); }
+    function passageLink(h) {
+      var ps = h.parts.filter(function (p) { return p.panel === h.parts[0].panel; }), a = around(ps[0]), z = around(ps[ps.length - 1]);
+      var start = a.words.join(" "), end = "";
+      if (ps.length > 1 || a.words.length > 8) { start = a.words.slice(0, 4).join(" "); end = z.words.slice(-4).join(" "); }
+      var text = pageText(), at = text.indexOf(start.toLowerCase()), once = at >= 0 && text.indexOf(start.toLowerCase(), at + 1) < 0;
+      var prefix = once ? "" : a.before.slice(-3).join(" "), suffix = once ? "" : z.after.slice(0, 3).join(" ");
+      return R.page.split("#")[0] + "#" + ps[0].panel + ":~:text=" + (prefix ? directive(prefix) + "-," : "") + directive(start) +
+             (end ? "," + directive(end) : "") + (suffix ? ",-" + directive(suffix) : "");
+    }
+
+    /* ---- the same highlights as W3C Web Annotations (Web Annotation Data Model, Recommendation, 23 February 2017): one
+       AnnotationCollection with its one page embedded, as in the model's Example 40. Each highlight is an Annotation with the
+       motivation "highlighting" and one target per part: its section (a fragment selector, the section's id) refined by the
+       quoted words with up to 32 characters either side. Ids are name-based UUIDs (version 5, URL namespace) made from the
+       page's address and the highlight's own id, so they are the same in every export. Character positions are left out: the
+       model counts code points in the whole text, the page counts code units within a paragraph. The two addresses below are
+       identifiers the model requires in the file; nothing is fetched from them. */
+    var ANNO_CONTEXT = "http://www.w3.org/ns/anno.jsonld", HTML_FRAGMENT = "http://tools.ietf.org/rfc/rfc3236";
+    var SWATCH = { yellow: "rgba(255, 213, 0, .42)", green: "rgba(72, 196, 110, .32)", blue: "rgba(70, 150, 255, .28)", pink: "rgba(255, 95, 170, .28)" };
+    function rol(x, n) { return x << n | x >>> (32 - n); }
+    function sha1(m) {   // FIPS 180-4; m and the result are arrays of bytes
+      var bits = m.length * 8, H = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0], w = [], i, j, t;
+      m = m.concat([0x80]); while (m.length % 64 !== 56) m.push(0);
+      for (i = 7; i >= 0; i--) m.push(i > 3 ? 0 : bits >>> (i * 8) & 255);
+      for (i = 0; i < m.length; i += 64) {
+        for (j = 0; j < 80; j++) w[j] = j < 16 ? m[i + 4 * j] << 24 | m[i + 4 * j + 1] << 16 | m[i + 4 * j + 2] << 8 | m[i + 4 * j + 3] : rol(w[j - 3] ^ w[j - 8] ^ w[j - 14] ^ w[j - 16], 1);
+        var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4];
+        for (j = 0; j < 80; j++) {
+          t = rol(a, 5) + (j < 20 ? b & c | ~b & d : j < 40 ? b ^ c ^ d : j < 60 ? b & c | b & d | c & d : b ^ c ^ d) + e + w[j] +
+              (j < 20 ? 0x5A827999 : j < 40 ? 0x6ED9EBA1 : j < 60 ? 0x8F1BBCDC : 0xCA62C1D6) | 0;
+          e = d; d = c; c = rol(b, 30); b = a; a = t;
+        }
+        H = [H[0] + a | 0, H[1] + b | 0, H[2] + c | 0, H[3] + d | 0, H[4] + e | 0];
+      }
+      var out = []; H.forEach(function (x) { out.push(x >>> 24 & 255, x >>> 16 & 255, x >>> 8 & 255, x & 255); }); return out;
+    }
+    function uuid5(name, ns) {   // RFC 9562, version 5; the URL namespace unless another is given
+      var hex = (ns || "6ba7b811-9dad-11d1-80b4-00c04fd430c8").replace(/-/g, ""), bytes = [];
+      for (var i = 0; i < 32; i += 2) bytes.push(parseInt(hex.substr(i, 2), 16));
+      var u = sha1(bytes.concat(Array.prototype.slice.call(new TextEncoder().encode(name)))).slice(0, 16);
+      u[6] = u[6] & 0x0f | 0x50; u[8] = u[8] & 0x3f | 0x80;
+      var s = u.map(function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join("");
+      return s.slice(0, 8) + "-" + s.slice(8, 12) + "-" + s.slice(12, 16) + "-" + s.slice(16, 20) + "-" + s.slice(20);
+    }
+    function annotations() {
+      var page = R.page.split("#")[0], hs = order();
+      var items = hs.map(function (h) {
+        return { id: "urn:uuid:" + uuid5(page + "#" + h.id), type: "Annotation", motivation: "highlighting",
+          stylesheet: { type: "CssStylesheet", value: ".hl-" + h.c + " { background-color: " + SWATCH[h.c] + "; }" },
+          target: h.parts.map(function (p) {
+            var n = nodeOf(p), full = n ? plain(n) : "", q = { type: "TextQuoteSelector", exact: p.t };
+            var pre = full.slice(Math.max(0, p.s - 32), p.s).replace(/\s+/g, " "), post = full.slice(p.e, p.e + 32).replace(/\s+/g, " ");
+            if (pre) q.prefix = pre; if (post) q.suffix = post;
+            return { source: page, styleClass: "hl-" + h.c, selector: { type: "FragmentSelector", conformsTo: HTML_FRAGMENT, value: p.panel, refinedBy: q } };
+          }) };
+      });
+      var id = "urn:uuid:" + uuid5(page + "#highlights:" + hs.map(function (h) { return h.id; }).join(","));
+      return { "@context": ANNO_CONTEXT, id: id, type: "AnnotationCollection", label: "Highlights from: " + R.title, total: items.length,
+               first: { id: "urn:uuid:" + uuid5(id + "#page-1"), type: "AnnotationPage", startIndex: 0, items: items } };
     }
 
     /* ---- marks in the text */
@@ -1387,6 +1473,8 @@
     pop.setAttribute("role", "group"); pop.setAttribute("aria-label", "Highlight");
     var cp = make("button", "hl-copy", COPY_SVG); cp.type = "button"; cp.setAttribute("aria-label", "Copy with citation"); cp.title = "Copy with citation";
     pop.appendChild(cp);
+    var ln = make("button", "hl-link", LINK_SVG); ln.type = "button"; ln.setAttribute("aria-label", "Copy link to this passage"); ln.title = "Copy link to this passage";
+    pop.appendChild(ln);
     COLOURS.forEach(function (c) {
       var b = make("button", "hl-sw hl-sm hl-" + c[0]); b.type = "button"; b.setAttribute("data-c", c[0]);
       b.setAttribute("aria-label", "Change to " + c[1].toLowerCase()); b.title = c[1];
@@ -1427,6 +1515,7 @@
     pop.addEventListener("click", function (e) {
       var h = popFor; if (!h) return;
       if (e.target.closest(".hl-copy")) { copy(oneText(h), cp); return; }
+      if (e.target.closest(".hl-link")) { copy(passageLink(h), ln); return; }
       if (e.target.closest(".hl-rm")) { remove(h); save(); refresh(); hidePop(); return; }
       var b = e.target.closest("[data-c]");
       if (b) { h.c = b.getAttribute("data-c"); recolour(h); save(); showPop(document.querySelector('mark.hl[data-hl="' + h.id + '"]')); }
@@ -1459,6 +1548,8 @@
       });
       menu.appendChild(fs);
       var ex = make("button", "hl-act hl-export", "Export as .txt"); ex.type = "button"; menu.appendChild(ex);
+      var ja = make("button", "hl-act hl-jsonld", "Export as Web Annotation (.jsonld)"); ja.type = "button"; ja.setAttribute("aria-describedby", "hl-jsonld-hint"); menu.appendChild(ja);
+      var hint = make("p", "hl-hint", "Citation style does not apply."); hint.id = "hl-jsonld-hint"; menu.appendChild(hint);
       var cpa = make("button", "hl-act hl-copyall", "Copy all"); cpa.type = "button"; menu.appendChild(cpa);
       var fg = make("button", "hl-act hl-forget", "Forget my highlights"); fg.type = "button"; menu.appendChild(fg);
       menu.appendChild(make("p", "hl-note", "Kept in this browser only. Select words in the text to add more."));
@@ -1475,11 +1566,9 @@
     document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest(".hl-menu, .hl-tool")) closeMenu(); });
     menu.addEventListener("change", function (e) { if (e.target.name === "hl-style") store.set(STYLE_KEY, e.target.value); });
     menu.addEventListener("click", function (e) {
-      if (e.target.closest(".hl-export")) {
-        var blob = new Blob([allText()], { type: "text/plain;charset=utf-8" }), a = document.createElement("a");
-        a.href = URL.createObjectURL(blob); a.download = HL_KEY.slice("highlights:".length) + "-highlights.txt";
-        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-      } else if (e.target.closest(".hl-copyall")) copy(allText(), e.target.closest(".hl-copyall"));
+      if (e.target.closest(".hl-export")) download(allText(), "text/plain;charset=utf-8", ".txt");
+      else if (e.target.closest(".hl-jsonld")) download(JSON.stringify(annotations(), null, 2) + "\n", 'application/ld+json;profile="' + ANNO_CONTEXT + '"', ".jsonld");
+      else if (e.target.closest(".hl-copyall")) copy(allText(), e.target.closest(".hl-copyall"));
       else if (e.target.closest(".hl-forget")) {
         var b = e.target.closest(".hl-forget");
         if (!b.classList.contains("hl-sure")) { b.classList.add("hl-sure"); b.textContent = "Forget all " + list.length + "? Press again"; return; }
@@ -1510,6 +1599,7 @@
       refresh();
     })();
   })();
+  /* ------------------------------------------------------------ end of the highlights block */
 
   narrow.addEventListener("change", function () { if (current) openPanel(current.id, { keepScroll: true, noScroll: true }); });
 })();
