@@ -4658,7 +4658,9 @@ window.WT_AUDIO = {"fx":{"jump":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLjEuMTAyAAA
   addEventListener("mousemove", function (e) { if (game.scene === S && locked() && !game.paused) S.cam.a += e.movementX * 0.004; });
 
   function cell(x, y) { var m = S.lv.map; x = Math.floor(x); y = Math.floor(y); return y < 0 || y >= S.lv.H || x < 0 || x >= S.lv.W ? "#" : m[y][x]; }
-  function free(x, y, r) { r = r || 0.22; return cell(x - r, y - r) === "." && cell(x + r, y - r) === "." && cell(x - r, y + r) === "." && cell(x + r, y + r) === "."; }
+  function free(x, y, r) { r = r || 0.22; return passable(x - r, y - r) && passable(x + r, y - r) && passable(x - r, y + r) && passable(x + r, y + r); }
+  /* the exit's lever stands in its cell (author, 17 December 2026: walked onto, it was left behind the reader, and a press at the end of the room did nothing) */
+  function passable(x, y) { var ex = S.lv.exit; return cell(x, y) === "." && !(ex && Math.floor(x) === ex.sw[0] && Math.floor(y) === ex.sw[1]); }
   function region(x, y) { x = Math.floor(x); y = Math.floor(y); return x < 0 || y < 0 || x >= S.lv.W || y >= S.lv.H ? -1 : S.lv.reg[x + y * S.lv.W]; }
   /* clear line between two points (closed doors block it) */
   function sight(ax, ay, bx, by) {
@@ -5015,6 +5017,8 @@ window.WT_AUDIO = {"fx":{"jump":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLjEuMTAyAAA
     if (free(c.x, ny)) c.y = ny;
     if (mv || strafe) S.walk += dt * 7;
     if (I.hit("jump") || I.hit("confirm")) act();
+    var ex = S.lv.exit;   // walking up against the open way out's lever pulls it too
+    if (ex && ex.open && !ex.on && !S.finished && Math.hypot(ex.sw[0] + 0.5 - c.x, ex.sw[1] + 0.5 - c.y) < 0.85) read({ kind: "switch", o: ex });
     if (I.hit("card")) { var t = aimed(); if (t && t.kind === "plinth") WT.dialogs.card(t.o.w, S.route, false); else bag(); }
     var was = S.lamp > 0;
     S.lamp = Math.max(0, S.lamp - dt);
@@ -5365,7 +5369,7 @@ window.WT_AUDIO = {"fx":{"jump":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLjEuMTAyAAA
     } finally { I.held = held; }
     return true;
   }
-  WT.test.walkAll = function () {
+  WT.test.walkAll = function (walkIn) {
     var out = [];
     S.god = true; S.lampMax = S.lamp = 1e6;
     WT.test.doorsOpenable();
@@ -5383,10 +5387,16 @@ window.WT_AUDIO = {"fx":{"jump":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLjEuMTAyAAA
     var ex = S.lv.exit;
     out.push({ ok: !!ex, what: "the floor has a way out" + (ex ? " (door at " + ex.door.join(",") + ")" : "") });
     out.push({ ok: !S.finished && ex && ex.open, what: "every wing read: the floor is not over yet, and the way out is open" });
-    if (ex) {
-      var ok = walkTo(ex.sw[0] - ex.dir[0], ex.sw[1] - ex.dir[1]);
-      if (ok) { S.cam.a = Math.atan2(ex.sw[1] + 0.5 - S.cam.y, ex.sw[0] + 0.5 - S.cam.x); act(); }
-      out.push({ ok: ok, what: "walk through the way out to its switch" });
+    if (ex && walkIn) {   // as a reader does: through the door and on to the end of the room, the up key held
+      var ok = walkTo(ex.door[0], ex.door[1]), I = WT.input, held = I.held;
+      S.cam.a = Math.atan2(ex.dir[1], ex.dir[0]);
+      I.held = function (a) { return a === "up"; };
+      try { for (var f = 0; f < 300 && !S.finished; f++) S.update(1 / 60); } finally { I.held = held; }
+      out.push({ ok: ok && !free(ex.sw[0] + 0.5, ex.sw[1] + 0.5), what: "walk into the way out and on to its end: the lever's cell cannot be walked onto" });
+    } else if (ex) {
+      var ok2 = walkTo(ex.sw[0] - ex.dir[0], ex.sw[1] - ex.dir[1]);
+      if (ok2) { S.cam.a = Math.atan2(ex.sw[1] + 0.5 - S.cam.y, ex.sw[0] + 0.5 - S.cam.x); act(); }
+      out.push({ ok: ok2, what: "walk through the way out to its switch and press" });
     }
     out.push({ ok: S.finished, what: "the switch ends the floor" });
     return out;
