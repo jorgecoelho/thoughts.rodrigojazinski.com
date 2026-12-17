@@ -91,7 +91,6 @@ button { font: inherit; color: inherit; }
   font: 700 clamp(1.86rem, 0.97rem + 3.73vw, 5.51rem)/0.9 var(--grot);   /* 81% of the first size: two 10% steps (author, 8 December 2026) */ letter-spacing: -0.045em;
   text-wrap: balance; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
-.spine-title-long { font-size: clamp(1.62rem, 0.89rem + 2.75vw, 4.05rem); line-height: 0.95; }
 .spine:hover .spine-title { transform: translateX(0.35rem); }
 .spine-meta { display: grid; gap: 0.15rem; justify-self: end; text-align: right; font-size: 0.78rem; line-height: 1.35; color: var(--ink-2); }
 .spine-meta span:first-child { font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
@@ -233,6 +232,3 @@ html:not(.js) .edition-ribbon { opacity: 1; }
 .theme-toggle svg { width: 18px; height: 18px; fill: currentColor; }
 @media print { .theme-toggle { display: none; } }
 .card-name { font-style: normal; font-weight: 700; font-family: var(--grot); color: var(--ink); letter-spacing: -0.01em; }
-/* "title_one_line": the title keeps to one line, shrinking with its column when it must (container units) */
-.spine-title-one { container-type: inline-size; }
-.spine-title-one .st-in { display: block; white-space: nowrap; font-size: min(1em, calc(100cqi / 13.46)); }
