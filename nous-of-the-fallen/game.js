@@ -5214,7 +5214,9 @@ window.WT_AUDIO = {"fx":{"jump":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLjEuMTAyAAA
     var ch = t ? hex(RA.gold[3]) : inSights() ? hex(RA.rose[3]) : art.ink;
     r.rect(159, 84, 3, 1, ch); r.rect(159, 92, 3, 1, ch); r.rect(156, 87, 1, 3, ch); r.rect(164, 87, 1, 3, ch);
     if (t && t.kind !== "door") {
-      var lab = D.shortName(t.o.w) + (t.o.read ? " · card" : " · read"), lw = art.measure(lab) + 10;
+      /* the way out's door and lever hold no work (author, 17 December 2026: aiming at the door froze the game) */
+      var lab = t.kind === "exitdoor" ? "The way out · shut" : t.kind === "switch" ? "The lever · " + WT.input.label("jump") + " to end the floor"
+        : D.shortName(t.o.w) + (t.o.read ? " · card" : " · read"), lw = art.measure(lab) + 10;
       r.rect(160 - lw / 2, 98, lw, 13, WT.box(0.75)); art.text(lab, 160, 99, art.ink, { align: "center" });
     }
     // through a window: what it leaves to others
@@ -5327,6 +5329,12 @@ window.WT_AUDIO = {"fx":{"jump":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLjEuMTAyAAA
   WT.test.rereadLast = function () { var p = S.plinths.filter(function (q) { return !q.hall && q.read; }).pop(); if (!p) return false; read({ kind: "plinth", o: p }); return WT.ui.stack.length > 0; };
   /* stand in the hall in front of wing i's door or window, facing it */
   WT.test.face = function (kind, i) {
+    var ex = S.lv.exit;
+    if (kind === "exitdoor" || kind === "switch") {   // from the hall in front of the way out's door, or from the cell before its lever
+      var at = kind === "exitdoor" ? ex.door : ex.sw;
+      S.cam.x = at[0] - ex.dir[0] + 0.5; S.cam.y = at[1] - ex.dir[1] + 0.5; S.cam.a = Math.atan2(ex.dir[1], ex.dir[0]);
+      var t = aimed(); return !!t && t.kind === kind;
+    }
     var wg = S.lv.wings[i], to = kind === "window" ? wg.win : wg.door, from = kind === "window" ? wg.win[2] : wg.hallSide;
     S.cam.x = from[0] + 0.5; S.cam.y = from[1] + 0.5; S.cam.a = Math.atan2(to[1] - from[1], to[0] - from[0]);
     return true;
